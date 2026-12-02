@@ -76,10 +76,13 @@ async def execute(engine: DbEngine, run_id: str, command: str, timeout: Optional
     out = err = b""
     exit_code = None
     try:
+        argv = shlex.split(command)  # may raise ValueError on an unbalanced quote
+        if not argv:
+            raise ValueError("command is empty after parsing")
         proc = await asyncio.create_subprocess_exec(
-            *shlex.split(command),
+            *argv,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
-    except OSError as exc:
+    except (OSError, ValueError) as exc:
         status, err = "failed", str(exc).encode()
     else:
         try:
