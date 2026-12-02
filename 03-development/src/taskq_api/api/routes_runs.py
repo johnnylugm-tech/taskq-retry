@@ -2,7 +2,6 @@
 
 [FR-02] Citations: SPEC.md:93-99.
 """
-import asyncio
 import uuid
 from datetime import datetime
 from typing import Optional
@@ -10,14 +9,13 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, ConfigDict, Field
 
+from taskq_api import config
 from taskq_api.api.deps import require_scope
 from taskq_api.repository.session import DbSession
 from taskq_api.repository import results as repo
-from taskq_api.service import executor
 from taskq_api.service import tasks as svc
 
 router = APIRouter(prefix="/v1/tasks", tags=["runs"])
-_background: set[asyncio.Future[None]] = set()
 
 
 class RunAccepted(BaseModel):
@@ -54,9 +52,10 @@ async def run_task(task_id: str, request: Request, session: DbSession = Depends(
     task = svc.get(session, task_id)
     run_id = str(uuid.uuid4())
     repo.add(session, task.id, run_id)
-    job = asyncio.ensure_future(executor.execute(request.app.state.engine, run_id, task.command))
-    _background.add(job)
-    job.add_done_callback(_background.discard)
+    # Enqueue through the lifespan-owned Executor so the run respects TASKQ_MAX_CONCURRENT and
+    # is drained on shutdown. The timeout is read per request so TASKQ_TASK_TIMEOUT (with its
+    # safe default) applies without a bare os.environ lookup that could strand the run.
+    request.app.state.executor.submit(run_id, task.command, config.task_timeout())
     return RunAccepted(run_id=run_id)
 
 

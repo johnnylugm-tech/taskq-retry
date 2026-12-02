@@ -124,29 +124,33 @@ class Executor:
         self._group = asyncio.TaskGroup()
         await self._group.__aenter__()
 
-    def submit(self, run_id: str, command: str) -> None:
-        """Enqueue a run without blocking; it waits for a free concurrency slot. [FR-02]"""
+    def submit(self, run_id: str, command: str, timeout: Optional[float] = None) -> None:
+        """Enqueue a run without blocking; it waits for a free concurrency slot. [FR-02]
+
+        `timeout` overrides the executor's default per-run timeout for this run (the request
+        path passes the current TASKQ_TASK_TIMEOUT); None keeps the executor default.
+        """
         assert self._group is not None, "Executor.start() must be called before submit()"
-        job = self._group.create_task(self._job(run_id, command))
+        job = self._group.create_task(self._job(run_id, command, timeout))
         self._jobs.add(job)
         job.add_done_callback(self._jobs.discard)
 
-    async def _job(self, run_id: str, command: str) -> None:
+    async def _job(self, run_id: str, command: str, timeout: Optional[float] = None) -> None:
         try:
-            await self.run(run_id, command)
+            await self.run(run_id, command, timeout)
         except asyncio.CancelledError:
             _set_status(self._engine, run_id, "interrupted", finished_at=_utcnow())
             raise
         except Exception:  # a failed run must not abort sibling jobs in the TaskGroup
             _log.exception("run %s failed", run_id)
 
-    async def run(self, run_id: str, command: str) -> None:
+    async def run(self, run_id: str, command: str, timeout: Optional[float] = None) -> None:
         """Execute under the concurrency cap and wait for completion. [FR-02]"""
         async with self._sem:
             self.running += 1
             self.peak_running = max(self.peak_running, self.running)
             try:
-                await execute(self._engine, run_id, command, self._task_timeout)
+                await execute(self._engine, run_id, command, self._task_timeout if timeout is None else timeout)
             finally:
                 self.running -= 1
 
