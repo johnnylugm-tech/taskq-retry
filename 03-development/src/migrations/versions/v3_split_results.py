@@ -29,19 +29,23 @@ def _move_json_to_results(bind: Connection, results: sa.Table) -> None:
     rows = bind.execute(sa.text("SELECT id, result_json FROM tasks WHERE result_json IS NOT NULL")).fetchall()
     for row in rows:
         task_id = str(row[0])
-        data = json.loads(str(row[1]))
-        finished_at = data.get("finished_at")
-        if finished_at is not None:
-            finished_at = datetime.fromisoformat(finished_at)  # downgrade stored str(datetime)
-        bind.execute(
-            sa.insert(results).values(
-                id=data.get("id", _derived_id(task_id)),
-                task_id=task_id,
-                status=data.get("status", _DEFAULT_STATUS),
-                finished_at=finished_at,
-                **{f: data.get(f) for f in _FIELDS},
+        parsed = json.loads(str(row[1]))
+        # A task may own many runs: the downgrade stores a list then; a single run (and legacy
+        # v2 data written by the old app) stays a bare object. Rebuild one row per element.
+        items = parsed if isinstance(parsed, list) else [parsed]
+        for data in items:
+            finished_at = data.get("finished_at")
+            if finished_at is not None:
+                finished_at = datetime.fromisoformat(finished_at)  # downgrade stored str(datetime)
+            bind.execute(
+                sa.insert(results).values(
+                    id=data.get("id", _derived_id(task_id)),
+                    task_id=task_id,
+                    status=data.get("status", _DEFAULT_STATUS),
+                    finished_at=finished_at,
+                    **{f: data.get(f) for f in _FIELDS},
+                )
             )
-        )
 
 
 def _move_results_to_json(bind: Connection) -> None:
@@ -51,6 +55,7 @@ def _move_results_to_json(bind: Connection) -> None:
             "FROM task_results ORDER BY finished_at, id"
         )
     ).fetchall()
+    grouped: dict[str, list[dict[str, Any]]] = {}
     for rid, raw_task_id, status, *rest in rows:
         task_id = str(raw_task_id)
         *fields, finished_at = rest
@@ -61,9 +66,14 @@ def _move_results_to_json(bind: Connection) -> None:
             data["status"] = status
         if finished_at is not None:
             data["finished_at"] = str(finished_at)
+        grouped.setdefault(task_id, []).append(data)
+    for task_id, items in grouped.items():
+        # keep a bare object for the single-run case (backward-compatible with v2 readers and
+        # with _move_json_to_results); store the full list when a task has more than one run.
+        payload: Any = items[0] if len(items) == 1 else items
         bind.execute(
             sa.text("UPDATE tasks SET result_json = :p WHERE id = :t"),
-            {"p": json.dumps(data, ensure_ascii=False), "t": task_id},
+            {"p": json.dumps(payload, ensure_ascii=False), "t": task_id},
         )
 
 
