@@ -30,6 +30,31 @@ def _tail(data: bytes) -> str:
     return redact(text)
 
 
+async def _read_tail_stream(stream: asyncio.StreamReader) -> bytes:
+    """Drain a pipe to EOF, keeping only the last TAIL_BYTES resident. [T-13]
+
+    communicate() would hold the child's whole output in memory before truncation; reading in
+    chunks and discarding all but the tail bounds the executor's memory regardless of how much
+    the child writes, while still consuming the pipe so the child is not blocked.
+    """
+    buf = bytearray()
+    while True:
+        chunk = await stream.read(65536)
+        if not chunk:
+            break
+        buf += chunk
+        if len(buf) > TAIL_BYTES:
+            del buf[:-TAIL_BYTES]
+    return bytes(buf)
+
+
+async def _collect_output(proc: "asyncio.subprocess.Process") -> tuple[bytes, bytes]:
+    """Read both pipes with bounded memory, then reap the process. [T-13]"""
+    out, err = await asyncio.gather(_read_tail_stream(proc.stdout), _read_tail_stream(proc.stderr))
+    await proc.wait()
+    return out, err
+
+
 def _set_status(engine: DbEngine, run_id: str, status: str, **fields: Any) -> None:
     with UnitOfWork(engine) as uow:
         row = uow.get_run(run_id)
@@ -58,7 +83,7 @@ async def execute(engine: DbEngine, run_id: str, command: str, timeout: Optional
         status, err = "failed", str(exc).encode()
     else:
         try:
-            out, err = await asyncio.wait_for(proc.communicate(), timeout)
+            out, err = await asyncio.wait_for(_collect_output(proc), timeout)
             exit_code = proc.returncode
             status = "done" if exit_code == 0 else "failed"
         except asyncio.TimeoutError:
