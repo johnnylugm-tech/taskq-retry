@@ -7,7 +7,7 @@ Command: `.venv/bin/python -m pytest 03-development/tests --cov=03-development/s
 ## Overall
 | Metric | Value |
 |---|---|
-| Statements | 807 |
+| Statements | 828 |
 | Missed | 0 |
 | Coverage | **100%** |
 | Gate 3 threshold | ≥80% — met |
@@ -20,7 +20,7 @@ Command: `.venv/bin/python -m pytest 03-development/tests --cov=03-development/s
 | migrations/versions/__init__.py | 0 | 0 | 100% |
 | migrations/versions/v1_initial.py | 12 | 0 | 100% |
 | migrations/versions/v2_tags.py | 16 | 0 | 100% |
-| migrations/versions/v3_split_results.py | 50 | 0 | 100% |
+| migrations/versions/v3_split_results.py | 56 | 0 | 100% |
 | taskq_api/__init__.py | 0 | 0 | 100% |
 | taskq_api/api/__init__.py | 0 | 0 | 100% |
 | taskq_api/api/deps.py | 2 | 0 | 100% |
@@ -28,7 +28,7 @@ Command: `.venv/bin/python -m pytest 03-development/tests --cov=03-development/s
 | taskq_api/api/middleware.py | 19 | 0 | 100% |
 | taskq_api/api/routes_health.py | 9 | 0 | 100% |
 | taskq_api/api/routes_metrics.py | 9 | 0 | 100% |
-| taskq_api/api/routes_runs.py | 40 | 0 | 100% |
+| taskq_api/api/routes_runs.py | 36 | 0 | 100% |
 | taskq_api/api/routes_tasks.py | 21 | 0 | 100% |
 | taskq_api/api/schemas.py | 19 | 0 | 100% |
 | taskq_api/app.py | 49 | 0 | 100% |
@@ -50,7 +50,7 @@ Command: `.venv/bin/python -m pytest 03-development/tests --cov=03-development/s
 | taskq_api/repository/unit_of_work.py | 20 | 0 | 100% |
 | taskq_api/service/__init__.py | 0 | 0 | 100% |
 | taskq_api/service/auth.py | 32 | 0 | 100% |
-| taskq_api/service/executor.py | 94 | 0 | 100% |
+| taskq_api/service/executor.py | 113 | 0 | 100% |
 | taskq_api/service/health.py | 22 | 0 | 100% |
 | taskq_api/service/keys.py | 11 | 0 | 100% |
 | taskq_api/service/metrics.py | 24 | 0 | 100% |
@@ -59,9 +59,7 @@ Command: `.venv/bin/python -m pytest 03-development/tests --cov=03-development/s
 | taskq_api/service/runner.py | 5 | 0 | 100% |
 | taskq_api/service/tasks.py | 41 | 0 | 100% |
 | taskq_api/service/validation.py | 7 | 0 | 100% |
-| **TOTAL** | **807** | **0** | **100%** |
+| **TOTAL** | **828** | **0** | **100%** |
 
 ## Uncovered lines
-None. Every module reports an empty `Missing` column.
-
-High-risk modules (runner, auth, repository/session, migrations v3_split_results): all 100%.
+None (Missing column empty for every module).

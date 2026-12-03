@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T08:54:59.245019+00:00",
-  "git_sha": "fa9b69115169ac1ed961d1fecbc61e8c587126d1",
+  "generated_at": "2026-12-03T07:50:17.381041+00:00",
+  "git_sha": "5849501b0743cd0a3fe3170b9aeb32ffba80a5b6",
   "language": "python",
   "high_risk": [
     {
@@ -76,6 +76,7 @@
       "path": "03-development/src/taskq_api/service/executor.py",
       "name": "executor",
       "reasons": [
+        "mutation_survivors:4",
         "threat_model:T-13 denial_of_service"
       ]
     },
@@ -233,7 +234,38 @@
       "name": "validation"
     }
   ],
-  "mutation_survivors": [],
+  "mutation_survivors": [
+    {
+      "file": "03-development/src/taskq_api/service/executor.py",
+      "line": null,
+      "mutant_id": "291",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/executor.py",
+      "line": null,
+      "mutant_id": "297",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/executor.py",
+      "line": null,
+      "mutant_id": "302",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/executor.py",
+      "line": null,
+      "mutant_id": "305",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/redaction.py",
+      "line": null,
+      "mutant_id": "283",
+      "mutator": null
+    }
+  ],
   "integration_coverage": {
     "gate": 2,
     "score": 97.0
@@ -413,7 +445,7 @@
   "sources": {
     "declared": 4,
     "crg_hubs": 0,
-    "mutation_survivors": 0,
+    "mutation_survivors": 5,
     "integration_coverage": true,
     "threat_model": 17,
     "unresolved": []
