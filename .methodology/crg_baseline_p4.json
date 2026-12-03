@@ -1,0 +1,54 @@
+{
+  "community_cohesion": {
+    "score": 85.7,
+    "healthy": 6,
+    "total": 7,
+    "total_all": 38,
+    "excluded_test_communities": 31,
+    "unhealthy": [
+      {
+        "name": "service-install",
+        "cohesion": 0.2915,
+        "size": 76,
+        "issues": [
+          "oversized(76)"
+        ]
+      }
+    ],
+    "low_cohesion": [
+      {
+        "name": "service-install",
+        "cohesion": 0.2915,
+        "size": 76
+      },
+      {
+        "name": "service-bucket",
+        "cohesion": 0.2,
+        "size": 6
+      },
+      {
+        "name": "versions-move",
+        "cohesion": 0.0635,
+        "size": 5,
+        "dominant_file": "03-development/src/migrations/versions/v3_split_results.py"
+      }
+    ],
+    "_formula": "size<=50; cohesion reported, not scored (Round 113)",
+    "_cohesion_threshold": 0.3,
+    "_community_oversized": 50,
+    "_community_min_size": 5,
+    "_extra_excludes": [],
+    "excludes_matched": {},
+    "excludes_files_matched": {}
+  },
+  "large_functions_critical": [],
+  "large_functions_penalty": 0,
+  "architecture_score": 85.7,
+  "_source": "framework-independent",
+  "_graph_files": 70,
+  "_source_files": 70,
+  "_unparsed_files": [],
+  "_build_type": "update",
+  "_baseline_sha": "9eaad0c27a11b95a121d2ed3a46e50e627f2dc23",
+  "_baseline_phase": 4
+}

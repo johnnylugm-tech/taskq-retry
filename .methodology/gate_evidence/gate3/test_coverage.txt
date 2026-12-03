@@ -1,36 +1,8 @@
-============================= test session starts ==============================
-platform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0
-benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-rootdir: /Users/johnny/projects/taskq-retry
-configfile: setup.cfg
-plugins: platformdirs-4.12.4, benchmark-5.2.3, cov-7.1.0, anyio-4.15.1
-collected 290 items
-
-03-development/tests/integration/test_nfr10_integration.py ............  [  4%]
-03-development/tests/nfr/test_nfr_declared_integration.py .............. [  8%]
-...                                                                      [ 10%]
-03-development/tests/nfr/test_nfr_declared_static.py ................... [ 16%]
-..............                                                           [ 21%]
-03-development/tests/test_bughunt_command_parse.py ..                    [ 22%]
-03-development/tests/test_bughunt_drain_pending.py ..                    [ 22%]
-03-development/tests/test_bughunt_migration_multiresult.py .             [ 23%]
-03-development/tests/test_bughunt_output_buffer.py ..                    [ 23%]
-03-development/tests/test_bughunt_run_executor.py ..                     [ 24%]
-03-development/tests/test_config_keys.py .......................         [ 32%]
-03-development/tests/test_fr01.py .......................                [ 40%]
-03-development/tests/test_fr02.py .........................              [ 48%]
-03-development/tests/test_fr03.py .................                      [ 54%]
-03-development/tests/test_fr04.py ......                                 [ 56%]
-03-development/tests/test_fr05.py ................                       [ 62%]
-03-development/tests/test_fr06.py .........                              [ 65%]
-03-development/tests/test_fr07.py ..........                             [ 68%]
-03-development/tests/test_fr08.py ...............                        [ 74%]
-03-development/tests/test_fr09.py .............                          [ 78%]
-03-development/tests/test_fr10.py .................                      [ 84%]
-03-development/tests/test_logging_and_serve.py ...............           [ 89%]
-03-development/tests/test_nfr02_cors.py ........                         [ 92%]
-03-development/tests/test_nfr08_guards.py ......................         [100%]
-
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 73%]
+........................................................................ [ 97%]
+......                                                                   [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.11/site-packages/fastapi/testclient.py:1
   /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -81,7 +53,7 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/repository/unit_of_work.py         20      0   100%
 03-development/src/taskq_api/service/__init__.py                 0      0   100%
 03-development/src/taskq_api/service/auth.py                    32      0   100%
-03-development/src/taskq_api/service/executor.py               113      0   100%
+03-development/src/taskq_api/service/executor.py               122      0   100%
 03-development/src/taskq_api/service/health.py                  22      0   100%
 03-development/src/taskq_api/service/keys.py                    11      0   100%
 03-development/src/taskq_api/service/metrics.py                 24      0   100%
@@ -91,17 +63,17 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/tasks.py                   41      0   100%
 03-development/src/taskq_api/service/validation.py               7      0   100%
 ------------------------------------------------------------------------------------------
-TOTAL                                                          828      0   100%
+TOTAL                                                          837      0   100%
 Coverage JSON written to file .sessi-work/coverage.json
 
 --------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------
 Name (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.6090 (1.0)      1.9294 (1.0)      1.7041 (1.0)      0.0547 (1.0)      1.6968 (1.0)      0.0471 (1.0)          27;6  586.8153 (1.0)         100           1
-test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4332 (1.51)     2.9025 (1.50)     2.5404 (1.49)     0.0704 (1.29)     2.5314 (1.49)     0.0753 (1.60)         28;2  393.6356 (0.67)        100           1
+test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.6124 (1.0)      1.9193 (1.0)      1.7121 (1.0)      0.0536 (1.0)      1.7072 (1.0)      0.0567 (1.0)          23;5  584.0933 (1.0)         100           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4714 (1.53)     3.0272 (1.58)     2.5951 (1.52)     0.0856 (1.60)     2.5794 (1.51)     0.0986 (1.74)         19;3  385.3342 (0.66)        100           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
-======================= 290 passed, 2 warnings in 22.58s =======================
+294 passed, 2 warnings in 24.19s

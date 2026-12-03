@@ -140,3 +140,31 @@ def test_bughunt_cancel_reaps_grandchild(engine, tmp_path):
             os.kill(grandchild_pid, 9)
         except ProcessLookupError:
             pass
+
+
+def test_bughunt_kill_group_tolerates_already_exited_child():
+    """service/executor#3: killing the group of a child that already exited must not raise."""
+
+    async def scenario():
+        proc = await asyncio.create_subprocess_exec(sys.executable, "-c", "pass", start_new_session=True)
+        await proc.wait()
+        executor._kill_process_group(proc)
+        return proc.returncode
+
+    assert asyncio.run(scenario()) == 0
+
+
+def test_bughunt_kill_group_never_signals_own_process_group():
+    """service/executor#3: a child sharing our process group must be killed alone, never the group.
+
+    If the child is not a group leader (e.g. start_new_session is lost), os.getpgid(child) is the
+    caller's own group; SIGKILLing it would take down the server (and its test runner) with it.
+    """
+
+    async def scenario():
+        proc = await asyncio.create_subprocess_exec(sys.executable, "-c", "import time; time.sleep(30)")
+        assert os.getpgid(proc.pid) == os.getpgrp()
+        executor._kill_process_group(proc)
+        return await asyncio.wait_for(proc.wait(), 5.0)
+
+    assert asyncio.run(scenario()) == -9

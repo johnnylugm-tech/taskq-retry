@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-02T14:32:51Z",
+  "generated_at": "2026-12-03T16:32:52Z",
   "metrics": {
     "03-development/src/migrations/__init__.py": {
       "CONFIDENCE.HIGH": 0,
@@ -479,7 +479,7 @@
       "SEVERITY.LOW": 1,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 142,
+      "loc": 159,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -596,14 +596,14 @@
       "SEVERITY.LOW": 1,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 1247,
+      "loc": 1264,
       "nosec": 0,
       "skipped_tests": 0
     }
   },
   "results": [
     {
-      "code": "135         \"\"\"\n136         assert self._group is not None, \"Executor.start() must be called before submit()\"\n137         job = self._group.create_task(self._job(run_id, command, timeout))\n",
+      "code": "155         \"\"\"\n156         assert self._group is not None, \"Executor.start() must be called before submit()\"\n157         job = self._group.create_task(self._job(run_id, command, timeout))\n",
       "col_offset": 8,
       "end_col_offset": 89,
       "filename": "03-development/src/taskq_api/service/executor.py",
@@ -614,9 +614,9 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 136,
+      "line_number": 156,
       "line_range": [
-        136
+        156
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
       "test_id": "B101",

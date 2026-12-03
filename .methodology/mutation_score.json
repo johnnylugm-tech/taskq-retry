@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-02T14:32:42.890247+00:00",
+  "generated_at": "2026-12-03T16:36:47.270554+00:00",
   "tool": "mutmut",
   "score": 98.2,
-  "killed": 273,
+  "killed": 278,
   "survived": 5,
   "paths_to_mutate": "03-development/src/taskq_api/repository, 03-development/src/taskq_api/service",
   "paths_to_exclude": [
     "__init__.py"
   ],
   "mutated_files": 19,
-  "cache_sha256": "1449e2efd0eb11299380953c52af50bfed0d388199128668cf722b558f422f81",
-  "enforcer_sha": "3ea5d9531e8644f28d28d95b4a57fcaefef72317"
+  "cache_sha256": "1a352eb725df6727f1acae2fbe4a636ec77e4010c624d782f71c2e9443120d52",
+  "enforcer_sha": "35ab9d42ba5a8f9acbae34b68d33dbff57ef871f"
 }

@@ -4,6 +4,6 @@
 
 {
   "project_score": 96.3,
-  "project_avg_cc": 1.7,
-  "total_lloc": 1065
+  "project_avg_cc": 1.71,
+  "total_lloc": 1076
 }

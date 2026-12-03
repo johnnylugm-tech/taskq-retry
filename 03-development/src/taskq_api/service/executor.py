@@ -65,9 +65,14 @@ def _kill_process_group(proc: "asyncio.subprocess.Process") -> None:
     The task is spawned with start_new_session=True, making its direct child the leader of a new
     process group; signalling that group (not just proc.pid) terminates any process the task
     forked, preventing orphans that would survive and defeat the T-13 concurrency cap.
+    A child that shares our own group is killed alone: signalling that group would kill us too.
     """
     try:
-        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        pgid = os.getpgid(proc.pid)
+        if pgid == os.getpgrp():
+            proc.kill()
+        else:
+            os.killpg(pgid, signal.SIGKILL)
     except ProcessLookupError:
         pass  # the direct child already exited; nothing left in the group to signal
 
