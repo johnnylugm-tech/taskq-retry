@@ -1,10 +1,16 @@
 {
   "gate": 1,
   "phase": 4,
-  "fr_id": "FR-08",
-  "overall_score": 99.55,
+  "fr_id": "FR-09",
+  "overall_score": 100.0,
   "quality_complete": true,
   "rounds_used": 1,
+  "tool_outputs": {
+    "test_coverage": ".sessi-work/coverage_FR-09.json",
+    "linting": ".sessi-work/round_1/tools/linting.txt",
+    "type_safety": ".sessi-work/round_1/tools/type_safety.txt",
+    "architecture_constraints": ".sessi-work/round_1/tools/architecture_constraints.txt"
+  },
   "breakdown": {
     "linting": {
       "score": 100.0,
@@ -18,7 +24,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796282624831\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.193\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796282867324\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.216\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,11 +33,10 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 40,
+      "tests_passed": 13,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_outputs": ".sessi-work/coverage_FR-08.json",
-      "tool_evidence": "======================== 40 passed, 1 warning in 10.37s ========================\n03-development/src/taskq_api/app.py                   49      1    98%   49\n03-development/src/taskq_api/service/executor.py     113      2    98%   47, 84\n03-development/src/taskq_api/service/runner.py         5      0   100%\n--------------------------------------------------------------------------------\nTOTAL                                                167      3    98%\n",
+      "tool_evidence": "13 passed in 0.55s; FR-09 files coverage 100.0% (routes_health, routes_metrics, service/health, service/metrics, repository/health all 100%); spec tests 8/8 present & passing",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -40,9 +45,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-08.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-09.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-08",
+      "coverage_scope_fr": "FR-09",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -50,8 +55,7 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "Layered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
-      "evidence_file": ".sessi-work/round_1/tools/architecture_constraints.txt",
+      "tool_evidence": "Layered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
@@ -103,16 +107,16 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "188e5da837c3f81a37101051d741d8a9248275f0bba25686954a326eb825ed8c",
+      "sha256": "370ecd4d0637f70ed14e6b6ae10aef777849d3f4d20fe4504dc0ddc312d5a4b3",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796282624831\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.193\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796282867324\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.216\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "b37522f3118d56b6f47702853056630a322248cbcf2672370ff211bb31f5e680",
-      "bytes": 459,
-      "head": "======================== 40 passed, 1 warning in 10.37s ========================\n03-development/src/taskq_api/app.py                   49      1    98%   49\n03-development/src/taskq_api/service/executor.py     113      2    98%   47, 84\n03-development/src/taskq_api/service/runner.py         5      0   100%\n--------------------------------------------------------------------------------\nTOTAL                                                167      3    98%"
+      "sha256": "c60317b808abd37f8f994184713c7397a2a4a04909850610917e4f50906363ff",
+      "bytes": 174,
+      "head": "13 passed in 0.55s; FR-09 files coverage 100.0% (routes_health, routes_metrics, service/health, service/metrics, repository/health all 100%); spec tests 8/8 present & passing"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
@@ -122,7 +126,7 @@
       "head": "Layered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.55,
+  "composite_score": 100.0,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
