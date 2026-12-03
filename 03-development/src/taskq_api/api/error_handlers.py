@@ -3,6 +3,7 @@
 [FR-10] Citations: SPEC.md:166, SPEC.md:344-347. CancelledError derives from
 BaseException, so it is never caught here and propagates (AC-10.6).
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 import logging
 
 from fastapi import FastAPI, Request

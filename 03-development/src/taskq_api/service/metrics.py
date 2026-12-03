@@ -2,6 +2,7 @@
 
 [FR-09] Citations: SPEC.md:158.
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 import threading
 from typing import Any
 

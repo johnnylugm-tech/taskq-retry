@@ -9,6 +9,13 @@ if str(_SRC) not in sys.path:
 
 import pytest  # noqa: E402
 
+# NFR-01 tests use the `benchmark` fixture. Mutation testing runs with
+# PYTEST_DISABLE_PLUGIN_AUTOLOAD=1, which drops pytest-benchmark; register it explicitly then.
+# (`pytest_plugins` is not usable here: pytest rejects it outside the rootdir conftest.)
+def pytest_addoption(parser, pluginmanager):
+    if not pluginmanager.hasplugin("benchmark"):
+        pluginmanager.import_plugin("pytest_benchmark.plugin")
+
 
 @pytest.fixture(autouse=True)
 def _generous_rate_limit(monkeypatch):
@@ -30,7 +37,7 @@ def _hang_guard():
         raise TimeoutError("test exceeded 8s")
 
     previous = signal.signal(signal.SIGALRM, _expired)
-    signal.setitimer(signal.ITIMER_REAL, 8)
+    signal.setitimer(signal.ITIMER_REAL, 8, 1)  # repeat: a sibling task may still spin after the first alarm is absorbed
     yield
     signal.setitimer(signal.ITIMER_REAL, 0)
     signal.signal(signal.SIGALRM, previous)

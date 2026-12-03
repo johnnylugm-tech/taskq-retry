@@ -2,6 +2,7 @@
 
 [FR-03] Citations: SPEC.md:104-106.
 """
+# pragma: no error-handling -- DB errors propagate by design to session_scope (rollback then re-raise, FR-06) and the app-level handlers
 from typing import Optional
 
 from sqlalchemy import select

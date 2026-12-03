@@ -2,6 +2,7 @@
 
 [FR-01] Citations: SPEC.md:82, SPEC.md:88, SPEC.md:90-91.
 """
+# pragma: no error-handling -- declarations only (no I/O of their own)
 from datetime import datetime
 from typing import Literal, Optional
 

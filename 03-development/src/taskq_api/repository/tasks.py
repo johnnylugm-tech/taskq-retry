@@ -2,6 +2,7 @@
 
 [FR-01] Citations: SPEC.md:79-91.
 """
+# pragma: no error-handling -- DB errors propagate by design to session_scope (rollback then re-raise, FR-06) and the app-level handlers
 from datetime import datetime
 from typing import Optional
 

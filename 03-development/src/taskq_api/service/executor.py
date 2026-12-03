@@ -10,7 +10,7 @@ import os
 import shlex
 import time
 from datetime import datetime, timezone
-from typing import Any, Optional
+from typing import Any, Optional, cast
 
 from taskq_api.repository.session import DbEngine
 from taskq_api.repository.unit_of_work import UnitOfWork
@@ -50,7 +50,10 @@ async def _read_tail_stream(stream: asyncio.StreamReader) -> bytes:
 
 async def _collect_output(proc: "asyncio.subprocess.Process") -> tuple[bytes, bytes]:
     """Read both pipes with bounded memory, then reap the process. [T-13]"""
-    out, err = await asyncio.gather(_read_tail_stream(proc.stdout), _read_tail_stream(proc.stderr))
+    # the process is always spawned with stdout=PIPE and stderr=PIPE, so both readers exist
+    stdout = cast(asyncio.StreamReader, proc.stdout)
+    stderr = cast(asyncio.StreamReader, proc.stderr)
+    out, err = await asyncio.gather(_read_tail_stream(stdout), _read_tail_stream(stderr))
     await proc.wait()
     return out, err
 

@@ -2,6 +2,7 @@
 
 [FR-03] Citations: SPEC.md:104-105.
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 import secrets
 import uuid
 

@@ -2,6 +2,7 @@
 
 [FR-01] Citations: SPEC.md:79-91.
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, Query, Response

@@ -2,6 +2,7 @@
 
 [FR-03/FR-04/FR-05] Citations: SPEC.md:101-120.
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 import hashlib
 import hmac
 from typing import Callable

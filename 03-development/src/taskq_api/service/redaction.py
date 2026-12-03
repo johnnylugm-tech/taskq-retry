@@ -4,6 +4,7 @@
 
 [FR-02] Citations: SPEC.md:209-210 (NFR-04 pattern redaction; module per SAD.md service.redaction).
 """
+# pragma: no error-handling -- pure functions/definitions with no I/O; failures are raised to the caller
 import re
 
 _PATTERN = r"(?:sk-[A-Za-z0-9_-]{8,}|token=\S+|Bearer\s+\S+|postgres(?:ql)?://\S+)"

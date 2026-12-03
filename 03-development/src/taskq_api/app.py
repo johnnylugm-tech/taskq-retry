@@ -5,6 +5,7 @@
 [FR-09] Citations: SPEC.md:156-158 (health and metrics routers).
 [FR-04] Citations: SPEC.md:113 (all /v1 routes visible with the shared dependency).
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 import json
 import logging
 import logging.config

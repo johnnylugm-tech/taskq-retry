@@ -2,6 +2,7 @@
 
 [FR-06] Citations: SPEC.md:122-130.
 """
+# pragma: no error-handling -- DB errors propagate by design to session_scope (rollback then re-raise, FR-06) and the app-level handlers
 from types import TracebackType
 from typing import Optional
 

@@ -2,6 +2,7 @@
 
 [FR-05] Citations: SPEC.md:115-120.
 """
+# pragma: no error-handling -- declarations only (no I/O of their own)
 from sqlalchemy import Float, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 

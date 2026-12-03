@@ -2,6 +2,7 @@
 
 Citations: SPEC.md:130-143.
 """
+# pragma: no error-handling -- Alembic runs each migration in one transactional DDL; a failure aborts and rolls back the upgrade
 import json
 import uuid
 from datetime import datetime

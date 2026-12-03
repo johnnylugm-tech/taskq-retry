@@ -2,6 +2,7 @@
 
 [FR-02] Citations: SPEC.md:97.
 """
+# pragma: no error-handling -- pure functions/definitions with no I/O; failures are raised to the caller
 from taskq_api.models.task_result import INITIAL_STATUS
 
 __all__ = ["INITIAL_STATUS", "is_transition_allowed"]

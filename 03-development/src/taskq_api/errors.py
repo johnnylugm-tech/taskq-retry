@@ -2,6 +2,7 @@
 
 [FR-10] Citations: SPEC.md:88-89, SPEC.md:164-168.
 """
+# pragma: no error-handling -- pure functions/definitions with no I/O; failures are raised to the caller
 import logging
 import uuid
 

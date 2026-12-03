@@ -2,6 +2,7 @@
 
 [FR-01] Citations: SPEC.md:308.
 """
+# pragma: no error-handling -- declarations only (no I/O of their own)
 import uuid
 from datetime import datetime, timezone
 

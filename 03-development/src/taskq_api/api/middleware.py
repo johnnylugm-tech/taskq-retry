@@ -4,6 +4,7 @@
 `require_scope` dependency (SAD section 4); /healthz and /readyz never use it.
 [NFR-02] Citations: SPEC.md:193, SPEC.md:298 (CORS denies every origin unless listed).
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 from typing import NamedTuple
 
 from fastapi import FastAPI

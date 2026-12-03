@@ -59,3 +59,17 @@ def test_bughunt_large_output_is_not_fully_buffered(tmp_path):
         assert peak < _PEAK_LIMIT_BYTES, f"peak traced memory {peak} bytes: full output was buffered"
     finally:
         engine.dispose()
+
+
+def test_bughunt_read_tail_stream_returns_only_tail_and_stops_at_eof():
+    """The reader must keep the last TAIL_BYTES and return at EOF (a spin at EOF would hang the loop)."""
+    async def drive():
+        reader = asyncio.StreamReader()
+        reader.feed_data(b"a" * (executor.TAIL_BYTES + 10))
+        reader.feed_data(b"tail-marker")
+        reader.feed_eof()
+        return await executor._read_tail_stream(reader)
+
+    data = asyncio.run(drive())
+    assert len(data) == executor.TAIL_BYTES
+    assert data.endswith(b"tail-marker")

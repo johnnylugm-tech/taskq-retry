@@ -3,6 +3,7 @@
 [FR-03] Citations: SPEC.md:105.
 [NFR-02] Citations: SPEC.md:54, SPEC.md:301-302 (`serve` listens on TASKQ_HOST:TASKQ_PORT).
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 import argparse
 import os
 

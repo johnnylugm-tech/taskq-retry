@@ -237,7 +237,7 @@ def test_nfr04_sensitive_lines_replaced_with_redacted():
     min_secret_length, unredacted_matches = "8", "0"
     pattern = re.compile(r"(sk-[A-Za-z0-9_-]{8,}|token=\S+|Bearer\s+\S+|postgres(ql)?://[^\s]+)")
     secret = "A" * int(min_secret_length)
-    sensitive = [f"key sk-{secret}", f"auth token=abc123 end", f"Authorization: Bearer {secret}",
+    sensitive = [f"key sk-{secret}", "auth token=abc123 end", f"Authorization: Bearer {secret}",
                  "dsn postgresql://taskq:s3cretPassw0rd@db.internal/taskq", "dsn postgres://u:pw@host/db"]
     clean = ["plain output line", "sk-short is too short"]
     text = "\n".join([sensitive[0], clean[0], *sensitive[1:], clean[1]])

@@ -2,6 +2,7 @@
 
 [FR-02] Citations: SPEC.md:93-99.
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 import uuid
 from datetime import datetime
 from typing import Optional

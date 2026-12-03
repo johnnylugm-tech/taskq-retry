@@ -3,6 +3,7 @@
 [FR-04] Citations: SPEC.md:158 (GET /v1/metrics requires scope admin), SPEC.md:113.
 [FR-09] Citations: SPEC.md:158 (counts, latency percentiles, rate-limit rejections).
 """
+# pragma: no error-handling -- errors propagate by design to session_scope and the app-level exception handlers (errors.py, error_handlers.py)
 from typing import Any
 
 from fastapi import APIRouter, Depends, Request
