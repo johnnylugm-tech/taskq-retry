@@ -317,7 +317,13 @@
       "fr_scope": "all",
       "overall_score": 96.37
     },
-    "gate3": null,
+    "gate3": {
+      "score": 98.93800000000003,
+      "quality_complete": false,
+      "rounds_used": 3,
+      "open_critical": 0,
+      "open_high": 0
+    },
     "gate4": null
   }
 }

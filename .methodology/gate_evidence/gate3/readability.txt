@@ -1,0 +1,9 @@
+run-tool  tool=readability-v2  project=/Users/johnny/projects/taskq-retry
+  returncode: 0
+  score:      96.3
+  --- output (first 500 chars) ---
+{
+  "project_score": 96.3,
+  "project_avg_cc": 1.7,
+  "total_lloc": 1065
+}

@@ -1,7 +1,7 @@
 {
   "gate": 1,
   "phase": 4,
-  "fr_id": "FR-09",
+  "fr_id": "FR-01",
   "overall_score": 100.0,
   "quality_complete": true,
   "rounds_used": 1,
@@ -9,7 +9,8 @@
     "linting": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "All checks passed!",
+      "tool_evidence": "All checks passed!\n",
+      "evidence_file": ".sessi-work/round_1/tools/linting.txt",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/linting_harness.txt",
       "effective_threshold": 100.0,
@@ -18,7 +19,8 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1793710997575\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.192\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796281025762\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.253\n    }\n}\n\n",
+      "evidence_file": ".sessi-work/round_1/tools/type_safety.txt",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,10 +29,12 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 13,
+      "tests_passed": 23,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_evidence": "13 passed, 2 warnings; FR-09 coverage 74/74 statements = 100%; 8/8 required tests present",
+      "tool_evidence": "ent/src/taskq_api/api/schemas.py             19      0   100%\n03-development/src/taskq_api/models/task.py             14      0   100%\n03-development/src/taskq_api/repository/tasks.py        28      0   100%\n03-development/src/taskq_api/service/tasks.py           41      0   100%\n03-development/src/taskq_api/service/validation.py       7      0   100%\n------------------------------------------------------------------------\nTOTAL                                                  130      0   100%\n",
+      "tool_outputs": ".sessi-work/coverage_FR-01.json",
+      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -39,9 +43,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-09.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-01.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-09",
+      "coverage_scope_fr": "FR-01",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -49,16 +53,17 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "Analyzed 66 files, 156 dependencies. Contracts: 5 kept, 0 broken.",
+      "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 66 files, 155 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.",
+      "evidence_file": ".sessi-work/round_1/tools/architecture_constraints.txt",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
       "passed": true
     }
   },
-  "enforcer_sha": "7de9ce103f6bf6f121251c193ba6e58682118282",
+  "enforcer_sha": "35ab9d42ba5a8f9acbae34b68d33dbff57ef871f",
   "enforcer_surface": {
-    "core/quality_gate": "aa378ccd1d28477d07f6388a113bc2a1eb6e7de9",
+    "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
     "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
     "harness/gate_configs": "d91e4c3c9409081ea44b75ae3060f3293fa59cab"
   },
@@ -80,16 +85,16 @@
     "mutation_testing::setup.cfg": {
       "source": "setup.cfg (score-altering exclusions)",
       "kind": "file",
-      "sha256": "13be913bf0b4a5c106b3da86bce3593c147212b54acb8e1e1f3561bf375d954c",
-      "bytes": 379,
-      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n\n\n[coverage:run]\nomit =\n    03-development/src/taskq_api/__main__.py"
+      "sha256": "7b399992ca2bae0d57fe70bf515388b2ad5dd350fee10e1e69db6438115b2c70",
+      "bytes": 682,
+      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n\n\n[coverage:run]\nomit =\n    03-development/src/taskq_api/__main__.py\n\n[tool:pytest]\n# harness/ is the vendored harness-methodology submodule with its own suite (written to run from inside\n# harness/); it is not this project's tests. The gate's benchmark run is `pytest <project root>`.\nnorecursedirs = .* build dist CVS _darcs {arch} *.egg venv .venv node_modules harness"
     },
     "test_coverage::setup.cfg": {
       "source": "setup.cfg (score-altering exclusions)",
       "kind": "file",
-      "sha256": "13be913bf0b4a5c106b3da86bce3593c147212b54acb8e1e1f3561bf375d954c",
-      "bytes": 379,
-      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n\n\n[coverage:run]\nomit =\n    03-development/src/taskq_api/__main__.py"
+      "sha256": "7b399992ca2bae0d57fe70bf515388b2ad5dd350fee10e1e69db6438115b2c70",
+      "bytes": 682,
+      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n\n\n[coverage:run]\nomit =\n    03-development/src/taskq_api/__main__.py\n\n[tool:pytest]\n# harness/ is the vendored harness-methodology submodule with its own suite (written to run from inside\n# harness/); it is not this project's tests. The gate's benchmark run is `pytest <project root>`.\nnorecursedirs = .* build dist CVS _darcs {arch} *.egg venv .venv node_modules harness"
     },
     "linting": {
       "source": "tool_evidence (inline)",
@@ -101,23 +106,23 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "94d5e86a5f024820e3b054c6bb77e1f64666eab626fb50adff4df2460ea3521a",
+      "sha256": "239bc3a3bbeb994a570b65ed15172d527edc7f97ed517d3ac9c455ee7f3cf3f4",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1793710997575\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.192\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796281025762\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.253\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "ef22a8c843fa244f825c513457b4173002171e8e5b4c84eb3ac99f9dbc1528db",
-      "bytes": 89,
-      "head": "13 passed, 2 warnings; FR-09 coverage 74/74 statements = 100%; 8/8 required tests present"
+      "sha256": "7f33e4906e74c25258655954b08d902eba306c078455d18576da2e7204dcdb1d",
+      "bytes": 499,
+      "head": "ent/src/taskq_api/api/schemas.py             19      0   100%\n03-development/src/taskq_api/models/task.py             14      0   100%\n03-development/src/taskq_api/repository/tasks.py        28      0   100%\n03-development/src/taskq_api/service/tasks.py           41      0   100%\n03-development/src/taskq_api/service/validation.py       7      0   100%\n------------------------------------------------------------------------\nTOTAL                                                  130      0   100%"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "ef236815b94de55cc8790643bba34a70e128aff1964010386b502799d0ee66aa",
-      "bytes": 65,
-      "head": "Analyzed 66 files, 156 dependencies. Contracts: 5 kept, 0 broken."
+      "sha256": "9d64cd7d5c2acc977acfd338c5157c2e555c1fde8d9a7633f3f343ad3c5fea8b",
+      "bytes": 401,
+      "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 66 files, 155 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
   "composite_score": 100.0,

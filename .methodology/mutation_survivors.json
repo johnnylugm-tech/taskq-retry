@@ -1,8 +1,39 @@
 {
-  "generated_at": "2026-10-11T12:59:59.380745+00:00",
+  "generated_at": "2026-12-02T14:32:42.888396+00:00",
   "tool": "mutmut",
-  "survivor_count": 0,
-  "survivors": [],
-  "raw": "To apply a mutant on disk:\n    mutmut apply <id>\n\nTo show a mutant:\n    mutmut show <id>",
-  "reported_total": null
+  "survivor_count": 5,
+  "survivors": [
+    {
+      "file": "/Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/executor.py",
+      "line": null,
+      "mutant_id": "291",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/executor.py",
+      "line": null,
+      "mutant_id": "297",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/executor.py",
+      "line": null,
+      "mutant_id": "302",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/executor.py",
+      "line": null,
+      "mutant_id": "305",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/redaction.py",
+      "line": null,
+      "mutant_id": "283",
+      "mutator": null
+    }
+  ],
+  "raw": "To apply a mutant on disk:\n    mutmut apply <id>\n\nTo show a mutant:\n    mutmut show <id>\n\n\nSurvived 🙁 (5)\n\n---- /Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/executor.py (4) ----\n\n291, 297, 302, 305\n\n---- /Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/redaction.py (1) ----\n\n283",
+  "reported_total": 5
 }

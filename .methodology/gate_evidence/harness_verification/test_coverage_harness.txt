@@ -2,10 +2,11 @@
 # returncode: 0
 # agent_score: 100.0 | threshold: 80.0
 
-........................................................................ [ 25%]
-........................................................................ [ 51%]
-........................................................................ [ 76%]
-.................................................................        [100%]
+........................................................................ [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 74%]
+........................................................................ [ 99%]
+..                                                                       [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.11/site-packages/fastapi/testclient.py:1
   /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -26,7 +27,7 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/migrations/versions/__init__.py               0      0   100%
 03-development/src/migrations/versions/v1_initial.py            12      0   100%
 03-development/src/migrations/versions/v2_tags.py               16      0   100%
-03-development/src/migrations/versions/v3_split_results.py      50      0   100%
+03-development/src/migrations/versions/v3_split_results.py      56      0   100%
 03-development/src/taskq_api/__init__.py                         0      0   100%
 03-development/src/taskq_api/api/__init__.py                     0      0   100%
 03-development/src/taskq_api/api/deps.py                         2      0   100%
@@ -34,7 +35,7 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/api/middleware.py                  19      0   100%
 03-development/src/taskq_api/api/routes_health.py                9      0   100%
 03-development/src/taskq_api/api/routes_metrics.py               9      0   100%
-03-development/src/taskq_api/api/routes_runs.py                 40      0   100%
+03-development/src/taskq_api/api/routes_runs.py                 36      0   100%
 03-development/src/taskq_api/api/routes_tasks.py                21      0   100%
 03-development/src/taskq_api/api/schemas.py                     19      0   100%
 03-development/src/taskq_api/app.py                             49      0   100%
@@ -56,7 +57,7 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/repository/unit_of_work.py         20      0   100%
 03-development/src/taskq_api/service/__init__.py                 0      0   100%
 03-development/src/taskq_api/service/auth.py                    32      0   100%
-03-development/src/taskq_api/service/executor.py                94      0   100%
+03-development/src/taskq_api/service/executor.py               113      0   100%
 03-development/src/taskq_api/service/health.py                  22      0   100%
 03-development/src/taskq_api/service/keys.py                    11      0   100%
 03-development/src/taskq_api/service/metrics.py                 24      0   100%
@@ -66,16 +67,16 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/tasks.py                   41      0   100%
 03-development/src/taskq_api/service/validation.py               7      0   100%
 ------------------------------------------------------------------------------------------
-TOTAL                                                          807      0   100%
+TOTAL                                                          828      0   100%
 
 --------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------
 Name (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.6932 (1.0)      2.4683 (1.0)      2.0828 (1.0)      0.2073 (1.0)      2.0984 (1.0)      0.3084 (1.0)          39;0  480.1282 (1.0)         100           1
-test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4366 (1.44)     3.5129 (1.42)     2.9408 (1.41)     0.3348 (1.62)     2.9982 (1.43)     0.6697 (2.17)         50;0  340.0435 (0.71)        100           1
+test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.6367 (1.0)      1.9793 (1.0)      1.7390 (1.0)      0.0621 (1.14)     1.7247 (1.0)      0.0632 (1.05)         26;7  575.0487 (1.0)         100           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4142 (1.48)     2.7327 (1.38)     2.5627 (1.47)     0.0545 (1.0)      2.5636 (1.49)     0.0601 (1.0)          30;2  390.2175 (0.68)        100           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
-281 passed, 2 warnings in 21.03s
+290 passed, 2 warnings in 22.31s

@@ -323,7 +323,7 @@ Rules: no skip/xfail, every test has an assert (NFR-09); integration tests drive
 | TC-NFR12-05 | E | .env.example | `grep -c "^TASKQ_" .env.example` | 12 (SPEC §8 #26) | P1 |
 | TC-NFR12-06 | E | Env var defaults | unset all; load config | defaults per SRS 2.1; invalid values (LOG_LEVEL=TRACE, PORT=abc) rejected with clear error | P1 |
 
-### NFR-99 Ambiguity resolution
+### NFR-99 Ambiguity resolution (AC-N99.1)
 | ID | Cat | Description | Input | Expected | Pri |
 |----|-----|-------------|-------|----------|-----|
 | TC-NFR99-01 | E | Each of 7 open items has recorded stakeholder resolution or a bug-hunt/flag entry | SRS section 7 vs 04-testing notes | no item silently assumed; unresolved ones flagged "Requires Verification" in TRACEABILITY_MATRIX | P1 |
