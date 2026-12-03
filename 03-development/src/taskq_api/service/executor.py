@@ -8,6 +8,7 @@ import asyncio
 import logging
 import os
 import shlex
+import signal
 import time
 from datetime import datetime, timezone
 from typing import Any, Optional, cast
@@ -58,6 +59,19 @@ async def _collect_output(proc: "asyncio.subprocess.Process") -> tuple[bytes, by
     return out, err
 
 
+def _kill_process_group(proc: "asyncio.subprocess.Process") -> None:
+    """SIGKILL the task's whole process group so forked grandchildren are reaped too. [T-12]
+
+    The task is spawned with start_new_session=True, making its direct child the leader of a new
+    process group; signalling that group (not just proc.pid) terminates any process the task
+    forked, preventing orphans that would survive and defeat the T-13 concurrency cap.
+    """
+    try:
+        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+    except ProcessLookupError:
+        pass  # the direct child already exited; nothing left in the group to signal
+
+
 def _set_status(engine: DbEngine, run_id: str, status: str, **fields: Any) -> None:
     with UnitOfWork(engine) as uow:
         row = uow.get_run(run_id)
@@ -84,7 +98,8 @@ async def execute(engine: DbEngine, run_id: str, command: str, timeout: Optional
             raise ValueError("command is empty after parsing")
         proc = await asyncio.create_subprocess_exec(
             *argv,
-            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+            start_new_session=True)  # own process group so kill reaps forked grandchildren [T-12]
     except (OSError, ValueError) as exc:
         status, err = "failed", str(exc).encode()
     else:
@@ -93,11 +108,11 @@ async def execute(engine: DbEngine, run_id: str, command: str, timeout: Optional
             exit_code = proc.returncode
             status = "done" if exit_code == 0 else "failed"
         except asyncio.TimeoutError:
-            proc.kill()
+            _kill_process_group(proc)
             await proc.wait()
             status = "timeout"
         except asyncio.CancelledError:
-            proc.kill()
+            _kill_process_group(proc)
             await proc.wait()
             raise
     _set_status(
