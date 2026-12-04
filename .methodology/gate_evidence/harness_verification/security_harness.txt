@@ -4,7 +4,7 @@
 
 {
   "errors": [],
-  "generated_at": "2026-12-04T10:40:32Z",
+  "generated_at": "2026-12-04T15:14:27Z",
   "metrics": {
     "/Users/johnny/projects/taskq-retry/03-development/src/migrations/__init__.py": {
       "CONFIDENCE.HIGH": 0,

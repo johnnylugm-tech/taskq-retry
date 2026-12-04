@@ -1,0 +1,46 @@
+run-tool tool=system-verification returncode=0 score=100.0
+.venv/bin/python -m alembic -c alembic.ini upgrade head
+.venv/bin/python -m pytest 03-development/tests -q
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 72%]
+........................................................................ [ 97%]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+03-development/tests/test_fr09.py::test_sec_t16_db_url_password_absent_from_logs
+  /Users/johnny/projects/taskq-retry/03-development/tests/test_fr09.py:183: SAWarning: Query string argument(s) 'password' are not accepted by the pysqlite driver and are being ignored; SQLite URI arguments require that 'uri=true' also be present in the URL. (Background on this warning at: https://sqlalche.me/e/21/squa)
+    app.state.engine = create_engine(db_url)  # unreachable host: readyz must fail without leaking
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+--------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------
+Name (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.5717 (1.0)      1.9101 (1.0)      1.6974 (1.0)      0.0596 (1.0)      1.6879 (1.0)      0.0759 (1.02)         31;2  589.1297 (1.0)         100           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4201 (1.54)     7.4063 (3.88)     2.6146 (1.54)     0.4908 (8.23)     2.5567 (1.51)     0.0742 (1.0)           1;7  382.4718 (0.65)        100           1
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+296 passed, 2 warnings in 26.92s
+{"status":"ok"}
+{"status":"ready"}
+.venv/bin/python -m alembic -c alembic.ini downgrade base
+.venv/bin/python -m alembic -c alembic.ini upgrade head
+verify-system: PASS
+{"ts": "2026-12-04T15:08:55.913711+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Started server process [33077]"}
+{"ts": "2026-12-04T15:08:55.913893+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application startup."}
+{"ts": "2026-12-04T15:08:55.914248+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application startup complete."}
+{"ts": "2026-12-04T15:08:55.914460+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)"}
+{"ts": "2026-12-04T15:08:56.166306+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:54965 - \"GET /healthz HTTP/1.1\" 200"}
+{"ts": "2026-12-04T15:08:56.181270+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:54966 - \"GET /healthz HTTP/1.1\" 200"}
+{"ts": "2026-12-04T15:08:56.195855+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:54967 - \"GET /readyz HTTP/1.1\" 200"}
+{"ts": "2026-12-04T15:08:56.220955+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Shutting down"}
+{"ts": "2026-12-04T15:08:56.323356+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application shutdown."}
+{"ts": "2026-12-04T15:08:56.324567+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application shutdown complete."}
+{"ts": "2026-12-04T15:08:56.324733+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Finished server process [33077]"}

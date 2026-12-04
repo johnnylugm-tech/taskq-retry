@@ -1,6 +1,6 @@
 # Harness-executed: pytest-cov-integration
 # returncode: 0
-# agent_score: 95.0 | threshold: 60.0
+# agent_score: 95.0 | threshold: 75.0
 
 ............                                                             [100%]
 ================================ tests coverage ================================
@@ -54,4 +54,4 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/validation.py               7      1    86%   15
 ------------------------------------------------------------------------------------------
 TOTAL                                                          839     42    95%
-12 passed in 2.52s
+12 passed in 2.50s

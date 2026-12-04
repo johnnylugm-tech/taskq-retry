@@ -1,0 +1,13 @@
+run-tool tool=pyright returncode=0 score=100.0
+{
+    "version": "1.1.409",
+    "time": "1796396848774",
+    "generalDiagnostics": [],
+    "summary": {
+        "filesAnalyzed": 45,
+        "errorCount": 0,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 1.255
+    }
+}
