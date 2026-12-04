@@ -1,105 +1,91 @@
-# Release Notes
+# Release Notes — taskq-retry
 
-> **Generated**: 2026-12-04 15:15:03 UTC
-> **Version**: development
-
----
-
-## Quality Score
-- **Gate 4**: 98.92/100
-
----
-
-## Features
-
-- feat(FR-10): Gate1 PASS — score=99.2 [phase=5]
-- feat(FR-09): Gate1 PASS — score=100.0 [phase=5]
-- feat(FR-08): Gate1 PASS — score=99.0 [phase=5]
-- feat(FR-07): Gate1 PASS — score=99.7 [phase=5]
-- feat(FR-06): Gate1 PASS — score=100.0 [phase=5]
-- feat(FR-05): Gate1 PASS — score=99.7 [phase=5]
-- feat(FR-04): Gate1 PASS — score=100.0 [phase=5]
-- feat(FR-03): Gate1 PASS — score=100.0 [phase=5]
-- feat(FR-02): Gate1 PASS — score=99.2 [phase=5]
-- feat(FR-01): Gate1 PASS — score=100.0 [phase=5]
-- feat(P4-pre-gate3): all 10 FR(s) Gate1 re-eval PASS; ready for Gate 3
-- feat(FR-02): Gate1 PASS — score=99.2 [phase=4]
-- feat(P4-pre-gate3): all 10 FR(s) Gate1 re-eval PASS; ready for Gate 3
-- feat(P4-pre-gate3): all 10 FR(s) Gate1 re-eval PASS; ready for Gate 3
-- feat(P4-pre-gate3): all 10 FR(s) Gate1 re-eval PASS; ready for Gate 3
-- feat(P4-pre-gate3): all 10 FR(s) Gate1 re-eval PASS; ready for Gate 3
-- feat(P4-pre-gate3): all 10 FR(s) Gate1 re-eval PASS; ready for Gate 3
-- feat(P4-pre-gate3): all 10 FR(s) Gate1 re-eval PASS; ready for Gate 3
-- feat(FR-02): Gate1 PASS — score=99.3 [phase=4]
-- feat(P4-pre-gate3): all 10 FR(s) Gate1 re-eval PASS; ready for Gate 3
-
-## Bug Fixes
-
-- fix(service/executor): capture process group at spawn so kill reaps grandchildren after the leader is reaped
-- fix(service/executor): kill task process group on timeout/cancel to reap grandchildren
-- fix(routes_runs): run through bounded Executor with a safe per-run timeout
-- fix(executor): fail run on empty/mis-quoted command instead of stranding it
-- fix(executor): bound subprocess output capture to TAIL_BYTES
-- fix(runner): allow pending -> interrupted so drain can cancel queued runs
-- fix(migrations): v3 downgrade preserves every task_results row per task
-- fix(src): satisfy test_nfr05_public_docstrings_reference_fr_or_nfr
-- fix(migrations): satisfy test_nfr03_failed_migration_rolls_back_to_previous_revision
-- fix(config): satisfy test_nfr07_sbom_json_has_name_version_license_and_direct_transitive
-- fix(tests): satisfy test_nfr09_every_test_function_has_assert
-- fix(service): satisfy test_nfr03_no_bare_except_or_except_exception_pass and test_nfr04_sensitive_lines_replaced_with_redacted
-- fix(FR-03,FR-05): /readyz fails closed again; the test DBs are stamped at migration head
-- fix(FR-01): address Gate1 failures
-- fix(FR-09): address Gate1 failing dims
-- fix(FR-07): address Gate1 failing dims
-- fix(FR-07): address Gate1 failing dims
-- fix(FR-05): address Gate1 failing dims
-- fix(FR-05): address Gate1 failing dims
-- fix(FR-05): address Gate1 failing dims
-
-## Enhancements
-
-- refactor(FR-10): IMPROVE
-- refactor(FR-09): IMPROVE
-- refactor(FR-08): IMPROVE
-- refactor(FR-07): IMPROVE
-- refactor(FR-06): importlinter tracks repository.session replacing db module
-- refactor(FR-06): IMPROVE
-- refactor(FR-05): IMPROVE
-- refactor(FR-04): IMPROVE
-- refactor(FR-03): IMPROVE
-- refactor(FR-02): IMPROVE
-- refactor(FR-01): IMPROVE
-
-## Other
-
-- chore(state): record phase 5 completion
-- handover: advance to Phase 6
-- docs(P5): BASELINE.md — review baseline checkpoint
-- chore(p5): baseline + verification-report artifacts
-- chore: phase 4 clean-up
-- chore(state): record phase 4 completion
-- handover: advance to Phase 5
-- chore(p4): test-plan + coverage + bug-hunt artifacts
-- chore(harness): bump to 6bda0f51 — C5 counts TEST_PLAN cases by the canonical tc_id grammar
-- test(P4): Gate3 PASS score=98.9 — full test suite
-- chore(p4): test-plan + coverage + bug-hunt artifacts
-- chore(harness): bump to 411c0cca — scancode-toolkit 33.0.0; redeploy CI template
-- test(P4): Gate3 PASS score=98.9 — full test suite
-- chore(p4): test-plan + coverage + bug-hunt artifacts
-- chore(harness): bump to 6dfa5ede — deterministic fan-out prompts, no-reply hunt is a limit block, no re-hunt after Gate 3
-- chore(p4): close Gate 3 deferred fixes with evidence
-- test(P4): Gate3 PASS score=97.9 — full test suite
-- chore(p4): test-plan + coverage + bug-hunt artifacts
-- chore(p4-gate3): error-handling pragmas, stream casts and test hardening from Gate 3 rounds
-- chore(harness): bump submodule 3ea5d953 -> 35ab9d42 (finding paths + deterministic deferred-fix recorder)
+| Field | Value |
+|-------|-------|
+| Version | No package version is declared (no `__version__`, no version in `setup.cfg`). Release reference: tag `gate4-20261204-score98` → commit `326c8c8` ("release(P6): Gate4 PASS score=98.9 — pipeline complete") |
+| Date | 2026-12-04 |
+| Prior release | None. No earlier release tag or release commit exists in `git log`; these notes cover the full history from `5a551e5` ("docs: add SPEC.md for taskq-retry", 2026-10-08) to `326c8c8` |
+| Gate 4 composite score | **98.92 / 100** — PASS (`.methodology/quality_manifest.json` → `gate_results.gate4.score = 98.92`, `quality_complete = true`, `open_critical = 0`, `open_high = 0`) |
+| Detailed quality report | [`06-quality/QUALITY_REPORT.md`](06-quality/QUALITY_REPORT.md) (auto-generated by G4c) |
 
 ---
 
-## Known Issues
+## Delivered Functional Requirements
 
-> See `06-quality/QUALITY_REPORT.md` for detailed defect tracking.
-> See `07-risk/RISK_REGISTER.md` for risk-mitigation status.
+All 10 FRs from `.methodology/quality_manifest.json` (`fr_ids`), with Gate 1 scores from `gate_results.gate1`:
+
+| FR | Feature | Gate 1 score |
+|----|---------|--------------|
+| FR-01 | Task resource CRUD API (`/v1/tasks`, cursor pagination, validation, 404/409/422 contract) | 100.0 |
+| FR-02 | Task run endpoint (`/v1/tasks/{id}/runs`) | 99.23 |
+| FR-03 | API key authentication | 100.0 |
+| FR-04 | Scope authorisation (`read` / `write` / `admin`) | 100.0 |
+| FR-05 | Rate limiting (per-key token bucket) | 99.68 |
+| FR-06 | Persistence layer and transaction boundaries | 100.0 |
+| FR-07 | Schema migrations (Alembic v1 → v2 → v3, reversible) | 99.7 |
+| FR-08 | Asynchronous executor (bounded concurrency, timeout, process-group kill) | 99.02 |
+| FR-09 | Health checks and observability (`/healthz`, `/readyz`, `/v1/metrics`) | 100.0 |
+| FR-10 | Error contract (RFC 7807 problem+json) | 99.17 |
+
+FR titles are taken from `05-verification/BASELINE.md` §2.
+
+## Gate history (commit subjects checked against `git log --format='%H %h %s'`)
+
+| Gate | Score (quality_manifest.json) | Commit |
+|------|-------------------------------|--------|
+| Gate 2 (P3 exit) | 96.37 | `be93f02` "feat(P3): Gate2 PASS score=96.4" |
+| Gate 3 (P4 exit) | 98.93 | `917a727` "test(P4): Gate3 PASS score=98.9 — full test suite" (latest of three Gate 3 PASS commits; earliest is `1473f3b` "test(P4): Gate3 PASS score=97.9 — full test suite") |
+| Gate 4 (P6) | 98.92 | `326c8c8` "release(P6): Gate4 PASS score=98.9 — pipeline complete" |
+
+## Notable fixes
+
+From `fix(...)` commits in this history:
+
+- `b56a51e` executor: capture the process group at spawn so kill reaps grandchildren after the leader has been reaped (resolves the one confirmed HIGH bug-hunt finding; `fix_commit` recorded in `.methodology/bug_hunt_report.json`).
+- executor: kill the task process group on timeout/cancel; fail the run on an empty or mis-quoted command; bound subprocess output capture to `TAIL_BYTES`.
+- routes_runs: runs go through the bounded Executor with a per-run timeout.
+- runner: allow `pending -> interrupted` so drain can cancel queued runs.
+- migrations: the v3 downgrade keeps every `task_results` row per task.
+- FR-03/FR-05: `/readyz` fails closed again; test databases are stamped at migration head.
+
+## Quality evidence (Gate 4)
+
+All values below were read from `.methodology/gate4_result.json` (`breakdown`, `verdict = PASS`, `failing_dimensions = []`):
+
+| Dimension | Score | Threshold | Evidence |
+|-----------|-------|-----------|----------|
+| Linting | 100.0 | 90 | `ruff check .` 0 violations |
+| Type safety | 100.0 | 85 | pyright 0 errors / 0 warnings, 45 files |
+| Test coverage | 100.0 | 100 (effective) | `pytest --cov=03-development/src`: 839 stmts, 0 missed; 296 passed. `__main__.py` is omitted from coverage (`setup.cfg [coverage:run] omit`) |
+| Mutation testing | 98.2 | 70 | mutmut: 278 killed / 5 survived, 19 files in `repository` + `service` (`.methodology/mutation_score.json`, `.methodology/gate_evidence/gate4/mutation_testing.json`) |
+| Integration coverage | 95.0 | 75 | 12 integration tests passed; 42 of 839 stmts missed |
+| Security | 99.0 | 80 | bandit HIGH 0 / MEDIUM 0 / LOW 1 (B101 `assert`, `service/executor.py:164`) |
+| Secrets scanning | 100.0 | 100 | gitleaks: 195 commits, no leaks |
+| License compliance | 100.0 | 100 | scancode over `03-development/src/`, 0 non-compliant; SBOM at `08-config/SBOM.json` |
+| Architecture | 100.0 | 80 | CRG architecture check, drift 0.00 vs `crg_baseline_p4.json` |
+| Readability | 96.2 | 80 | avg CC 1.72 |
+| Error handling | 95.0 | 80 | 1 anti-pattern: `repository/session.py:40` `except BaseException` |
+| Documentation | 100.0 | 75 | 98/98 docstrings |
+| Performance | 100.0 | 75 | pytest-benchmark NFR-01 tests well under the p95 targets |
+| Test assertion quality | 98.6 | 70 | 278/282 tests assert |
+| Execute verification target | 100.0 | 100 | `make verify-system` |
+| Traceability | 100.0 | 100 | trace 4a/4b/4c = 100% |
 
 ---
 
-_Report auto-generated by harness-methodology/scripts/generate_release_notes.py_
+## Known Limitations
+
+1. **Open bug-hunt findings.** 12 MEDIUM and 10 LOW confirmed findings in `.methodology/bug_hunt_report.json` are still `open` (counts from `06-quality/QUALITY_REPORT.md`; 0 open CRITICAL/HIGH). The MEDIUM findings include:
+   - `api/schemas.py` / `api/routes_tasks.py`: the list `?status=` filter uses the wrong vocabulary. It accepts `succeeded` and rejects the real statuses `done`, `timeout` and `interrupted`.
+   - `models/task_result.py` / `api/routes_runs.py`: `finished_at` defaults to the creation time, so unfinished runs report a finish timestamp.
+   - `service/executor.py`: the timeout path discards output captured before the kill. A secret that straddles the 4096-byte tail cut can leak a fragment because truncation happens before redaction. An unexpected error during output collection can leak the subprocess and leave the run in `running`. `submit()` queues an unbounded number of coroutines (the semaphore only caps subprocesses).
+   - `service/redaction.py`: a line ending in `Bearer` causes the next line to be merged and destroyed.
+   - `config.py`: numeric getters accept `inf` / `nan`.
+   - `repository/session.py`: when the connection pool is exhausted, the request hangs for about 30 s and then returns HTTP 500 instead of a fast 503.
+   - `api/error_handlers.py`: the correlation id is not stamped on the traceback log line.
+2. **Architecture contract hardening.** The Gate 4 devil's-advocate review (`gate4_result.json` → `devil_advocate_evidence.architecture`) found that `repository/session.py` re-exports SQLAlchemy types under aliases. Because the forbidden contract sets `allow_indirect_imports = True` and the layers contract is non-strict, service and api code use ORM sessions and exceptions while import-linter still reports the contracts KEPT. Strict layers and `allow_indirect_imports = False` are logged as follow-ups and are not applied.
+3. **Zero-assert tests.** 4 tests in `03-development/tests/test_fr03.py` have no `assert` (e.g. `test_fr03_unknown_api_key_value_returns_401`).
+4. **Spec gaps (SRS NFR-99).** The injection-character blacklist is undefined (AC-1.5). The `interrupted` status is missing from the FR-02 state machine (AC-8.1). The metrics percentile set is unspecified (AC-9.5). Source: `05-verification/BASELINE.md` §5.
+5. **Performance figures are means, not p95.** NFR-01 benchmarks record means, not p95 values (`05-verification/BASELINE.md` §4). Memory is not measured.
+6. **No risk register.** `07-risk/` is empty, so no `RISK_REGISTER.md` is delivered.
+7. **Stale headers.** The `CLAUDE.md` harness header shows Gate 3 = 97.9 (from the earlier run at `1473f3b`); the persisted value is 98.93. `05-verification/VERIFICATION_REPORT.md` lists Gate 3 coverage and mutation as `n/a`; the actual values are in `.methodology/mutation_score.json` and `gate4_result.json`.
