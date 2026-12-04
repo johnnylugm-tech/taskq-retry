@@ -38,6 +38,17 @@
         "harness/gate_configs": "d91e4c3c9409081ea44b75ae3060f3293fa59cab"
       },
       "delivered_tree_sha256": "0a4448d566f44b30c408bc61640bcc654656bffde343b568ab6ad2b0ed60ac50"
+    },
+    "4": {
+      "sha": "c58357228560058baebc3db6af3c7ca5d14be76c",
+      "timestamp": "2026-12-04T14:20:00.881611+00:00",
+      "enforcer_sha": "6bda0f519542d8d0809a8e3719ba5634216e6f78",
+      "enforcer_surface": {
+        "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
+        "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
+        "harness/gate_configs": "d91e4c3c9409081ea44b75ae3060f3293fa59cab"
+      },
+      "delivered_tree_sha256": "1487e17b8a458c1091fc82f50856d78aae3256b96a5b1a2f83202aa1b44a1339"
     }
   },
   "test_inventory_checksum": "ae54d409b387af308b1e34993380e894761182195ce9a2faa1c8f66438ac7205",
