@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-04T04:59:28Z",
+  "generated_at": "2026-12-04T10:35:39Z",
   "metrics": {
     "03-development/src/migrations/__init__.py": {
       "CONFIDENCE.HIGH": 0,

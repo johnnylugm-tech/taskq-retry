@@ -23,27 +23,27 @@
 --------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------
 Name (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.5394 (1.0)      1.8595 (1.0)      1.6761 (1.0)      0.0524 (1.0)      1.6708 (1.0)      0.0680 (1.0)          27;4  596.6236 (1.0)         100           1
-test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4097 (1.57)     2.6620 (1.43)     2.5194 (1.50)     0.0557 (1.06)     2.5130 (1.50)     0.0777 (1.14)         29;0  396.9183 (0.67)        100           1
+test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.5518 (1.0)      1.9233 (1.0)      1.6721 (1.0)      0.0578 (1.0)      1.6667 (1.0)      0.0561 (1.0)          30;5  598.0490 (1.0)         100           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4167 (1.56)     2.7894 (1.45)     2.5225 (1.51)     0.0601 (1.04)     2.5238 (1.51)     0.0795 (1.42)         25;2  396.4273 (0.66)        100           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
-296 passed, 2 warnings in 27.13s
+296 passed, 2 warnings in 27.04s
 {"status":"ok"}
 {"status":"ready"}
 .venv/bin/python -m alembic -c alembic.ini downgrade base
 .venv/bin/python -m alembic -c alembic.ini upgrade head
 verify-system: PASS
-{"ts": "2026-12-04T05:05:23.058424+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Started server process [13333]"}
-{"ts": "2026-12-04T05:05:23.058608+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application startup."}
-{"ts": "2026-12-04T05:05:23.058954+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application startup complete."}
-{"ts": "2026-12-04T05:05:23.059169+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)"}
-{"ts": "2026-12-04T05:05:23.310937+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:50632 - \"GET /healthz HTTP/1.1\" 200"}
-{"ts": "2026-12-04T05:05:23.322603+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:50633 - \"GET /healthz HTTP/1.1\" 200"}
-{"ts": "2026-12-04T05:05:23.335548+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:50634 - \"GET /readyz HTTP/1.1\" 200"}
-{"ts": "2026-12-04T05:05:23.365721+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Shutting down"}
-{"ts": "2026-12-04T05:05:23.468123+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application shutdown."}
-{"ts": "2026-12-04T05:05:23.469366+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application shutdown complete."}
-{"ts": "2026-12-04T05:05:23.469549+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Finished server process [13333]"}
+{"ts": "2026-12-04T10:41:05.502393+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Started server process [23688]"}
+{"ts": "2026-12-04T10:41:05.502581+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application startup."}
+{"ts": "2026-12-04T10:41:05.502932+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application startup complete."}
+{"ts": "2026-12-04T10:41:05.503149+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)"}
+{"ts": "2026-12-04T10:41:05.744713+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:53125 - \"GET /healthz HTTP/1.1\" 200"}
+{"ts": "2026-12-04T10:41:05.759549+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:53126 - \"GET /healthz HTTP/1.1\" 200"}
+{"ts": "2026-12-04T10:41:05.775251+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:53127 - \"GET /readyz HTTP/1.1\" 200"}
+{"ts": "2026-12-04T10:41:05.809586+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Shutting down"}
+{"ts": "2026-12-04T10:41:05.911964+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application shutdown."}
+{"ts": "2026-12-04T10:41:05.913268+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application shutdown complete."}
+{"ts": "2026-12-04T10:41:05.913438+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Finished server process [23688]"}
