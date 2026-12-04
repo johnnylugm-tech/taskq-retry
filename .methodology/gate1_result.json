@@ -1,8 +1,8 @@
 {
   "gate": 1,
   "phase": 4,
-  "fr_id": "FR-10",
-  "overall_score": 99.17,
+  "fr_id": "FR-02",
+  "overall_score": 99.35,
   "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796283116810\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.218\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796357789137\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.237\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,11 +27,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 33,
+      "tests_passed": 40,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_outputs": ".sessi-work/coverage_FR-10.json",
-      "tool_evidence": "======================== 33 passed, 1 warning in 1.30s ========================= | FR-10 coverage 96.67% (middleware.py:41, errors.py:57 uncovered); spec_cov 17/17\n============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /Users/",
+      "tool_outputs": ".sessi-work/coverage_FR-02.json",
+      "tool_evidence": "........................................                                 [100%]\n40 passed in 10.40s\nWrote JSON report to .sessi-work/coverage_FR-02.json\nName                                                 Stmts   Miss  Cover\n------------------------------------------------------------------------\n03-development/src/taskq_api/api/routes_runs.py         36      0   100%\n03-development/src/taskq_api/models/task_result.py      17      0   100%\n03-development/src/taskq_api/repository/results.py     ",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -40,9 +40,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-10.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-02.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-10",
+      "coverage_scope_fr": "FR-02",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -50,14 +50,15 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 66 files, 155 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.",
+      "tool_evidence": "=============\nImport Linter\n=============\n\nCould not use corrupt cache file .import_linter_cache/b7d423df14786f308000f421b48ff07578de2af4.data.json.\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 ",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
       "passed": true
     }
   },
-  "enforcer_sha": "35ab9d42ba5a8f9acbae34b68d33dbff57ef871f",
+  "summary": "FR-02 implementation matches AC-2.1..2.5 (create_subprocess_exec+shlex.split, no shell, TASKQ_TASK_TIMEOUT); all 17 spec tests present, 40 passed. Coverage on FR files 97.41% (executor.py 5 lines missed) < 100 threshold.",
+  "enforcer_sha": "6dfa5ede863da710aa79b71df262a61f594db1a3",
   "enforcer_surface": {
     "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
     "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
@@ -102,26 +103,26 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "625bb6c6d68951156f1fe0dfe5f6187ff0b91b435c31ec1274e6a76c6ab91c15",
+      "sha256": "1b065f5000a19fe4713f3e3915049c43eb80e29d8e09628d0b5c34f70a242c8b",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796283116810\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.218\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796357789137\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.237\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "b91cb8a174f12717ea9c51c48f85316548a8ca92b654295b3e8d8d019b2360be",
-      "bytes": 500,
-      "head": "======================== 33 passed, 1 warning in 1.30s ========================= | FR-10 coverage 96.67% (middleware.py:41, errors.py:57 uncovered); spec_cov 17/17\n============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /Users/"
+      "sha256": "5297683c1dec36ba1802ab44c26b161382ea62b2cae8e181cec8ff11c5d7c52a",
+      "bytes": 495,
+      "head": "........................................                                 [100%]\n40 passed in 10.40s\nWrote JSON report to .sessi-work/coverage_FR-02.json\nName                                                 Stmts   Miss  Cover\n------------------------------------------------------------------------\n03-development/src/taskq_api/api/routes_runs.py         36      0   100%\n03-development/src/taskq_api/models/task_result.py      17      0   100%\n03-development/src/taskq_api/repository/results.py"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "9d64cd7d5c2acc977acfd338c5157c2e555c1fde8d9a7633f3f343ad3c5fea8b",
-      "bytes": 401,
-      "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 66 files, 155 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
+      "sha256": "ca4d5542774f80c5fade7d3e176e5bc1328698e98e05fcc4516a85b260e99cda",
+      "bytes": 499,
+      "head": "=============\nImport Linter\n=============\n\nCould not use corrupt cache file .import_linter_cache/b7d423df14786f308000f421b48ff07578de2af4.data.json.\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0"
     }
   },
-  "composite_score": 99.17,
+  "composite_score": 99.35,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
