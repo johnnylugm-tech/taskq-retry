@@ -2,7 +2,7 @@
   "gate": 1,
   "phase": 4,
   "fr_id": "FR-02",
-  "overall_score": 99.35,
+  "overall_score": 99.23,
   "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796357789137\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.237\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796379734422\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.261\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -30,8 +30,9 @@
       "tests_passed": 40,
       "tests_failed": 0,
       "tests_skipped": 0,
+      "tool_evidence": "======================== 40 passed, 1 warning in 10.41s ========================\nWrote JSON report to .sessi-work/coverage_FR-02.json\nTOTAL FR-02 coverage 96.92% (executor.py missing 48,78,80,83,84,110); spec_cov 17/17",
       "tool_outputs": ".sessi-work/coverage_FR-02.json",
-      "tool_evidence": "........................................                                 [100%]\n40 passed in 10.40s\nWrote JSON report to .sessi-work/coverage_FR-02.json\nName                                                 Stmts   Miss  Cover\n------------------------------------------------------------------------\n03-development/src/taskq_api/api/routes_runs.py         36      0   100%\n03-development/src/taskq_api/models/task_result.py      17      0   100%\n03-development/src/taskq_api/repository/results.py     ",
+      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -50,15 +51,15 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "=============\nImport Linter\n=============\n\nCould not use corrupt cache file .import_linter_cache/b7d423df14786f308000f421b48ff07578de2af4.data.json.\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 ",
+      "tool_evidence": "------------------------------------\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\nContracts: 5 kept, 0 broken.",
+      "evidence_file": ".sessi-work/round_1/tools/architecture_constraints.txt",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
       "passed": true
     }
   },
-  "summary": "FR-02 implementation matches AC-2.1..2.5 (create_subprocess_exec+shlex.split, no shell, TASKQ_TASK_TIMEOUT); all 17 spec tests present, 40 passed. Coverage on FR files 97.41% (executor.py 5 lines missed) < 100 threshold.",
-  "enforcer_sha": "6dfa5ede863da710aa79b71df262a61f594db1a3",
+  "enforcer_sha": "411c0cca2a294be429401284852032148913d9c1",
   "enforcer_surface": {
     "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
     "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
@@ -103,26 +104,26 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "1b065f5000a19fe4713f3e3915049c43eb80e29d8e09628d0b5c34f70a242c8b",
+      "sha256": "7390dd6ccc9819d00d6ae381057dbdb584d88fdf2b74de5f89dbdeba7c8311d3",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796357789137\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.237\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796379734422\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.261\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "5297683c1dec36ba1802ab44c26b161382ea62b2cae8e181cec8ff11c5d7c52a",
-      "bytes": 495,
-      "head": "........................................                                 [100%]\n40 passed in 10.40s\nWrote JSON report to .sessi-work/coverage_FR-02.json\nName                                                 Stmts   Miss  Cover\n------------------------------------------------------------------------\n03-development/src/taskq_api/api/routes_runs.py         36      0   100%\n03-development/src/taskq_api/models/task_result.py      17      0   100%\n03-development/src/taskq_api/repository/results.py"
+      "sha256": "b78db4e93e5a58f205b0bca38d1afe32a3c8bc1e80b784df20239b9bfce46f94",
+      "bytes": 218,
+      "head": "======================== 40 passed, 1 warning in 10.41s ========================\nWrote JSON report to .sessi-work/coverage_FR-02.json\nTOTAL FR-02 coverage 96.92% (executor.py missing 48,78,80,83,84,110); spec_cov 17/17"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "ca4d5542774f80c5fade7d3e176e5bc1328698e98e05fcc4516a85b260e99cda",
-      "bytes": 499,
-      "head": "=============\nImport Linter\n=============\n\nCould not use corrupt cache file .import_linter_cache/b7d423df14786f308000f421b48ff07578de2af4.data.json.\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0"
+      "sha256": "e749b39dc58610b0f17574f294363ee83988a34a934ea57e5ac58ecba027a3c6",
+      "bytes": 288,
+      "head": "------------------------------------\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.35,
+  "composite_score": 99.23,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],

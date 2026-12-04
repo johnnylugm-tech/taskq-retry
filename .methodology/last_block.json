@@ -1,8 +1,8 @@
 {
-  "gate": 3,
+  "gate": 1,
   "phase": 4,
-  "fr_id": null,
-  "generated": "2026-12-04T05:03:43.274538+00:00",
+  "fr_id": "FR-02",
+  "generated": "2026-12-04T10:23:02.398190+00:00",
   "score": 0.0,
   "rounds": 0,
   "reasons": [
@@ -10,7 +10,8 @@
       "kind": "tool_evidence_missing",
       "headline": "Dimension claims a passing score with no tool evidence attached",
       "items": [
-        "linting: tool_output file is too small (2 bytes) — likely a stub; real tool output is at least 5 bytes"
+        "test_coverage: tool_evidence does not match any expected output pattern for 'pytest-cov' — content may not be genuine pytest-cov output",
+        "architecture_constraints: tool_evidence does not match any expected output pattern for 'import-linter' — content may not be genuine import-linter output"
       ],
       "remediation": "Add `tool_evidence` (inline tool output) or `evidence_file` (path to the captured run) to each dimension listed in the gate result file, then re-run finalize-gate. A score with no evidence is not a measurement."
     }
