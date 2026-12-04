@@ -1,8 +1,8 @@
 {
   "gate": 1,
-  "phase": 4,
-  "fr_id": "FR-02",
-  "overall_score": 99.23,
+  "phase": 5,
+  "fr_id": "FR-01",
+  "overall_score": 100.0,
   "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796379734422\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.261\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796394223489\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.23\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,12 +27,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 40,
+      "tests_passed": 23,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_evidence": "======================== 40 passed, 1 warning in 10.41s ========================\nWrote JSON report to .sessi-work/coverage_FR-02.json\nTOTAL FR-02 coverage 96.92% (executor.py missing 48,78,80,83,84,110); spec_cov 17/17",
-      "tool_outputs": ".sessi-work/coverage_FR-02.json",
-      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
+      "tool_outputs": ".sessi-work/coverage_FR-01.json",
+      "tool_evidence": "23 passed, 1 warning in 1.69s; FR-01 coverage 100.0% (coverage_FR-01.json); spec 21/21. api/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -41,9 +40,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-02.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-01.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-02",
+      "coverage_scope_fr": "FR-01",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -51,15 +50,14 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "------------------------------------\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\nContracts: 5 kept, 0 broken.",
-      "evidence_file": ".sessi-work/round_1/tools/architecture_constraints.txt",
+      "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
       "passed": true
     }
   },
-  "enforcer_sha": "411c0cca2a294be429401284852032148913d9c1",
+  "enforcer_sha": "6bda0f519542d8d0809a8e3719ba5634216e6f78",
   "enforcer_surface": {
     "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
     "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
@@ -104,26 +102,26 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "7390dd6ccc9819d00d6ae381057dbdb584d88fdf2b74de5f89dbdeba7c8311d3",
-      "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796379734422\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.261\n    }\n}"
+      "sha256": "d017983c33bcba1dcd0d44f1215389b9d3e3a274ab7f80f667193540090787f0",
+      "bytes": 249,
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796394223489\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.23\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "b78db4e93e5a58f205b0bca38d1afe32a3c8bc1e80b784df20239b9bfce46f94",
-      "bytes": 218,
-      "head": "======================== 40 passed, 1 warning in 10.41s ========================\nWrote JSON report to .sessi-work/coverage_FR-02.json\nTOTAL FR-02 coverage 96.92% (executor.py missing 48,78,80,83,84,110); spec_cov 17/17"
+      "sha256": "915f58c1d4ca0f4c8c655dd85cecf05d4f4748335eac9571f459bbcdae2662be",
+      "bytes": 386,
+      "head": "23 passed, 1 warning in 1.69s; FR-01 coverage 100.0% (coverage_FR-01.json); spec 21/21. api/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "e749b39dc58610b0f17574f294363ee83988a34a934ea57e5ac58ecba027a3c6",
-      "bytes": 288,
-      "head": "------------------------------------\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\nContracts: 5 kept, 0 broken."
+      "sha256": "f26eb45b69840281f63ea271b4786c88bccf6ca6c4ee50db5cc29c1533f9d170",
+      "bytes": 401,
+      "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.23,
+  "composite_score": 100.0,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
