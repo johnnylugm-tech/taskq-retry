@@ -5,7 +5,7 @@
       "score": 100.0,
       "threshold": 90,
       "tool_output": ".methodology/gate_evidence/gate3/linting.txt",
-      "tool_evidence": "ruff check .: All checks passed! (0 violations)",
+      "tool_evidence": "ruff check .: All checks passed! (0 violations) -> 100",
       "score_source": "framework",
       "effective_threshold": 90.0,
       "passed": true
@@ -14,7 +14,7 @@
       "score": 100.0,
       "threshold": 85,
       "tool_output": ".methodology/gate_evidence/gate3/type_safety.txt",
-      "tool_evidence": "pyright 03-development/src: summary.errorCount=0, 45 files",
+      "tool_evidence": "pyright 03-development/src: summary.errorCount=0 (45 files) -> 100",
       "score_source": "framework",
       "effective_threshold": 85.0,
       "passed": true
@@ -23,7 +23,7 @@
       "score": 100.0,
       "threshold": 80,
       "tool_output": ".methodology/gate_evidence/gate3/test_coverage.txt",
-      "tool_evidence": "pytest --cov=03-development/src: TOTAL 837 stmts 0 miss 100%; 294 passed",
+      "tool_evidence": "pytest --cov=03-development/src: TOTAL 839 stmts 0 miss 100%; 296 passed",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -40,7 +40,7 @@
       "score": 99.0,
       "threshold": 80,
       "tool_output": ".methodology/gate_evidence/gate3/security.txt",
-      "tool_evidence": "bandit: 0 HIGH, 0 MEDIUM, 1 LOW (B101 assert executor.py:156) -> 100-1=99",
+      "tool_evidence": "bandit -r 03-development/src: HIGH=0 MEDIUM=0 LOW=1 (B101 executor.py:164) -> 100-1=99",
       "score_source": "framework",
       "effective_threshold": 80.0,
       "passed": true
@@ -49,7 +49,7 @@
       "score": 100.0,
       "threshold": 100,
       "tool_output": ".methodology/gate_evidence/gate3/secrets_scanning.txt",
-      "tool_evidence": "gitleaks: 157 commits scanned, no leaks found (report []); detect-secrets 03-development/src: 0 results",
+      "tool_evidence": "gitleaks detect: 164 commits scanned, no leaks found (report [])",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -58,7 +58,7 @@
       "score": 100.0,
       "threshold": 100,
       "tool_output": ".methodology/gate_evidence/gate3/license_compliance.txt",
-      "tool_evidence": "scancode --license over 03-development/src: 145 files, 0 non-compliant license detections",
+      "tool_evidence": "scancode --license over 03-development/src: 146 entries, 0 non-compliant license detections",
       "score_source": "artifact_verified",
       "effective_threshold": 100.0,
       "passed": true
@@ -78,29 +78,30 @@
       "score": 95.0,
       "threshold": 60,
       "tool_output": ".methodology/gate_evidence/gate3/integration_coverage.txt",
-      "tool_evidence": "pytest 03-development/tests/integration --cov=03-development/src: TOTAL 837 stmts 41 miss 95%; 12 passed",
+      "tool_evidence": "pytest 03-development/tests/integration --cov=03-development/src: TOTAL 839 stmts 42 miss 95%; 12 passed",
       "score_source": "framework",
       "effective_threshold": 80.0,
       "passed": true
     },
     "architecture": {
-      "score": 85.7,
+      "score": 100.0,
       "threshold": 80,
-      "tool_evidence": "framework-owned (crg_independent at finalize-gate)",
+      "tool_output": ".methodology/gate_evidence/gate3/architecture.txt",
+      "tool_evidence": "crg-arch-check: architecture_score=100.0 (threshold 80); drift 0.14 < 0.40; OK (framework-owned, recomputed by finalize-gate)",
       "effective_threshold": 80.0,
       "passed": true,
       "calibration": {
         "cohesion_healthy": 0.3,
         "community_oversized": 50,
-        "graph_files": 70,
-        "source_files": 70
+        "graph_files": 71,
+        "source_files": 71
       }
     },
     "readability": {
-      "score": 96.3,
+      "score": 96.2,
       "threshold": 80,
       "tool_output": ".methodology/gate_evidence/gate3/readability.txt",
-      "tool_evidence": "readability-v2: project_score 96.3, avg_cc 1.7",
+      "tool_evidence": "harness_cli run-tool readability-v2: project_score=96.2 avg_cc=1.72 lloc=1078",
       "score_source": "framework",
       "effective_threshold": 80.0,
       "passed": true
@@ -109,7 +110,7 @@
       "score": 95.0,
       "threshold": 80,
       "tool_output": ".methodology/gate_evidence/gate3/error_handling.txt",
-      "tool_evidence": "ast-error-handling: 6/6 files with handler, 1 anti_pattern session.py:40 except_base_exception -> 100-5=95.0",
+      "tool_evidence": "ast-error-handling: 6/6 non-exempt files with handler, 1 anti-pattern (session.py:40 except_base_exception) -> 100-5=95",
       "score_source": "framework",
       "effective_threshold": 80.0,
       "passed": true
@@ -118,7 +119,7 @@
       "score": 100.0,
       "threshold": 75,
       "tool_output": ".methodology/gate_evidence/gate3/documentation.txt",
-      "tool_evidence": "ast-docstrings: 98/98 public symbols documented",
+      "tool_evidence": "ast-docstrings: total=98 with_doc=98 missing=[] -> 100.0",
       "score_source": "framework",
       "effective_threshold": 75.0,
       "passed": true
@@ -127,7 +128,7 @@
       "score": 98.6,
       "threshold": 60,
       "tool_output": ".methodology/gate_evidence/gate3/test_assertion_quality.txt",
-      "tool_evidence": "ast-assertions: asserted 276 / total 280 = 98.6",
+      "tool_evidence": "ast-assertions: asserted=278/total=282 -> 98.6 (4 zero-assert in test_fr03.py)",
       "score_source": "framework",
       "effective_threshold": 70.0,
       "passed": true
@@ -135,8 +136,8 @@
     "performance": {
       "score": 100.0,
       "threshold": 75,
-      "tool_output": ".methodology/gate_evidence/gate3/performance.txt",
-      "tool_evidence": "pytest-benchmark: get_task mean ~1.4ms, list_tasks(50) mean ~2.3ms; no benchmark >1000ms",
+      "tool_output": ".methodology/gate_evidence/gate3/performance.json",
+      "tool_evidence": "pytest-benchmark: get_task mean 1.59ms, list_tasks mean 2.03ms; none >1000ms -> 100",
       "score_source": "framework",
       "latency_basis": "declared targets",
       "latency_targets": [
@@ -151,7 +152,7 @@
             "test_nfr01_get_task_p95_under_30ms_at_10k_rows"
           ],
           "basis": "tool-measured",
-          "measured_ms": 1.44,
+          "measured_ms": 1.485,
           "passed": true
         },
         {
@@ -165,7 +166,7 @@
             "test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows"
           ],
           "basis": "tool-measured",
-          "measured_ms": 2.544,
+          "measured_ms": 2.143,
           "passed": true
         }
       ],
@@ -192,7 +193,6 @@
     "adversarial_review": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "framework-owned (bug_hunt_verifier over .methodology/bug_hunt_report.json)",
       "effective_threshold": 100.0,
       "passed": true
     }
@@ -200,7 +200,7 @@
   "overall_score": null,
   "rounds_used": 1,
   "failing_dimensions": [],
-  "enforcer_sha": "35ab9d42ba5a8f9acbae34b68d33dbff57ef871f",
+  "enforcer_sha": "6dfa5ede863da710aa79b71df262a61f594db1a3",
   "enforcer_surface": {
     "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
     "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
@@ -245,116 +245,110 @@
     "type_safety": {
       "source": ".methodology/gate_evidence/gate3/type_safety.txt",
       "kind": "file",
-      "sha256": "4ed1249b6756275f6a95f66659dd4a8675218bf197c3d2914425e7667e2b3882",
+      "sha256": "9a0d677b602790e660b904cb17a086c8bab946eec9c2055ef1fd8e47a0fb1770",
       "bytes": 252,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796315572325\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.168\n    }\n}\n"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796360368272\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.209\n    }\n}\n"
     },
     "test_coverage": {
       "source": ".methodology/gate_evidence/gate3/test_coverage.txt",
       "kind": "file",
-      "sha256": "ce02c9947899c6a2e99f75c8803dd391e335a44a57151109fd7f70ead9c6ec65",
+      "sha256": "aa8d384a714729ea06342f2c889893d4d4fa74e90af71ae42def5faa629465ca",
       "bytes": 7050,
-      "head": "........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 73%]\n........................................................................ [ 97%]\n......                                                                   [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n03-development/tests/test_fr09.py::test_sec_t16_db_url_password_absent_from_logs\n  /Users/johnny/projects/taskq-retry/03-development/tests/test_fr09.py:183: SAWarning: Query string argument(s) 'password' are not accepted by the pysqlite driver and are being ignored; SQLite URI arguments require that 'uri=true' also be present in the URL. (Background on this warning at: https://sqlalche.me/e/21/squa)\n    app.state.engine = create_engine(db_url)  # unreachable host: readyz must fail without leaking\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n______________ coverage: platform darwin, python 3.11.15-final-0 _______________\n\nName                                                         Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------------------"
+      "head": "........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 72%]\n........................................................................ [ 97%]\n........                                                                 [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n03-development/tests/test_fr09.py::test_sec_t16_db_url_password_absent_from_logs\n  /Users/johnny/projects/taskq-retry/03-development/tests/test_fr09.py:183: SAWarning: Query string argument(s) 'password' are not accepted by the pysqlite driver and are being ignored; SQLite URI arguments require that 'uri=true' also be present in the URL. (Background on this warning at: https://sqlalche.me/e/21/squa)\n    app.state.engine = create_engine(db_url)  # unreachable host: readyz must fail without leaking\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n______________ coverage: platform darwin, python 3.11.15-final-0 _______________\n\nName                                                         Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------------------"
     },
     "security": {
       "source": ".methodology/gate_evidence/gate3/security.txt",
       "kind": "file",
-      "sha256": "4b4e9e7120640dd135ebf28e280d8f1c22e9bd2c4cf2d8b9fdd7405ec983955f",
+      "sha256": "ab3f30eb6bcc0044f791a4fa80ca8658c1c668472d59084acffc1c7ce0fc7e2a",
       "bytes": 17095,
-      "head": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-03T16:32:52Z\",\n  \"metrics\": {\n    \"03-development/src/migrations/__init__.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 1,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"03-development/src/migrations/env.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,"
+      "head": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-04T04:59:28Z\",\n  \"metrics\": {\n    \"03-development/src/migrations/__init__.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 1,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"03-development/src/migrations/env.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,"
     },
     "secrets_scanning": {
       "source": ".methodology/gate_evidence/gate3/secrets_scanning.txt",
       "kind": "file",
-      "sha256": "c89ed8d706c3dd8ed1dca750306736823275163b0637184c066184939d6edb36",
-      "bytes": 257,
-      "head": "\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n\u001b[90m12:39AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m157 commits scanned.\u001b[0m\n\u001b[90m12:39AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~2340646 bytes (2.34 MB) in 179ms\u001b[0m\n\u001b[90m12:39AM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m"
+      "sha256": "0d8986427090319c1d313c219d79fc6b9ed69083fb5abac68d5b121bd9dc60ed",
+      "bytes": 254,
+      "head": "\n    ○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n\u001b[90m1:00PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m164 commits scanned.\u001b[0m\n\u001b[90m1:00PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~2582699 bytes (2.58 MB) in 212ms\u001b[0m\n\u001b[90m1:00PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m"
     },
     "license_compliance": {
       "source": ".methodology/gate_evidence/gate3/license_compliance.txt",
       "kind": "file",
-      "sha256": "889a5c80e0da288c1870fd44f2e2143a8c685eb74a9f1fbebf7d4aae7c78e57e",
-      "bytes": 46693,
-      "head": "{\n  \"headers\": [\n    {\n      \"tool_name\": \"scancode-toolkit\",\n      \"tool_version\": \"32.4.1\",\n      \"options\": {\n        \"input\": [\n          \"03-development/src/\"\n        ],\n        \"--json-pp\": \"-\",\n        \"--license\": true,\n        \"--processes\": \"2\"\n      },\n      \"notice\": \"Generated with ScanCode and provided on an \\\"AS IS\\\" BASIS, WITHOUT WARRANTIES\\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\\nScanCode should be considered or used as legal advice. Consult an Attorney\\nfor any legal advice.\\nScanCode is a free software code scanning tool from nexB Inc. and others.\\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\",\n      \"start_timestamp\": \"2026-12-03T163131.546232\",\n      \"end_timestamp\": \"2026-12-03T163137.639972\",\n      \"output_format_version\": \"4.1.0\",\n      \"duration\": 6.093749046325684,\n      \"message\": null,\n      \"errors\": [],"
+      "sha256": "9a6645bdfbd5f08afc77476c31193fa94a55758fde20390e6e9c6198a3465d4f",
+      "bytes": 46996,
+      "head": "{\n  \"headers\": [\n    {\n      \"tool_name\": \"scancode-toolkit\",\n      \"tool_version\": \"32.4.1\",\n      \"options\": {\n        \"input\": [\n          \"03-development/src/\"\n        ],\n        \"--json-pp\": \"-\",\n        \"--license\": true,\n        \"--processes\": \"2\"\n      },\n      \"notice\": \"Generated with ScanCode and provided on an \\\"AS IS\\\" BASIS, WITHOUT WARRANTIES\\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\\nScanCode should be considered or used as legal advice. Consult an Attorney\\nfor any legal advice.\\nScanCode is a free software code scanning tool from nexB Inc. and others.\\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\",\n      \"start_timestamp\": \"2026-12-04T050021.711888\",\n      \"end_timestamp\": \"2026-12-04T050027.995760\",\n      \"output_format_version\": \"4.1.0\",\n      \"duration\": 6.283879995346069,\n      \"message\": null,\n      \"errors\": [],"
     },
     "mutation_testing": {
       "source": ".methodology/gate_evidence/gate3/mutation_testing.txt",
       "kind": "file",
-      "sha256": "c82be0aa2c2b8e7333f4cccb7ab3502dd70435cbfaa62e5e56b97add7b126f48",
+      "sha256": "b734e67db8773c46f354e1316741180c560f6e44d28636dd19a4102250ae15ad",
       "bytes": 290,
-      "head": "  [mutation] resuming from 114688 bytes of prior results\n{\"success\": true, \"score\": 98.2, \"message\": \"killed=278 survived=5 score=98.2 [scope: 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service]\", \"cache_path\": \"/Users/johnny/projects/taskq-retry/.mutmut-cache\"}"
+      "head": "  [mutation] resuming from 122880 bytes of prior results\n{\"success\": true, \"score\": 98.2, \"message\": \"killed=278 survived=5 score=98.2 [scope: 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service]\", \"cache_path\": \"/Users/johnny/projects/taskq-retry/.mutmut-cache\"}"
     },
     "integration_coverage": {
       "source": ".methodology/gate_evidence/gate3/integration_coverage.txt",
       "kind": "file",
-      "sha256": "cc5a6421ebf849f2014a71382b176db501eb6ad60ad921290d05be8e0eafc3e1",
-      "bytes": 4313,
+      "sha256": "eae3afb725fec454a9e42a8c00ba0f639e3dedb540542c4c8afc5f9d155c21da",
+      "bytes": 4318,
       "head": "............                                                             [100%]\n================================ tests coverage ================================\n______________ coverage: platform darwin, python 3.11.15-final-0 _______________\n\nName                                                         Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------------------\n03-development/src/migrations/__init__.py                        0      0   100%\n03-development/src/migrations/env.py                            22      4    82%   13-15, 18\n03-development/src/migrations/versions/__init__.py               0      0   100%\n03-development/src/migrations/versions/v1_initial.py            12      0   100%\n03-development/src/migrations/versions/v2_tags.py               16      0   100%\n03-development/src/migrations/versions/v3_split_results.py      56      1    98%   67\n03-development/src/taskq_api/__init__.py                         0      0   100%\n03-development/src/taskq_api/api/__init__.py                     0      0   100%\n03-development/src/taskq_api/api/deps.py                         2      0   100%\n03-development/src/taskq_api/api/error_handlers.py              10      0   100%\n03-development/src/taskq_api/api/middleware.py                  19      2    89%   27, 41\n03-development/src/taskq_api/api/routes_health.py                9      0   100%\n03-development/src/taskq_api/api/routes_metrics.py               9      0   100%\n03-development/src/taskq_api/api/routes_runs.py                 36      0   100%"
     },
     "architecture": {
-      "source": "tool_evidence (inline)",
-      "kind": "inline",
-      "sha256": "a8f6f43270b21f68abe8f104c600a41fff9fcedb235baf5cd5f9971a97c7cc37",
-      "bytes": 50,
-      "head": "framework-owned (crg_independent at finalize-gate)"
+      "source": ".methodology/gate_evidence/gate3/architecture.txt",
+      "kind": "file",
+      "sha256": "c109894cb55e703841a0bd5e1af8828d999d7dcaff4d80187e8ef956ce6604a2",
+      "bytes": 379,
+      "head": "[DEGRADED] crg:graph-scope: incremental graph covered 70 of 71 delivered source file(s) — rebuilding in full (1 file(s) missing from the graph)\n[crg-arch-check] floor 80 from gate config (phase 4)\n[crg-arch-check] architecture_score=100.0 (threshold 80)\n[crg-arch-check] drift vs crg_baseline_p4.json: 0.14 (threshold 0.40, measured over 0.4 of 1.0 weight)\n[crg-arch-check] OK"
     },
     "readability": {
       "source": ".methodology/gate_evidence/gate3/readability.txt",
       "kind": "file",
-      "sha256": "141303a78b248e3446173c9adbd4aee942120fe4189676f93de88c5875c05e4e",
+      "sha256": "38269da07c56572478d812d34686c6724e4c3fb69b839aae44cbe70d46fa81e4",
       "bytes": 220,
-      "head": "run-tool  tool=readability-v2  project=/Users/johnny/projects/taskq-retry\n  returncode: 0\n  score:      96.3\n  --- output (first 500 chars) ---\n{\n  \"project_score\": 96.3,\n  \"project_avg_cc\": 1.71,\n  \"total_lloc\": 1076\n}"
+      "head": "run-tool  tool=readability-v2  project=/Users/johnny/projects/taskq-retry\n  returncode: 0\n  score:      96.2\n  --- output (first 500 chars) ---\n{\n  \"project_score\": 96.2,\n  \"project_avg_cc\": 1.72,\n  \"total_lloc\": 1078\n}"
     },
     "error_handling": {
       "source": ".methodology/gate_evidence/gate3/error_handling.txt",
       "kind": "file",
-      "sha256": "da9eade32868381cbcfbd14e23e03d0936043c354456fca053105720dffb340d",
-      "bytes": 1772,
-      "head": "{\"total\": 6, \"with_handler\": 6, \"no_handler\": [], \"exempt_count\": 31, \"exempt_files\": [\"03-development/src/migrations/env.py\", \"03-development/src/migrations/versions/v2_tags.py\", \"03-development/src/migrations/versions/v3_split_results.py\", \"03-development/src/migrations/versions/v1_initial.py\", \"03-development/src/taskq_api/app.py\", \"03-development/src/taskq_api/errors.py\", \"03-development/src/taskq_api/__main__.py\", \"03-development/src/taskq_api/repository/rate_buckets.py\", \"03-development/src/taskq_api/repository/tasks.py\", \"03-development/src/taskq_api/repository/results.py\", \"03-development/src/taskq_api/repository/health.py\", \"03-development/src/taskq_api/repository/api_keys.py\", \"03-development/src/taskq_api/repository/unit_of_work.py\", \"03-development/src/taskq_api/models/task.py\", \"03-development/src/taskq_api/models/api_key.py\", \"03-development/src/taskq_api/models/rate_bucket.py\", \"03-development/src/taskq_api/models/base.py\", \"03-development/src/taskq_api/models/task_result.py\", \"03-development/src/taskq_api/api/routes_tasks.py\", \"03-development/src/taskq_api/api/routes_metrics.py\", \"03-development/src/taskq_api/api/schemas.py\", \"03-development/src/taskq_api/api/error_handlers.py\", \"03-development/src/taskq_api/api/routes_health.py\", \"03-development/src/taskq_api/api/middleware.py\", \"03-development/src/taskq_api/api/routes_runs.py\", \"03-development/src/taskq_api/service/auth.py\", \"03-development/src/taskq_api/service/redaction.py\", \"03-development/src/taskq_api/service/metrics.py\", \"03-development/src/taskq_api/service/runner.py\", \"03-development/src/taskq_api/service/keys.py\", \"03-development/src/taskq_api/service/validation.py\"], \"anti_patterns\": [\"03-development/src/taskq_api/repository/session.py:40::except_base_exception\"]}"
+      "sha256": "9b9d9d93320f70ceecde2c6aa8cea350b873e6bf3160fa62e223d5a5fa708926",
+      "bytes": 1783,
+      "head": "{\"total\": 6, \"with_handler\": 6, \"no_handler\": [], \"exempt_count\": 31, \"exempt_files\": [\"03-development/src/migrations/env.py\", \"03-development/src/migrations/versions/v2_tags.py\", \"03-development/src/migrations/versions/v3_split_results.py\", \"03-development/src/migrations/versions/v1_initial.py\", \"03-development/src/taskq_api/app.py\", \"03-development/src/taskq_api/errors.py\", \"03-development/src/taskq_api/__main__.py\", \"03-development/src/taskq_api/repository/rate_buckets.py\", \"03-development/src/taskq_api/repository/tasks.py\", \"03-development/src/taskq_api/repository/results.py\", \"03-development/src/taskq_api/repository/health.py\", \"03-development/src/taskq_api/repository/api_keys.py\", \"03-development/src/taskq_api/repository/unit_of_work.py\", \"03-development/src/taskq_api/models/task.py\", \"03-development/src/taskq_api/models/api_key.py\", \"03-development/src/taskq_api/models/rate_bucket.py\", \"03-development/src/taskq_api/models/base.py\", \"03-development/src/taskq_api/models/task_result.py\", \"03-development/src/taskq_api/api/routes_tasks.py\", \"03-development/src/taskq_api/api/routes_metrics.py\", \"03-development/src/taskq_api/api/schemas.py\", \"03-development/src/taskq_api/api/error_handlers.py\", \"03-development/src/taskq_api/api/routes_health.py\", \"03-development/src/taskq_api/api/middleware.py\", \"03-development/src/taskq_api/api/routes_runs.py\", \"03-development/src/taskq_api/service/auth.py\", \"03-development/src/taskq_api/service/redaction.py\", \"03-development/src/taskq_api/service/metrics.py\", \"03-development/src/taskq_api/service/runner.py\", \"03-development/src/taskq_api/service/keys.py\", \"03-development/src/taskq_api/service/validation.py\"], \"anti_patterns\": [\"03-development/src/taskq_api/repository/session.py:40::except_base_exception\"]}\nSCORE (0,)"
     },
     "documentation": {
       "source": ".methodology/gate_evidence/gate3/documentation.txt",
       "kind": "file",
-      "sha256": "2c593f46e359b1409e9897773194167f3f1552c1dcfe9f320c224d9eedd36dfa",
-      "bytes": 45,
-      "head": "{\"total\": 98, \"with_doc\": 98, \"missing\": []}"
+      "sha256": "f98f859e3b801367366da2f56cfb9290fe2a16e42fbde0e8019b543708bc8ac6",
+      "bytes": 56,
+      "head": "{\"total\": 98, \"with_doc\": 98, \"missing\": []}\nSCORE (0,)"
     },
     "test_assertion_quality": {
       "source": ".methodology/gate_evidence/gate3/test_assertion_quality.txt",
       "kind": "file",
-      "sha256": "b74e4ab345cd3aa55e6b74c4b39a72a50ae69ba58e8b794b1a1823a6214bcec6",
-      "bytes": 379,
-      "head": "{\"total\": 280, \"asserted\": 276, \"zero_assert\": [\"03-development/tests/test_fr03.py::test_fr03_unknown_api_key_value_returns_401\", \"03-development/tests/test_fr03.py::test_fr03_empty_api_key_header_returns_401\", \"03-development/tests/test_fr03.py::test_sec_t01_invalid_api_key_rejected\", \"03-development/tests/test_fr03.py::test_sec_t02_revoked_key_rejected\"], \"neutralised\": []}"
+      "sha256": "ddec776d88c1b8fd0cfbcfb95141c8e37693ff7f5d54dce1dea7e83e14f6fc45",
+      "bytes": 390,
+      "head": "{\"total\": 282, \"asserted\": 278, \"zero_assert\": [\"03-development/tests/test_fr03.py::test_fr03_unknown_api_key_value_returns_401\", \"03-development/tests/test_fr03.py::test_fr03_empty_api_key_header_returns_401\", \"03-development/tests/test_fr03.py::test_sec_t01_invalid_api_key_rejected\", \"03-development/tests/test_fr03.py::test_sec_t02_revoked_key_rejected\"], \"neutralised\": []}\nSCORE (0,)"
     },
     "performance": {
-      "source": ".methodology/gate_evidence/gate3/performance.txt",
+      "source": ".methodology/gate_evidence/gate3/performance.json",
       "kind": "file",
-      "sha256": "ed3609ef194dddb91c5030c2b80ccc7745842d4d359314db966f8209ef19c9fe",
-      "bytes": 1775,
-      "head": "ssssssssssss..ssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 24%]\nssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 48%]\nssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 73%]\nssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 97%]\nssssss                                                                   [100%]\nWrote benchmark data in: <_io.BufferedWriter name='.sessi-work/benchmark_report.json'>\n\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n\n-------------------------------------- benchmark: 2 tests --------------------------------------\nName (time in ms)                                               Mean               Max          \n------------------------------------------------------------------------------------------------\ntest_nfr01_get_task_p95_under_30ms_at_10k_rows                1.4302 (1.0)      1.7699 (1.0)    \ntest_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.0722 (1.45)     2.1572 (1.22)   \n------------------------------------------------------------------------------------------------"
+      "sha256": "bbedd80de03dab78b8786a639b641882fa983a61646bf2503023c7ca994391c0",
+      "bytes": 12548,
+      "head": "{\n    \"machine_info\": {\n        \"node\": \"JohnnydeMac-Studio.local\",\n        \"processor\": \"arm\",\n        \"machine\": \"arm64\",\n        \"python_compiler\": \"Clang 22.1.3 \",\n        \"python_implementation\": \"CPython\",\n        \"python_implementation_version\": \"3.11.15\",\n        \"python_version\": \"3.11.15\",\n        \"python_build\": [\n            \"main\",\n            \"May 10 2026 19:23:07\"\n        ],\n        \"release\": \"27.2.0\",\n        \"system\": \"Darwin\",\n        \"cpu\": {\n            \"python_version\": \"3.11.15.final.0 (64 bit)\",\n            \"cpuinfo_version\": [\n                9,\n                0,"
     },
     "execute_verification_target": {
       "source": ".methodology/gate_evidence/gate3/execute_verification_target.txt",
       "kind": "file",
-      "sha256": "f93a26610ba064f0f15dd65ca991c686f3a96d319e66a96b8bed61fe816418d1",
+      "sha256": "1c4537ade85c31db6c16cb41cc3cf88a1b66f63f1ac79a6854223897d8e04129",
       "bytes": 4727,
-      "head": ".venv/bin/python -m alembic -c alembic.ini upgrade head\n.venv/bin/python -m pytest 03-development/tests -q\n........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 73%]\n........................................................................ [ 97%]\n......                                                                   [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n03-development/tests/test_fr09.py::test_sec_t16_db_url_password_absent_from_logs\n  /Users/johnny/projects/taskq-retry/03-development/tests/test_fr09.py:183: SAWarning: Query string argument(s) 'password' are not accepted by the pysqlite driver and are being ignored; SQLite URI arguments require that 'uri=true' also be present in the URL. (Background on this warning at: https://sqlalche.me/e/21/squa)\n    app.state.engine = create_engine(db_url)  # unreachable host: readyz must fail without leaking\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n\n--------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------\nName (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations"
+      "head": ".venv/bin/python -m alembic -c alembic.ini upgrade head\n.venv/bin/python -m pytest 03-development/tests -q\n........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 72%]\n........................................................................ [ 97%]\n........                                                                 [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n03-development/tests/test_fr09.py::test_sec_t16_db_url_password_absent_from_logs\n  /Users/johnny/projects/taskq-retry/03-development/tests/test_fr09.py:183: SAWarning: Query string argument(s) 'password' are not accepted by the pysqlite driver and are being ignored; SQLite URI arguments require that 'uri=true' also be present in the URL. (Background on this warning at: https://sqlalche.me/e/21/squa)\n    app.state.engine = create_engine(db_url)  # unreachable host: readyz must fail without leaking\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n\n--------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------\nName (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations"
     }
   },
   "crg_review_context": {
     "status": "ok",
-    "summary": "Review context for 35 changed file(s):\n  - Risk: high\n  - 480 impacted nodes in 62 files",
-    "risk": "high",
-    "changed_file_count": 35,
-    "impacted_file_count": 62,
-    "key_entities": [
-      "/Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/executor.py",
-      "Executor",
-      "__init__",
-      "_job",
-      "drain"
-    ],
-    "test_gaps": 15,
+    "summary": "Review context for 37 changed file(s):\n  - Risk: low\n  - 0 impacted nodes in 0 files",
+    "risk": "low",
+    "changed_file_count": 37,
+    "impacted_file_count": 0,
+    "key_entities": [],
+    "test_gaps": 0,
     "next_tool_suggestions": [
       "detect_changes",
       "get_affected_flows",
@@ -362,43 +356,24 @@
     ],
     "context_savings": {
       "estimated": true,
-      "saved_tokens": 231819,
+      "saved_tokens": 247096,
       "saved_percent": 100
     }
   },
   "crg_impact_radius": {
     "status": "ok",
-    "summary": "Blast radius for 35 changed file(s):\n  - 27 nodes directly changed\n  - 480 nodes impacted (within 2 hops)\n  - 62 additional files affected",
-    "risk": "high",
-    "impacted_file_count": 62,
-    "key_entities": [
-      "/Users/johnny/projects/taskq-retry/03-development/src/migrations/env.py",
-      "/Users/johnny/projects/taskq-retry/03-development/src/migrations/versions/v3_split_results.py",
-      "_derived_id",
-      "_move_json_to_results",
-      "/Users/johnny/projects/taskq-retry/03-development/src/taskq_api/__init__.py"
-    ],
+    "summary": "Blast radius for 37 changed file(s):\n  - 0 nodes directly changed\n  - 0 nodes impacted (within 2 hops)\n  - 0 additional files affected",
+    "risk": "low",
+    "impacted_file_count": 0,
+    "key_entities": [],
     "truncated": false,
     "context_savings": {
       "estimated": true,
-      "saved_tokens": 231791,
+      "saved_tokens": 247109,
       "saved_percent": 100
     }
   },
-  "crg_affected_flows": {
-    "total": 2,
-    "flows": [
-      {
-        "name": "create_app",
-        "criticality": 0.6992
-      },
-      {
-        "name": "submit",
-        "criticality": 0.5708
-      }
-    ]
-  },
-  "composite_score": 97.937,
+  "composite_score": 98.932,
   "verdict": "PASS",
   "passed": true,
   "phase": 4,

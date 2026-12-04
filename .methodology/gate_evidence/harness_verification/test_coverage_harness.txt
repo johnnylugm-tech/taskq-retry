@@ -1,12 +1,12 @@
 # Harness-executed: pytest-cov
 # returncode: 0
-# agent_score: 97.4 | threshold: 80.0
+# agent_score: 100.0 | threshold: 80.0
 
 ........................................................................ [ 24%]
 ........................................................................ [ 48%]
-........................................................................ [ 73%]
+........................................................................ [ 72%]
 ........................................................................ [ 97%]
-......                                                                   [100%]
+........                                                                 [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.11/site-packages/fastapi/testclient.py:1
   /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -57,7 +57,7 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/repository/unit_of_work.py         20      0   100%
 03-development/src/taskq_api/service/__init__.py                 0      0   100%
 03-development/src/taskq_api/service/auth.py                    32      0   100%
-03-development/src/taskq_api/service/executor.py               122      0   100%
+03-development/src/taskq_api/service/executor.py               124      0   100%
 03-development/src/taskq_api/service/health.py                  22      0   100%
 03-development/src/taskq_api/service/keys.py                    11      0   100%
 03-development/src/taskq_api/service/metrics.py                 24      0   100%
@@ -67,16 +67,16 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/tasks.py                   41      0   100%
 03-development/src/taskq_api/service/validation.py               7      0   100%
 ------------------------------------------------------------------------------------------
-TOTAL                                                          837      0   100%
+TOTAL                                                          839      0   100%
 
 --------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------
 Name (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.5534 (1.0)      1.9878 (1.0)      1.6835 (1.0)      0.0786 (1.24)     1.6720 (1.0)      0.0876 (1.05)         23;4  594.0110 (1.0)         100           1
-test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.3497 (1.51)     2.6587 (1.34)     2.5184 (1.50)     0.0632 (1.0)      2.5117 (1.50)     0.0838 (1.0)          26;0  397.0760 (0.67)        100           1
+test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.5725 (1.0)      1.9032 (1.0)      1.6861 (1.0)      0.0519 (1.0)      1.6850 (1.0)      0.0518 (1.0)          29;5  593.0839 (1.0)         100           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.3595 (1.50)     2.7269 (1.43)     2.5233 (1.50)     0.0584 (1.13)     2.5160 (1.49)     0.0720 (1.39)         27;3  396.3011 (0.67)        100           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
-294 passed, 2 warnings in 23.99s
+296 passed, 2 warnings in 25.73s

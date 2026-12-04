@@ -1,0 +1,5 @@
+[DEGRADED] crg:graph-scope: incremental graph covered 70 of 71 delivered source file(s) — rebuilding in full (1 file(s) missing from the graph)
+[crg-arch-check] floor 80 from gate config (phase 4)
+[crg-arch-check] architecture_score=100.0 (threshold 80)
+[crg-arch-check] drift vs crg_baseline_p4.json: 0.14 (threshold 0.40, measured over 0.4 of 1.0 weight)
+[crg-arch-check] OK

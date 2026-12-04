@@ -318,7 +318,7 @@
       "overall_score": 96.37
     },
     "gate3": {
-      "score": 97.94,
+      "score": 98.93,
       "quality_complete": true,
       "rounds_used": 2,
       "open_critical": 0,
@@ -326,7 +326,7 @@
       "phase": 4,
       "gate": 3,
       "fr_scope": "all",
-      "overall_score": 97.94
+      "overall_score": 98.93
     },
     "gate4": null
   }

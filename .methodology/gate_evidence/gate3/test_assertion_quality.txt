@@ -1,1 +1,2 @@
-{"total": 280, "asserted": 276, "zero_assert": ["03-development/tests/test_fr03.py::test_fr03_unknown_api_key_value_returns_401", "03-development/tests/test_fr03.py::test_fr03_empty_api_key_header_returns_401", "03-development/tests/test_fr03.py::test_sec_t01_invalid_api_key_rejected", "03-development/tests/test_fr03.py::test_sec_t02_revoked_key_rejected"], "neutralised": []}
+{"total": 282, "asserted": 278, "zero_assert": ["03-development/tests/test_fr03.py::test_fr03_unknown_api_key_value_returns_401", "03-development/tests/test_fr03.py::test_fr03_empty_api_key_header_returns_401", "03-development/tests/test_fr03.py::test_sec_t01_invalid_api_key_rejected", "03-development/tests/test_fr03.py::test_sec_t02_revoked_key_rejected"], "neutralised": []}
+SCORE (0,)

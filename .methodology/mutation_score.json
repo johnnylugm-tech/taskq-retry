@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:36:47.270554+00:00",
+  "generated_at": "2026-12-04T05:02:17.687777+00:00",
   "tool": "mutmut",
   "score": 98.2,
   "killed": 278,
@@ -9,6 +9,6 @@
     "__init__.py"
   ],
   "mutated_files": 19,
-  "cache_sha256": "1a352eb725df6727f1acae2fbe4a636ec77e4010c624d782f71c2e9443120d52",
-  "enforcer_sha": "35ab9d42ba5a8f9acbae34b68d33dbff57ef871f"
+  "cache_sha256": "92b3b432e23719cf86eef0c136eb5afd865c8d979d59b8332b577d0e71eae008",
+  "enforcer_sha": "6dfa5ede863da710aa79b71df262a61f594db1a3"
 }

@@ -4,7 +4,7 @@
 
 {
   "errors": [],
-  "generated_at": "2026-12-03T16:41:33Z",
+  "generated_at": "2026-12-04T05:04:50Z",
   "metrics": {
     "/Users/johnny/projects/taskq-retry/03-development/src/migrations/__init__.py": {
       "CONFIDENCE.HIGH": 0,
@@ -483,7 +483,7 @@
       "SEVERITY.LOW": 1,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 159,
+      "loc": 166,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -600,14 +600,14 @@
       "SEVERITY.LOW": 1,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 1264,
+      "loc": 1271,
       "nosec": 0,
       "skipped_tests": 0
     }
   },
   "results": [
     {
-      "code": "155         \"\"\"\n156         assert self._group is not None, \"Executor.start() must be called before submit()\"\n157         job = self._group.create_task(self._job(run_id, command, timeout))\n",
+      "code": "163         \"\"\"\n164         assert self._group is not None, \"Executor.start() must be called before submit()\"\n165         job = self._group.create_task(self._job(run_id, command, timeout))\n",
       "col_offset": 8,
       "end_col_offset": 89,
       "filename": "/Users/johnny/projects/taskq-retry/03-development/src/taskq_api/service/executor.py",
@@ -618,9 +618,9 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 156,
+      "line_number": 164,
       "line_range": [
-        156
+        164
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
       "test_id": "B101",

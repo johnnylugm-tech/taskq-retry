@@ -39,7 +39,7 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/repository/unit_of_work.py         20      1    95%   35
 03-development/src/taskq_api/service/__init__.py                 0      0   100%
 03-development/src/taskq_api/service/auth.py                    32      0   100%
-03-development/src/taskq_api/service/executor.py               122     11    91%   48, 73, 76-77, 84, 86, 96, 103, 167-168, 183
+03-development/src/taskq_api/service/executor.py               124     12    90%   48, 78, 80, 83-84, 91, 93, 103, 110, 175-176, 191
 03-development/src/taskq_api/service/health.py                  22      0   100%
 03-development/src/taskq_api/service/keys.py                    11      0   100%
 03-development/src/taskq_api/service/metrics.py                 24      0   100%
@@ -49,5 +49,5 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/tasks.py                   41      2    95%   43-44
 03-development/src/taskq_api/service/validation.py               7      1    86%   15
 ------------------------------------------------------------------------------------------
-TOTAL                                                          837     41    95%
-12 passed in 2.44s
+TOTAL                                                          839     42    95%
+12 passed in 2.41s

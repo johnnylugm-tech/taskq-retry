@@ -1,25 +1,21 @@
 {
   "community_cohesion": {
-    "score": 85.7,
-    "healthy": 6,
-    "total": 7,
-    "total_all": 38,
-    "excluded_test_communities": 31,
-    "unhealthy": [
-      {
-        "name": "service-install",
-        "cohesion": 0.2915,
-        "size": 76,
-        "issues": [
-          "oversized(76)"
-        ]
-      }
-    ],
+    "score": 100.0,
+    "healthy": 8,
+    "total": 8,
+    "total_all": 40,
+    "excluded_test_communities": 32,
+    "unhealthy": [],
     "low_cohesion": [
       {
         "name": "service-install",
-        "cohesion": 0.2915,
-        "size": 76
+        "cohesion": 0.2967,
+        "size": 49
+      },
+      {
+        "name": "service-key",
+        "cohesion": 0.2647,
+        "size": 27
       },
       {
         "name": "service-bucket",
@@ -43,12 +39,12 @@
   },
   "large_functions_critical": [],
   "large_functions_penalty": 0,
-  "architecture_score": 85.7,
+  "architecture_score": 100.0,
   "_source": "framework-independent",
-  "_graph_files": 70,
-  "_source_files": 70,
+  "_graph_files": 71,
+  "_source_files": 71,
   "_unparsed_files": [],
   "_build_type": "update",
-  "_baseline_sha": "9eaad0c27a11b95a121d2ed3a46e50e627f2dc23",
+  "_baseline_sha": "1deb8218e111162430e9a22326a225399a07b2c7",
   "_baseline_phase": 4
 }

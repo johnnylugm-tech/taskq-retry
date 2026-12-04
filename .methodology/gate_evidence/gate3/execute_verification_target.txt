@@ -2,9 +2,9 @@
 .venv/bin/python -m pytest 03-development/tests -q
 ........................................................................ [ 24%]
 ........................................................................ [ 48%]
-........................................................................ [ 73%]
+........................................................................ [ 72%]
 ........................................................................ [ 97%]
-......                                                                   [100%]
+........                                                                 [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.11/site-packages/fastapi/testclient.py:1
   /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -19,27 +19,27 @@
 --------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------
 Name (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.2808 (1.0)      2.0623 (1.0)      1.4975 (1.0)      0.1609 (2.49)     1.4283 (1.0)      0.1434 (1.47)        26;11  667.7852 (1.0)         100           1
-test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     1.9336 (1.51)     2.1963 (1.06)     2.0760 (1.39)     0.0646 (1.0)      2.0861 (1.46)     0.0976 (1.0)          35;0  481.6840 (0.72)        100           1
+test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.2889 (1.0)      1.5773 (1.0)      1.3960 (1.0)      0.0550 (1.0)      1.3926 (1.0)      0.0674 (1.0)          28;2  716.3172 (1.0)         100           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     1.9494 (1.51)     2.6102 (1.65)     2.1060 (1.51)     0.1198 (2.18)     2.0734 (1.49)     0.0949 (1.41)         14;8  474.8242 (0.66)        100           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
-294 passed, 2 warnings in 22.02s
-{"ts": "2026-12-03T16:37:14.253526+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Started server process [46655]"}
-{"ts": "2026-12-03T16:37:14.253629+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application startup."}
-{"ts": "2026-12-03T16:37:14.253878+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application startup complete."}
-{"ts": "2026-12-03T16:37:14.254061+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)"}
-{"ts": "2026-12-03T16:37:14.444471+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:51137 - \"GET /healthz HTTP/1.1\" 200"}
-{"ts": "2026-12-03T16:37:14.454874+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:51138 - \"GET /healthz HTTP/1.1\" 200"}
+296 passed, 2 warnings in 23.46s
+{"ts": "2026-12-04T05:01:16.579225+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Started server process [11460]"}
+{"ts": "2026-12-04T05:01:16.579323+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application startup."}
+{"ts": "2026-12-04T05:01:16.579575+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application startup complete."}
+{"ts": "2026-12-04T05:01:16.579757+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)"}
+{"ts": "2026-12-04T05:01:16.765192+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:50559 - \"GET /healthz HTTP/1.1\" 200"}
+{"ts": "2026-12-04T05:01:16.778577+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:50560 - \"GET /healthz HTTP/1.1\" 200"}
 {"status":"ok"}
-{"ts": "2026-12-03T16:37:14.466363+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:51139 - \"GET /readyz HTTP/1.1\" 200"}
+{"ts": "2026-12-04T05:01:16.790918+00:00", "level": "INFO", "logger": "uvicorn.access", "message": "127.0.0.1:50561 - \"GET /readyz HTTP/1.1\" 200"}
 {"status":"ready"}
-{"ts": "2026-12-03T16:37:14.558533+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Shutting down"}
-{"ts": "2026-12-03T16:37:14.660800+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application shutdown."}
-{"ts": "2026-12-03T16:37:14.661726+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application shutdown complete."}
-{"ts": "2026-12-03T16:37:14.661896+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Finished server process [46655]"}
+{"ts": "2026-12-04T05:01:16.884751+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Shutting down"}
+{"ts": "2026-12-04T05:01:16.987089+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Waiting for application shutdown."}
+{"ts": "2026-12-04T05:01:16.988056+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Application shutdown complete."}
+{"ts": "2026-12-04T05:01:16.988145+00:00", "level": "INFO", "logger": "uvicorn.error", "message": "Finished server process [11460]"}
 .venv/bin/python -m alembic -c alembic.ini downgrade base
 .venv/bin/python -m alembic -c alembic.ini upgrade head
 verify-system: PASS
