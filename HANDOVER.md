@@ -2,7 +2,7 @@
 
 **Checkpoint**: `P4-pre-gate3-20261204`  
 **Phase**: P4 — Testing  
-**Generated**: 2026-12-04T05:09:09Z
+**Generated**: 2026-12-04T05:27:30Z
 
 > ⚠️  **開始下一個工作階段前，請先執行 `/compact` 壓縮上下文**，再從「接下來的工作」繼續。
 
@@ -557,11 +557,14 @@ All 10 FR(s) Gate 1 re-eval PASS [FR-01,FR-02,FR-03,FR-04,FR-05,…+5]. Gate 3 (
   - ? / hunt-adj-1-0-b: **complete**
   - ? / hunt-adj-record-1-0: **complete**
   - ? / hunt-pending-1b: **complete**
+  - ? / changed-docs-4-2: **complete**
 
 **Recently Committed Files:**
+  - `.methodology/degradations.jsonl`
+  - `.methodology/gate_verify.jsonl`
+  - `HANDOVER.md`
   - `.methodology/crg_baseline_p4.json`
   - `.methodology/decision_logs/2026-12-04/GATE_4_08a5de06.yaml`
-  - `.methodology/degradations.jsonl`
   - `.methodology/effort_metrics.db`
   - `.methodology/gate3_result.json`
   - `.methodology/gate_evidence/gate3/architecture.txt`
@@ -577,8 +580,6 @@ All 10 FR(s) Gate 1 re-eval PASS [FR-01,FR-02,FR-03,FR-04,FR-05,…+5]. Gate 3 (
   - `.methodology/gate_evidence/gate3/security.txt`
   - `.methodology/gate_evidence/gate3/test_assertion_quality.txt`
   - `.methodology/gate_evidence/gate3/test_coverage.json`
-  - `.methodology/gate_evidence/gate3/test_coverage.txt`
-  - `.methodology/gate_evidence/gate3/type_safety.txt`
 
 ## 接下來的工作
 
