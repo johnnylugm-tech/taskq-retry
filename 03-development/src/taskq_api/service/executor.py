@@ -59,22 +59,29 @@ async def _collect_output(proc: "asyncio.subprocess.Process") -> tuple[bytes, by
     return out, err
 
 
-def _kill_process_group(proc: "asyncio.subprocess.Process") -> None:
+def _kill_process_group(proc: "asyncio.subprocess.Process", pgid: Optional[int] = None) -> None:
     """SIGKILL the task's whole process group so forked grandchildren are reaped too. [T-12]
 
     The task is spawned with start_new_session=True, making its direct child the leader of a new
     process group; signalling that group (not just proc.pid) terminates any process the task
     forked, preventing orphans that would survive and defeat the T-13 concurrency cap.
     A child that shares our own group is killed alone: signalling that group would kill us too.
+
+    `pgid` is the group id captured synchronously at spawn (== the leader's pid). It must be
+    passed for the real task path: the default ThreadedChildWatcher reaps the direct child the
+    instant it exits, so deriving the group from os.getpgid(proc.pid) at kill time races with
+    that reap and raises ProcessLookupError even while a forked grandchild still holds the group
+    open, orphaning it. The captured pgid stays valid for killpg while any group member lives.
     """
     try:
-        pgid = os.getpgid(proc.pid)
+        if pgid is None:
+            pgid = os.getpgid(proc.pid)
         if pgid == os.getpgrp():
             proc.kill()
         else:
             os.killpg(pgid, signal.SIGKILL)
     except ProcessLookupError:
-        pass  # the direct child already exited; nothing left in the group to signal
+        pass  # every member of the group already exited; nothing left to signal
 
 
 def _set_status(engine: DbEngine, run_id: str, status: str, **fields: Any) -> None:
@@ -105,6 +112,7 @@ async def execute(engine: DbEngine, run_id: str, command: str, timeout: Optional
             *argv,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
             start_new_session=True)  # own process group so kill reaps forked grandchildren [T-12]
+        pgid = proc.pid  # group leader id, captured now; valid for killpg even after the leader is reaped [T-12]
     except (OSError, ValueError) as exc:
         status, err = "failed", str(exc).encode()
     else:
@@ -113,11 +121,11 @@ async def execute(engine: DbEngine, run_id: str, command: str, timeout: Optional
             exit_code = proc.returncode
             status = "done" if exit_code == 0 else "failed"
         except asyncio.TimeoutError:
-            _kill_process_group(proc)
+            _kill_process_group(proc, pgid)
             await proc.wait()
             status = "timeout"
         except asyncio.CancelledError:
-            _kill_process_group(proc)
+            _kill_process_group(proc, pgid)
             await proc.wait()
             raise
     _set_status(
