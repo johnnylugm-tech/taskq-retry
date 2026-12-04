@@ -2,18 +2,18 @@
 
 Scope: `03-development/tests` (test_target from .sessi-work/phase4_ctx.json), run with
 `.venv/bin/python -m pytest 03-development/tests --cov=03-development/src --cov-report=term-missing -q`.
-Raw output: `04-testing/coverage_raw.txt`.
+Raw output: `04-testing/coverage_raw.txt`. Run date: 2026-12-04.
 
 ## Pytest summary line (verbatim)
 ```
-290 passed, 2 warnings in 21.99s
+294 passed, 2 warnings in 23.58s
 ```
 
 ## Summary
 | Metric | Count |
 |---|---|
-| Cases run | 290 |
-| Passed | 290 |
+| Cases run | 294 |
+| Passed | 294 |
 | Failed | 0 |
 | Skipped | 0 |
 | Warnings | 2 |
@@ -37,15 +37,16 @@ Raw output: `04-testing/coverage_raw.txt`.
 | tests/test_nfr08_guards.py | 22 |
 | tests/test_bughunt_command_parse.py | 2 |
 | tests/test_bughunt_drain_pending.py | 2 |
+| tests/test_bughunt_executor_orphan.py | 4 |
 | tests/test_bughunt_migration_multiresult.py | 1 |
 | tests/test_bughunt_output_buffer.py | 2 |
 | tests/test_bughunt_run_executor.py | 2 |
 | tests/integration/test_nfr10_integration.py | 12 |
 | tests/nfr/test_nfr_declared_integration.py | 17 |
 | tests/nfr/test_nfr_declared_static.py | 33 |
-| **Total** | **290** |
+| **Total** | **294** |
 
-Includes 2 NFR-01 benchmarks (get_task p95 at 10k rows: mean 1.68 ms; list_tasks limit 50 at 10k rows: mean 2.53 ms); both passed.
+Includes 2 NFR-01 benchmarks (get_task p95 at 10k rows: mean 1.716 ms; list_tasks limit 50 at 10k rows: mean 2.584 ms); both passed.
 
 ## Warnings (non-failing)
 1. `StarletteDeprecationWarning` from `fastapi/testclient.py` (third-party: httpx with starlette.testclient deprecated).

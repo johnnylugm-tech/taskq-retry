@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T16:19:31.324647+00:00",
-  "git_sha": "5849501b0743cd0a3fe3170b9aeb32ffba80a5b6",
+  "generated_at": "2026-12-04T04:50:06.040864+00:00",
+  "git_sha": "3c0f4f354a207cd8f6259fa0a0c116296e81a6e6",
   "targets_manifest": ".methodology/bug_hunt_targets.json",
   "lenses": [
     "threat-model",
@@ -9,8 +9,8 @@
     "resilience",
     "general"
   ],
-  "raw_count": 36,
-  "confirmed_count": 22,
+  "raw_count": 38,
+  "confirmed_count": 24,
   "refuted_count": 14,
   "findings": [
     {
@@ -136,17 +136,16 @@
       "module": "service/executor",
       "lens": "correctness",
       "severity": "medium",
-      "title": "Timeout/cancel kill only the direct child, orphaning any grandchildren (T-12/T-13 no-orphan violated)",
-      "description": "On timeout and on cancellation the executor calls proc.kill() + await proc.wait(), which sends SIGKILL to the directly-spawned child PID only. The child was created with asyncio.create_subprocess_exec without start_new_session=True, so it shares the server's process group and there is no process-group / descendant kill. Any process the task command backgrounds (grandchild) survives the kill and is orphaned, and because that grandchild inherits and holds the stdout/stderr pipe write-end, _collect_output's reads never reach EOF, so even a command whose direct child exits instantly is forced to wait until the per-run timeout and is then recorded as 'timeout' with the grandchild leaked. Repeated timed-out forking tasks accumulate orphaned processes = resource/DoS, defeating the AC8.3-no-orphan guarantee.",
+      "title": "Timeout path persists empty stdout_tail/stderr_tail, discarding output the task produced before being killed",
       "file": "03-development/src/taskq_api/service/executor.py",
-      "line_start": 95,
-      "line_end": 102,
-      "code_snippet": "        except asyncio.TimeoutError:\n            proc.kill()\n            await proc.wait()\n            status = \"timeout\"\n        except asyncio.CancelledError:\n            proc.kill()\n            await proc.wait()\n            raise",
-      "reasoning": "asyncio Process.kill() at lines 96/100 targets only proc.pid; create_subprocess_exec at lines 85-87 passes no start_new_session, so no new session/process group exists to killpg. A command such as `bash -c 'sleep 300 &'` backgrounds a sleep that inherits the pipe: the direct child exits at once but _read_tail_stream (line 42) never sees EOF, so wait_for (line 92) times out, proc.kill() reaps only bash, and the sleep keeps running as an orphan. The FR-08/T-12 tests (test_fr08_timeout_kills_process_and_awaits_wait_no_orphans, test_sec_t12_timeout_kills_subprocess_no_orphan) only run `sleep 30`/`sleep 60` with no grandchild, so this path is unverified.",
-      "suggested_fix": "Spawn with start_new_session=True (or preexec_fn=os.setsid) and, on timeout/cancel, kill the whole process group (os.killpg(os.getpgid(proc.pid), SIGKILL)) instead of proc.kill(), wrapping in a ProcessLookupError guard; then reap.",
+      "line_start": 111,
+      "line_end": 126,
+      "code_snippet": "            out, err = await asyncio.wait_for(_collect_output(proc), timeout)\n            exit_code = proc.returncode\n            status = \"done\" if exit_code == 0 else \"failed\"\n        except asyncio.TimeoutError:\n            _kill_process_group(proc)\n            await proc.wait()\n            status = \"timeout\"",
+      "reasoning": "out/err are seeded to b\"\" at line 98 and are only reassigned by the successful `out, err = await asyncio.wait_for(...)` at line 112. On timeout, wait_for cancels the inner _collect_output task and its bounded tail bytearrays (local to _read_tail_stream) are discarded, so line 112's assignment never runs. The TimeoutError handler (115-118) sets status=\"timeout\" but never recovers any captured bytes, so line 124 writes stdout_tail=_tail(b\"\")=\"\" and stderr_tail=\"\". Trigger: a run that writes to stdout then hangs past the timeout, e.g. command `sh -c 'echo partial-progress; sleep 60'` with timeout=1.0 -> status timeout, stdout_tail empty. SPEC.md:98/312 list stdout_tail/stderr_tail as task_results fields, and test_bughunt_timeout_reaps_grandchild asserts only status, never the tails, leaving this untested. Result: operators lose all diagnostic output for every timed-out (hung) task, which is exactly when output matters most.",
+      "suggested_fix": "Make the bounded tail buffers recoverable on timeout: e.g. have _collect_output accumulate into caller-visible buffers, or on TimeoutError kill the group then do a best-effort bounded drain/read of the already-buffered pipe data before persisting, so stdout_tail/stderr_tail reflect what was produced before the kill.",
       "confidence": "medium",
       "confirmed": true,
-      "verify_evidence": "03-development/src/taskq_api/service/executor.py:85-87 (spawn without start_new_session), :96 and :100 (proc.kill() direct-child only), :95-102 (timeout/cancel handling), :42 (_read_tail_stream reads to EOF), :56-57 (_collect_output awaits both streams then proc.wait). Repo-wide grep for killpg/setsid/start_new_session/preexec_fn/getpgid in 03-development/src/: no matches.",
+      "verify_evidence": "executor.py:98 (out=err=b\"\" seed); executor.py:112 (only reassignment, success path); executor.py:115-118 (TimeoutError handler, never touches out/err); executor.py:52-59 and 41-49 (_collect_output/_read_tail_stream buffers discarded on cancellation); executor.py:123-126 (single persist call writing stdout_tail=_tail(out)/stderr_tail=_tail(err))",
       "resolution": {
         "status": "open"
       }
@@ -155,43 +154,82 @@
       "id": "service/executor#2",
       "module": "service/executor",
       "lens": "correctness",
-      "severity": "low",
-      "title": "Timeout path persists empty stdout_tail/stderr_tail, discarding output already produced",
-      "description": "out and err are initialized to b\"\" (line 79) and are only reassigned from the successful return of asyncio.wait_for(_collect_output(proc), timeout) (line 92). When the timeout fires, wait_for cancels _collect_output, discarding the bytes already buffered in the _read_tail_stream tasks, so out/err stay b\"\". _set_status (lines 103-106) then persists stdout_tail=\"\" and stderr_tail=\"\" for every timed-out run. The whole bounded-tail machinery exists to capture output, but on the timeout outcome (the case where diagnostics matter most) the captured tail is silently dropped.",
+      "severity": "medium",
+      "title": "Secret straddling the 4096-byte tail cut leaks a fragment because truncation happens before redaction",
       "file": "03-development/src/taskq_api/service/executor.py",
-      "line_start": 95,
-      "line_end": 106,
-      "code_snippet": "        except asyncio.TimeoutError:\n            proc.kill()\n            await proc.wait()\n            status = \"timeout\"\n    _set_status(\n        engine, run_id, status, exit_code=exit_code, stdout_tail=_tail(out), stderr_tail=_tail(err),",
-      "reasoning": "Line 79 sets out=err=b\"\"; the only reassignment is line 92 inside the try, which does not execute when TimeoutError is raised, so lines 104's _tail(out)/_tail(err) operate on empty buffers. Trigger: a command that writes output then exceeds the timeout, e.g. `sh -c 'echo important-diagnostics; sleep 300'` with a short task_timeout -> run stored as status 'timeout' with stdout_tail=''. No executor test asserts output content on the timeout path, so the loss is uncovered.",
-      "suggested_fix": "Capture partial output on timeout, e.g. have _collect_output run the reads as tasks whose buffers are retrievable, or read the tail buffers after killing the process, so stdout_tail/stderr_tail reflect what the task emitted before the timeout.",
+      "line_start": 29,
+      "line_end": 31,
+      "code_snippet": "def _tail(data: bytes) -> str:\n    text = data[-TAIL_BYTES:].decode(errors=\"replace\")\n    return redact(text)",
+      "reasoning": "_read_tail_stream keeps only the last TAIL_BYTES via `del buf[:-TAIL_BYTES]` (line 48) and _tail again slices data[-TAIL_BYTES:] (line 30) before calling redact. redact (redaction.py:12) matches whole lines containing a pattern such as `token=\\S+`. If a secret's pattern prefix falls before the 4096-byte boundary and the value falls after it, the retained tail contains only the value fragment with no matchable prefix, so the regex does not fire and the secret fragment is persisted to stdout_tail/stderr_tail. Trigger: a single long output line of the form `<~4090 filler>token=SUPERSECRETVALUE` where `token=` is cut off at byte 4096, leaving `SECRETVALUE` in the tail unredacted. Because redaction is applied to the post-truncation text, the NFR-04 guarantee (SPEC.md:209) is defeated at the truncation boundary.",
+      "suggested_fix": "Redact before truncating (or expand the retained window / guard the boundary): apply redact to the decoded stream content and only then keep the last TAIL_BYTES, so a pattern split across the cut is still neutralized.",
       "confidence": "low",
       "confirmed": true,
-      "verify_evidence": "03-development/src/taskq_api/service/executor.py:79 (out=err=b\"\"); :92 (out,err reassigned only on wait_for success); :95-98 (TimeoutError branch kills proc, sets status='timeout', no out/err update); :103-106 (_set_status persists stdout_tail=_tail(out)/stderr_tail=_tail(err), both empty on timeout); :28-30 (_tail(b'') -> ''); :40-48 (tail buffers are coroutine-local, discarded on cancellation)",
+      "verify_evidence": "executor.py:30 (text = data[-TAIL_BYTES:].decode(...)), executor.py:31 (return redact(text)), executor.py:48 (del buf[:-TAIL_BYTES] truncation before redaction), executor.py:124 (_tail(out)/_tail(err) persisted to stdout_tail/stderr_tail), redaction.py:12 (_SECRET_LINE line-anchored regex requiring literal pattern prefix), redaction.py:17 (redact substitutes whole matching lines only), SPEC.md:209-210 (NFR-04 requires matched-pattern lines redacted before persist)",
       "resolution": {
         "status": "open"
       }
     },
     {
-      "id": "service/executor.execute#1",
-      "module": "service/executor.execute",
-      "lens": "resilience",
+      "id": "service/executor#3",
+      "module": "service/executor",
+      "lens": "concurrency",
       "severity": "high",
-      "title": "Timeout/drain kill reaps only the direct child; forked grandchildren orphan and defeat the T-13 concurrency cap",
-      "description": "execute() spawns the task via asyncio.create_subprocess_exec() (lines 85-87) with no process group / session isolation (no start_new_session, no preexec, no creationflags — grep confirms NONE). On the timeout path (line 96) and the cancellation/drain path (line 100) it enforces cleanup with proc.kill(), which signals only the single direct child PID. Any process the task forks (a shell wrapper, a build tool, a python Popen, etc.) is reparented to init and keeps running, holding CPU, memory, and fds. The concurrency semaphore frees its slot as soon as the direct child is reaped, so the cap bounds only live slots, not the population of leaked orphan processes.",
+      "title": "PID reap race: _kill_process_group orphans grandchildren when the direct child exits before the kill (T-13 DoS)",
+      "description": "_kill_process_group resolves the group to signal with os.getpgid(proc.pid) at kill time, long after the process was spawned. Under asyncio's default ThreadedChildWatcher (Python 3.11, no custom watcher/policy is configured in src/), the direct child is reaped by a dedicated waitpid thread the instant it exits — independently of our proc.wait(). If a task's direct child exits early while a forked grandchild keeps the stdout/stderr pipe open, _collect_output's gather never sees EOF, asyncio.wait_for times out (line 112/115), and we reach _kill_process_group with proc.pid ALREADY reaped. os.getpgid(proc.pid) then raises ProcessLookupError, which line 76-77 swallows as 'nothing left in the group to signal' — but the grandchild is still alive. The whole process group is never signalled, so the grandchild is orphaned, continues holding resources, and is never counted against the semaphore cap once execute returns. That is exactly the orphan-accumulation / concurrency-cap-defeat that T-13 is meant to prevent. Worse, if the OS reuses the reaped pid before getpgid runs, the call resolves an unrelated process's group and SIGKILLs it (or, if that group matches the server's own via line 72, proc.kill() kills an innocent reused pid). The same race applies to the cancellation path (line 119-120).",
       "file": "03-development/src/taskq_api/service/executor.py",
-      "line_start": 95,
-      "line_end": 101,
-      "code_snippet": "        except asyncio.TimeoutError:\n            proc.kill()\n            await proc.wait()\n            status = \"timeout\"\n        except asyncio.CancelledError:\n            proc.kill()\n            await proc.wait()",
-      "reasoning": "Trigger: an attacker (write scope) submits a task whose program spawns a long-lived subprocess, e.g. command `python3 -c \"import subprocess,time; subprocess.Popen(['sleep','3600']); time.sleep(3600)\"`. The parse at line 82 (shlex.split) and spawn at line 85-87 succeed; on timeout line 96 kills the python parent and line 97 reaps it, but the `sleep 3600` grandchild survives as an orphan. proc.kill() (line 96 / line 100) targets a single PID — there is no os.killpg/getpgid and the process was never put in its own group (line 85-87, confirmed by grep for start_new_session/killpg returning NONE). Repeating this submission frees the semaphore slot each time while accumulating unbounded orphan processes, exhausting host resources — exactly the T-13 denial_of_service the concurrency cap claims to bound, and the 'no-orphan' guarantee (AC8.3-no-orphan / AC8.1-no-orphan-after-drain) the drain path at line 100 claims. The FR-08 tests only run single-process `sleep` commands and the `spawned` fixture records just the direct child, so grandchild orphans go unobserved.",
-      "suggested_fix": "Spawn each task in its own process group/session (asyncio.create_subprocess_exec(..., start_new_session=True)), and on both the timeout and cancellation paths kill the whole group instead of the single PID, e.g. os.killpg(os.getpgid(proc.pid), signal.SIGKILL) guarded against ProcessLookupError, then await proc.wait(). Update the FR-08/T-12/T-13 tests to run a command that forks a grandchild and assert the grandchild is also reaped.",
-      "confidence": "medium",
+      "line_start": 70,
+      "line_end": 77,
+      "code_snippet": "    try:\n        pgid = os.getpgid(proc.pid)\n        if pgid == os.getpgrp():\n            proc.kill()\n        else:\n            os.killpg(pgid, signal.SIGKILL)\n    except ProcessLookupError:\n        pass  # the direct child already exited; nothing left in the group to signal",
+      "reasoning": "Line 71 reads the group via os.getpgid(proc.pid) at kill time rather than at spawn. The default ThreadedChildWatcher reaps proc as soon as it exits (no custom watcher configured; Python 3.11.15), so for a task like `sh -c 'sleep 30 &'` the shell (direct child) exits and is reaped immediately while the backgrounded `sleep` grandchild inherits and holds the pipe write-end open. With the pipe never reaching EOF, _collect_output hangs and asyncio.wait_for(line 112) raises TimeoutError, invoking _kill_process_group at line 116. By then proc.pid is reaped, so os.getpgid raises ProcessLookupError, caught and dropped at line 76-77, and os.killpg(pgid, SIGKILL) at line 75 never runs — the grandchild survives as an orphan. The existing tests mask this: test_bughunt_timeout_reaps_grandchild keeps the direct child alive (it sleeps 30 and holds the pipe) so getpgid still resolves, and test_bughunt_kill_group_tolerates_already_exited_child only covers a childless exited process, codifying the unsafe assumption that an exited direct child means an empty group.",
+      "suggested_fix": "Capture the process group id once, synchronously at spawn time, before any await: since start_new_session=True makes the child a group leader, pgid == proc.pid is known immediately and is valid for killpg for the lifetime of the group even after the leader is reaped. Store it (e.g. on the proc wrapper or pass it in) and call os.killpg(saved_pgid, SIGKILL) directly, catching ProcessLookupError only around the killpg. Do not derive the pgid from proc.pid at kill time, and never fall back to proc.kill()/a freshly-read getpgid after the child may have been reaped (PID-reuse hazard).",
+      "confidence": "high",
       "confirmed": true,
-      "verify_evidence": "executor.py:85-87 spawn with no session/group isolation (create_subprocess_exec with only stdout/stderr=PIPE); executor.py:96 proc.kill() on asyncio.TimeoutError; executor.py:100 proc.kill() on asyncio.CancelledError (drain path); executor.py:152-158 semaphore slot freed when execute() returns after reaping direct child. grep src/ for start_new_session|killpg|getpgid|preexec|creationflags|setsid = NO MATCHES. SAD.md:621-628 T-12 orphan-process denial_of_service, verified_by test_sec_t12_timeout_kills_subprocess_no_orphan. TEST_SPEC.md:376 AC8.3-no-orphan, :373 AC8.1-no-orphan-after-drain assert result_orphan_pids==0. tests/test_fr08.py:37-47 spawned fixture monkeypatches asyncio.create_subprocess_exec and records only direct children; tests/test_fr08.py:81-82 _orphans checks only those direct-child pids; tests use single-process 'sleep 30'/'sleep 5' (test_fr08.py:163-182, 275-292), so grandchild orphans are never created or observed.",
+      "verify_evidence": "03-development/src/taskq_api/service/executor.py:71 (`pgid = os.getpgid(proc.pid)` read at kill time); :76-77 (`except ProcessLookupError: pass` swallows the reaped-leader case and skips killpg at :75); :107 (`start_new_session=True` makes the direct child the group leader); :112 and :116 (timeout -> `_kill_process_group`); :119-120 (cancellation -> same); :57-58 (`_collect_output` gather hangs until EOF, before `proc.wait()`). Environment: Python 3.11.15 confirmed; no custom watcher/policy/uvloop in 03-development/src (grep clean) => default ThreadedChildWatcher reaps the direct child on exit. Masking tests: 03-development/tests/test_bughunt_executor_orphan.py:88 (keeps direct child alive) and :145 (childless exited process).",
       "resolution": {
         "status": "resolved",
-        "fix_commit": "bbcba03015a9226edb8d04a6c38368efa000f3b4",
-        "repro_test": "03-development/tests/test_bughunt_executor_orphan.py",
-        "notes": "Root cause: execute() spawned the task with no new session/process group, so proc.kill() on the timeout (executor.py:96) and cancel (executor.py:100) paths signalled only the direct child's PID; forked grandchildren were orphaned. Fix: spawn with start_new_session=True (executor.py) and SIGKILL the whole process group via _kill_process_group() using os.killpg(os.getpgid(proc.pid), SIGKILL) on both paths. Repro test_bughunt_timeout_reaps_grandchild / test_bughunt_cancel_reaps_grandchild fork a real grandchild (detached std streams) and assert it is dead after timeout and after drain/cancel; RED before the fix, GREEN after. Full suite 292 passed."
+        "fix_commit": "b56a51e6fd08051f11d53aae51785e7b507d405d",
+        "repro_test": "03-development/tests/test_bughunt_executor_reap_race.py",
+        "notes": "Root cause confirmed by standalone repro: a direct child that exits early (`sh -c 'sleep 30 & echo $! > PIDFILE'`) is reaped by the default ThreadedChildWatcher before the kill path runs, while the backgrounded grandchild holds the stdout/stderr pipe open; os.getpgid(proc.pid) then raised ProcessLookupError on the reaped leader (swallowed) so os.killpg never ran and the grandchild was orphaned. Fix per the suggested approach: capture pgid = proc.pid synchronously at spawn (executor.py:115; start_new_session=True at :114 makes the direct child the group leader so pgid == pid) and pass it to _kill_process_group(proc, pgid) on both the timeout (:124) and cancel (:128) paths; _kill_process_group now prefers the passed pgid over a kill-time getpgid and calls os.killpg(pgid, SIGKILL) (:82), which stays valid while any group member lives. Repro tests/test_bughunt_executor_reap_race.py (timeout + cancel) RED-fail before the fix and GREEN-pass after; existing orphan + FR-08 suites (21 tests) stay green."
+      }
+    },
+    {
+      "id": "service/executor.py#1",
+      "module": "service/executor.py",
+      "lens": "resilience",
+      "severity": "medium",
+      "title": "Unexpected error during output collection leaks the subprocess and strands the run in 'running'",
+      "description": "In execute(), after a successful spawn the inner try/except (lines 111-122) catches only asyncio.TimeoutError and asyncio.CancelledError. The subprocess is killed (_kill_process_group + await proc.wait()) only inside those two handlers. Any other exception raised out of `await asyncio.wait_for(_collect_output(proc), timeout)` (e.g. the subprocess StreamReader transport delivering an error from stream.read(), or proc.wait() failing) is not caught and there is no finally. The exception propagates straight out of execute, so (a) the already-spawned process (and any grandchildren in its new session) is never signalled -> orphan that keeps a concurrency slot occupied, defeating the T-13 cap, and (b) the terminal _set_status at lines 123-126 is skipped, leaving the run permanently in 'running' (set at line 94) with no finished_at/exit_code. The outer _job handler (line 167) only logs the exception, so the stuck state is never reconciled.",
+      "file": "03-development/src/taskq_api/service/executor.py",
+      "line_start": 110,
+      "line_end": 126,
+      "code_snippet": "    else:\n        try:\n            out, err = await asyncio.wait_for(_collect_output(proc), timeout)\n            exit_code = proc.returncode\n            status = \"done\" if exit_code == 0 else \"failed\"\n        except asyncio.TimeoutError:\n            _kill_process_group(proc)\n            await proc.wait()",
+      "reasoning": "Only lines 115 (TimeoutError) and 119 (CancelledError) kill proc; the try has no bare except/finally. The terminal write at line 123 is sequential after the try block, not in a finally, so an uncaught exception from line 112 skips it. Trigger: _collect_output/_read_tail_stream (line 43 stream.read) or proc.wait (line 58) raising anything other than Timeout/Cancelled -> process left running + run row never moved off 'running'. Contrast the timeout/cancel paths which deliberately kill+reap, showing cleanup is required for T-12/T-13.",
+      "suggested_fix": "Wrap the spawn-and-collect region in try/finally so proc is always killed and reaped on any exit, and/or add a broad `except BaseException:` that calls _kill_process_group(proc)+await proc.wait() (re-raising) before the terminal status write, so no error path can leak the process or leave the run in 'running'.",
+      "confidence": "low",
+      "confirmed": true,
+      "verify_evidence": "service/executor.py:111-122 (inner try with only TimeoutError/CancelledError handlers, no except Exception/finally); :116,:120 (_kill_process_group only inside those two handlers); :123-126 (terminal _set_status at function-body indent, outside the try block, so skipped on an uncaught exception); :94 (status set to 'running' with no later reconciliation on this path); :52-59 (_collect_output awaits stream.read()/proc.wait() that can raise non-Timeout/Cancelled exceptions); :43,:58 (the concrete raise sites); :167-168 (_job only logs, never resets status); :177-178 (run()'s finally does release the semaphore slot — basis for the one overstated sub-claim)",
+      "resolution": {
+        "status": "open"
+      }
+    },
+    {
+      "id": "service/executor.py#2",
+      "module": "service/executor.py",
+      "lens": "resilience",
+      "severity": "low",
+      "title": "Default-timeout path reads os.environ without a fallback, raising KeyError and stranding the run",
+      "description": "execute() documents (line 93) a default per-run timeout of TASKQ_TASK_TIMEOUT, implemented at line 96 as the bare subscript os.environ[\"TASKQ_TASK_TIMEOUT\"]. Unlike config.task_timeout() (config.py:32) which uses os.environ.get('TASKQ_TASK_TIMEOUT', '300.0') and never fails, this raises KeyError when the variable is unset. Because line 94 already transitioned the run to 'running' before line 96 executes, a KeyError here leaves the run stuck in 'running' (the terminal _set_status at line 123 is never reached) and the exception is only logged by _job (line 167). The two production callers always pass a concrete float (routes_runs.py:59 and Executor.run line 176 via config.task_timeout()), so this is not hit on the main request path; it is reachable only via the documented timeout=None default path (exercised directly by test_fr08.py:355) or any other direct caller, when the env var is absent.",
+      "file": "03-development/src/taskq_api/service/executor.py",
+      "line_start": 95,
+      "line_end": 96,
+      "code_snippet": "    if timeout is None:\n        timeout = float(os.environ[\"TASKQ_TASK_TIMEOUT\"])",
+      "reasoning": "Line 96 uses the fail-hard subscript form while the project's own config.py:32 fallback uses .get(default); the docstring at line 93 promises a default. With line 94 already setting 'running', an unset env var yields an unhandled KeyError and a run permanently stuck in 'running'. Reachability caveat: production callers pass a float, so only the None-default contract path triggers it.",
+      "suggested_fix": "Have the default-timeout branch call config.task_timeout() (which supplies the documented default) instead of indexing os.environ directly, so an unset variable cannot KeyError mid-run.",
+      "confidence": "low",
+      "confirmed": true,
+      "verify_evidence": "executor.py:92 (signature timeout=None); executor.py:93 (docstring promises default TASKQ_TASK_TIMEOUT); executor.py:94 (_set_status 'running'); executor.py:95-96 (bare os.environ[\\\"TASKQ_TASK_TIMEOUT\\\"] subscript); executor.py:123-126 (terminal _set_status, skipped on raise); executor.py:167-168 (_job swallows/logs only); executor.py:176 (Executor.run never passes None); api/routes_runs.py:57-59 (comment warns of stranding; passes config.task_timeout()); config.py:32 (safe .get fallback '300.0'); tests/test_fr08.py:353-355 (exercises timeout=None path but sets the env var, so KeyError untested)",
+      "resolution": {
+        "status": "open"
       }
     },
     {
@@ -660,7 +698,7 @@
       }
     },
     {
-      "id": "service/executor#3",
+      "id": "service/executor#4",
       "attack_vector": "A task command that itself forks a child (a grandchild of the executor) and then hangs past the per-run timeout. The grandchild is never reaped when the executor kills the hung task.",
       "attempted_exploit": "Submit a run whose command spawns a detached subprocess and then blocks, e.g. `python3 -c \"import subprocess,time; subprocess.Popen(['sleep','100000']); time.sleep(100000)\"`. `execute` execs python3 (the direct child at executor.py:85-87); python3 forks `sleep 100000` (a grandchild). After `task_timeout`, `asyncio.wait_for(_collect_output(proc), timeout)` raises TimeoutError, so executor.py:96-97 runs `proc.kill(); await proc.wait()`. Because the subprocess was created with no new session/process group (no start_new_session/process_group), `kill()` SIGKILLs only python3's PID and `wait()` reaps only python3. The `sleep 100000` grandchild is reparented to init and keeps running forever. Repeating this per submitted task accumulates unbounded orphan processes on the host.",
       "mitigation_effective": false,
@@ -680,32 +718,37 @@
       "confirmed": true,
       "verify_evidence": "03-development/src/taskq_api/service/executor.py:85-87 (subprocess created with no session/process group); executor.py:96-97 (timeout kill+wait on direct child only); executor.py:99-102 (same gap on CancelledError); grep of 03-development/src for start_new_session/setsid/process_group/killpg/preexec_fn/getpgid returns no matches; 03-development/tests/test_fr08.py:275-294 (T-12 test uses leaf `sleep 60`), test_fr08.py:37-48 (spawned fixture records only direct children), test_fr08.py:81-82 (_orphans checks only those pids)",
       "resolution": {
-        "status": "resolved",
-        "fix_commit": "bbcba03015a9226edb8d04a6c38368efa000f3b4",
-        "repro_test": "03-development/tests/test_bughunt_executor_orphan.py",
-        "notes": "Root cause: execute() spawned the task with no new session/process group, so proc.kill() on the timeout (executor.py:96) and cancel (executor.py:100) paths signalled only the direct child's PID; forked grandchildren were orphaned. Fix: spawn with start_new_session=True (executor.py) and SIGKILL the whole process group via _kill_process_group() using os.killpg(os.getpgid(proc.pid), SIGKILL) on both paths. Repro test_bughunt_timeout_reaps_grandchild / test_bughunt_cancel_reaps_grandchild fork a real grandchild (detached std streams) and assert it is dead after timeout and after drain/cancel; RED before the fix, GREEN after. Full suite 292 passed."
+        "status": "refuted",
+        "refute_evidence": "The defect this finding describes is absent in the code as written. The finding asserts 'no start_new_session=True / process_group / preexec_fn=setsid anywhere in src' and that proc.kill() therefore signals only the direct child's PID; the code contradicts this. Guard: executor.py:114 spawns the task with start_new_session=True, making the direct child its own session/process-group leader; the timeout path at executor.py:123-124 and the cancellation path at executor.py:127-128 both call _kill_process_group(proc, pgid), which signals the whole group via os.killpg(pgid, signal.SIGKILL) at executor.py:82 (not a bare proc.kill() on the direct child). For this finding's own attack scenario (a direct child that stays alive and hangs past task_timeout after forking a detached grandchild), the leader is unreaped at kill time so the group is signalled and the grandchild is killed: no orphan. The finding's grep-based verify_evidence ('grep ... returns no matches') is falsified by executor.py:65, :82 and :114. The reaped-leader edge case the grep could not see is a distinct defect tracked and fixed as service/executor#3 (commit b56a51e6fd08051f11d53aae51785e7b507d405d), so after that fix the T-12 no-orphan requirement is fully met on both paths and no requirement is left unmet. Corroboration (not the basis): the pre-existing tests/test_bughunt_executor_orphan.py::test_bughunt_timeout_reaps_grandchild, which runs exactly this finding's direct-child-alive scenario, passes against the code as written.",
+        "adjudication": {
+          "verdict": "upheld",
+          "evidence": [
+            "03-development/src/taskq_api/service/executor.py:114 (start_new_session=True), :115 (pgid captured at spawn), :124 and :128 (both paths call _kill_process_group(proc, pgid)), :82 (os.killpg(pgid, SIGKILL) signals whole group); the finding's grep \"returns no matches\" is falsified by matches at :65,:78,:82,:114,:115,:124,:128",
+            "03-development/src/taskq_api/service/executor.py:114 (start_new_session=True), :115 (pgid captured), :124 and :128 (both paths call _kill_process_group(proc, pgid)), :82 (os.killpg(pgid, SIGKILL) signals whole group) — the grandchild in the finding's scenario is reaped, no orphan; grep claim falsified by :65/:82/:114"
+          ],
+          "refutation_sha": "2ea18b9cfefc9bee8da2a3245012a18d3f5d019405160490937651fbbcde803d"
+        }
       }
     },
     {
-      "id": "service/executor.py#1",
-      "attack_vector": "Authenticated flood of POST /v1/tasks/{id}/run requests. Each call reaches Executor.submit(), which creates an asyncio Task unconditionally; the concurrency semaphore is only acquired deeper inside run(), so it caps running subprocesses but not the number of pending coroutines/Tasks queued behind it.",
-      "attempted_exploit": "A client with write scope fires run requests faster than tasks drain (max_concurrent / task_duration throughput). Processes stay capped at TASKQ_MAX_CONCURRENT (default 4), but each submission adds a live asyncio.Task (holding run_id, command string, and a suspended frame blocked on `async with self._sem`) to the TaskGroup and self._jobs set. The set grows without limit, exhausting executor memory — the \"unlimited coroutines\" half of T-13.",
-      "mitigation_effective": false,
-      "evidence": "03-development/src/taskq_api/service/executor.py:137 (unbounded create_task) vs 152 (semaphore only wraps execute)",
-      "module": "service/executor.py",
+      "id": "taskq_api/service/executor.py#1",
+      "module": "taskq_api/service/executor.py",
       "lens": "threat-model",
       "severity": "medium",
-      "title": "Semaphore caps subprocesses but not coroutines; submit() queues unbounded asyncio Tasks",
+      "title": "Semaphore caps subprocesses but not coroutines; submit() queues unbounded Tasks (T-13 partially unmitigated)",
       "file": "03-development/src/taskq_api/service/executor.py",
-      "line_start": 130,
-      "line_end": 158,
-      "code_snippet": "    def submit(self, run_id: str, command: str, timeout: Optional[float] = None) -> None:\n        assert self._group is not None, \"Executor.start() must be called before submit()\"\n        job = self._group.create_task(self._job(run_id, command, timeout))\n        self._jobs.add(job)\n        job.add_done_callback(self._jobs.discard)\n    ...\n    async def run(self, run_id: str, command: str, timeout: Optional[float] = None) -> None:\n        async with self._sem:",
-      "reasoning": "The declared mitigation is \"semaphore of TASKQ_MAX_CONCURRENT with queued overflow.\" The semaphore `self._sem` is acquired only at line 152, inside run(), wrapping the subprocess spawn in execute(). Therefore it bounds only concurrently *running* subprocesses — that half of the threat (unlimited processes) is blocked. But submit() at line 137 calls `self._group.create_task(self._job(...))` for every request with no admission control, and returns immediately (route returns 202). Every submission that cannot yet acquire the semaphore becomes a live asyncio.Task suspended at line 152 and retained in both the TaskGroup and self._jobs (line 138). Nothing bounds the depth of this \"overflow\" queue. The trigger is any sustained stream of run requests whose arrival rate exceeds drain throughput (max_concurrent / per-task duration); long-running or timeout-bound tasks make this trivial. The queue of coroutines grows without limit → memory-exhaustion DoS. The proving contrast is line 137 (unconditional, unbounded Task creation) against line 152 (the only place the cap applies). Thus the stated threat \"unlimited coroutines and processes\" is only half-mitigated: coroutines remain unbounded. Per-key token-bucket rate limiting (T-05) slows but does not bound total queue depth, so it is defense-in-depth, not a fix. Severity medium: requires an authenticated write key and is throttled by rate limiting, and the catastrophic process-fork vector is prevented, but unbounded in-memory Task accumulation is a real availability risk.",
-      "suggested_fix": "Apply backpressure at admission rather than only around execution. Either bound the number of outstanding jobs (e.g. reject/queue with a finite-capacity asyncio.Queue plus a fixed pool of worker coroutines that drain it under the semaphore, returning 429/503 when full), or acquire the semaphore in submit() before create_task so overflow is rejected instead of silently buffered. Cap self._jobs growth and surface a bounded-queue-full error to the route.",
-      "confidence": "medium",
-      "description": "The T-13 concurrency cap enforces a limit on simultaneously running subprocesses but not on the number of in-flight coroutines. Executor.submit() unconditionally schedules an asyncio Task per request; tasks that cannot acquire the semaphore pile up unbounded in the TaskGroup and self._jobs set, allowing an authenticated client to exhaust executor memory by submitting runs faster than they drain.",
+      "line_start": 150,
+      "line_end": 159,
+      "code_snippet": "        assert self._group is not None, \"Executor.start() must be called before submit()\"\n        job = self._group.create_task(self._job(run_id, command, timeout))\n        self._jobs.add(job)\n        job.add_done_callback(self._jobs.discard)",
+      "attack_vector": "Authenticated write-scope client repeatedly calls POST /tasks/{task_id}/run faster than runs drain.",
+      "attempted_exploit": "Submit many runs whose command is long-running (e.g. a process that sleeps near TASKQ_TASK_TIMEOUT=300s default). Each request makes routes_runs.py:59 call Executor.submit(), which at executor.py:157 unconditionally does self._group.create_task(self._job(...)). The semaphore at executor.py:172 is acquired only once execution reaches run(), so with max_concurrent=4 (default) at most 4 subprocesses ever run, but every surplus submission still creates a live asyncio Task that parks on the semaphore. With only 4 runs draining per up to 300s, any sustained submission rate above ~0.013 runs/s grows self._jobs and the TaskGroup's child set without limit, each pending coroutine retaining its run_id and command string, until the event loop exhausts memory.",
+      "mitigation_effective": false,
+      "evidence": "03-development/src/taskq_api/service/executor.py:157 (unconditional create_task) vs :172 (semaphore acquired only inside run)",
+      "reasoning": "T-13 names two resources: coroutines and processes. The declared mitigation (\"semaphore with queued overflow\") blocks only processes: create_subprocess_exec at line 104 runs inside `async with self._sem` (line 172), so at most max_concurrent subprocesses exist. But submit() at line 157 creates one asyncio Task per call before the semaphore is ever touched, adds it to the unbounded set self._jobs (line 158) and the TaskGroup, and never applies back-pressure or a queue-depth cap. The \"queued overflow\" is precisely the unbounded set of parked coroutines, so the coroutine half of the threat is realized. The trigger is any run route call (routes_runs.py:59); with the default 4-slot cap and 300s timeout the drain rate is ~0.013/s, far below an achievable authenticated request rate, so pending Tasks accumulate monotonically. The rate limiter (T-05) throttles request rate per key but imposes no ceiling on total in-flight/queued runs, so it slows but does not prevent unbounded growth. Process DoS is blocked; coroutine/memory DoS is not — mitigation is only partial.",
+      "suggested_fix": "Bound the number of accepted/queued runs, not just concurrent execution: e.g. reject (HTTP 429/503) or block submission when len(self._jobs) reaches a configured maximum, or use a bounded asyncio.Queue with a fixed pool of max_concurrent worker coroutines instead of create_task-per-submission so surplus submissions fail fast rather than accumulating coroutines.",
+      "confidence": "high",
       "confirmed": true,
-      "verify_evidence": "03-development/src/taskq_api/service/executor.py:137 (unconditional create_task in submit, no admission control); :138 (self._jobs.add, only discarded on completion at :139); :152 (async with self._sem — the only cap, inside run(), bounds subprocesses not queued coroutines); 03-development/src/taskq_api/api/routes_runs.py:59 (202 route calls submit() unconditionally per request); 03-development/src/taskq_api/service/rate_limit.py:41-53 (token bucket throttles rate, not total depth); 02-architecture/SAD.md:629-636 (T-13: \"unlimited coroutines and processes\"; mitigation \"semaphore ... with queued overflow\" leaves the coroutine half unbounded).",
+      "verify_evidence": "03-development/src/taskq_api/service/executor.py:157 (unconditional self._group.create_task); :158 (unbounded self._jobs.add); :172 (semaphore acquired only inside run(), after Task creation); :104 (create_subprocess_exec runs under the semaphore, so only the process half is capped). Reached via 03-development/src/taskq_api/api/routes_runs.py:59 (submit() per POST /v1/tasks/{task_id}/run, write scope). Defaults in 03-development/src/taskq_api/config.py:11,27,32 (rate_per_sec 5.0, max_concurrent 4, task_timeout 300.0). Declared mitigation vs reality: 02-architecture/SAD.md:629-637 (T-13 'queued overflow') and 02-architecture/adr/ADR.md:127 ('cap on coroutines (T-13)') — no such cap in code.",
       "resolution": {
         "status": "open"
       }
@@ -846,7 +889,7 @@
     "03-development/src/taskq_api/repository/unit_of_work.py": "8dd4f56c12d8d38925e457e0a001e26690df80866db48a4676d1ac0b29b08f73",
     "03-development/src/taskq_api/service/__init__.py": "94462c0c987701c38a54a6aef5d97a2027b954728d82048eb330b7c15703b70f",
     "03-development/src/taskq_api/service/auth.py": "f74324cc6108448662829b82bcc26e802eeeeffe1515b92284f0f1c5fb3c84b6",
-    "03-development/src/taskq_api/service/executor.py": "ec52c15ad25652da827fe77b96ec9d5f5bfda9f2779ec67141e89e03990ab64e",
+    "03-development/src/taskq_api/service/executor.py": "12b92ee5b358b377aaf17f0816f75311993ad356d6c1c5994b13e43f58a9f38a",
     "03-development/src/taskq_api/service/health.py": "4fee28c89d04974672d7fc4442147820869ad212bbdbd31c1d8e070e54dd2984",
     "03-development/src/taskq_api/service/keys.py": "483f6cf2e2b46f4cb2ee6545a78e1a145dfd2af5fb58daeafe16921030867670",
     "03-development/src/taskq_api/service/metrics.py": "c5fca5768b04c4a0508e9c11072b41a658669aaa371802d79a0e4f1ced329ed0",
