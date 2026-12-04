@@ -6,7 +6,7 @@ Raw output: `04-testing/coverage_raw.txt`. Run date: 2026-12-04.
 
 ## Pytest summary line (verbatim)
 ```
-296 passed, 2 warnings in 25.59s
+296 passed, 2 warnings in 25.77s
 ```
 
 ## Summary
@@ -47,7 +47,7 @@ Raw output: `04-testing/coverage_raw.txt`. Run date: 2026-12-04.
 | tests/nfr/test_nfr_declared_static.py | 33 |
 | **Total** | **296** |
 
-Includes 2 NFR-01 benchmarks (get_task p95 at 10k rows: mean 1.6803 ms; list_tasks limit 50 at 10k rows: mean 2.5187 ms); both passed.
+Includes 2 NFR-01 benchmarks (get_task p95 at 10k rows: mean 1.6944 ms; list_tasks limit 50 at 10k rows: mean 2.5482 ms); both passed.
 
 ## Warnings (non-failing)
 1. `StarletteDeprecationWarning` from `fastapi/testclient.py` (third-party: httpx with starlette.testclient deprecated).

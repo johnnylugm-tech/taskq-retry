@@ -15,7 +15,7 @@
 | Code Coverage | 100.0% | 100% |
 | Test Coverage | 100.0% | 100% |
 | Verification Rate | 100.0% | 100% |
-| Total Links | 73 | — |
+| Total Links | 74 | — |
 
 ### ASPICE SWE.3 Compliance
 
@@ -31,7 +31,7 @@
 |-------------|--------|------------|------------|------------|
 | FR-01 | verified | 03-development/src/taskq_api/api/routes_tasks.py, 03-development/src/taskq_api/api/schemas.py, 03-development/src/taskq_api/app.py (+7) | 03-development/tests/test_fr01.py | — |
 | FR-02 | verified | 03-development/src/taskq_api/api/routes_runs.py, 03-development/src/taskq_api/models/task_result.py, 03-development/src/taskq_api/repository/results.py (+3) | 03-development/tests/test_fr02.py | — |
-| FR-03 | verified | 03-development/src/taskq_api/__main__.py, 03-development/src/taskq_api/repository/api_keys.py, 03-development/src/taskq_api/service/keys.py (+1) | 03-development/tests/test_fr03.py | — |
+| FR-03 | verified | 03-development/src/taskq_api/__main__.py, 03-development/src/taskq_api/repository/api_keys.py, 03-development/src/taskq_api/service/auth.py (+2) | 03-development/tests/test_fr03.py | — |
 | FR-04 | verified | 03-development/src/taskq_api/api/routes_metrics.py, 03-development/src/taskq_api/app.py | 03-development/tests/test_fr04.py | — |
 | FR-05 | verified | 03-development/src/taskq_api/api/middleware.py, 03-development/src/taskq_api/config.py, 03-development/src/taskq_api/models/rate_bucket.py (+3) | 03-development/tests/test_fr05.py | — |
 | FR-06 | verified | 03-development/src/taskq_api/config.py, 03-development/src/taskq_api/errors.py, 03-development/src/taskq_api/repository/session.py (+1) | 03-development/tests/test_fr06.py | — |
@@ -44,17 +44,17 @@
 
 | NFR ID | Test Coverage | Status |
 |--------|--------------|--------|
-| NFR-01 | — — absent: AC-N1.1 ← test_nfr01_get_task_p95_under_30ms_at_10k_rows (absent), AC-N1.2 ← test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows (absent), AC-N1.3 ← test_nfr01_list_sql_statement_count_constant_regardless_of_rows (absent), AC-N1.4 ← test_nfr01_benchmarks_use_pytest_benchmark (absent) | PARTIAL |
-| NFR-02 | — — absent: AC-N2.1 ← test_nfr02_no_shell_true_eval_exec_in_source (absent), AC-N2.2 ← test_nfr02_no_string_concatenated_sql_in_source (absent), AC-N2.3 ← test_nfr02_api_key_hashed_and_compared_constant_time (absent), AC-N2.4 ← test_nfr02_403_body_does_not_reveal_resource_existence (absent), AC-N2.5 ← test_nfr02_422_body_has_no_stack_sql_or_path (absent), AC-N2.5 ← test_nfr02_error_body_has_no_stack_sql_or_path (absent), AC-N2.6 ← test_nfr02_cors_allowlisted_origin_receives_allow_header (absent), AC-N2.6 ← test_nfr02_cors_denies_all_origins_by_default_and_honours_allowlist (absent), AC-N2.7 ← test_nfr02_bandit_reports_zero_high_and_zero_medium (absent) | PARTIAL |
-| NFR-03 | — — absent: AC-N3.1 ← test_nfr03_transaction_commit_on_success_rollback_on_exception (absent), AC-N3.2 ← test_nfr03_no_bare_except_or_except_exception_pass (absent), AC-N3.3 ← test_nfr03_cancelled_error_is_reraised (absent), AC-N3.4 ← test_nfr03_db_failure_yields_readyz_503_without_infinite_retry (absent), AC-N3.5 ← test_nfr03_timeout_leaves_no_orphan_subprocess (absent), AC-N3.6 ← test_nfr03_failed_migration_rolls_back_to_previous_revision (absent) | PARTIAL |
-| NFR-04 | — — absent: AC-N4.1 ← test_nfr04_sensitive_lines_replaced_with_redacted (absent), AC-N4.2 ← test_nfr04_db_url_password_absent_from_error_body (absent), AC-N4.2 ← test_nfr04_db_url_password_absent_from_logs_errors_and_metrics (absent), AC-N4.2 ← test_nfr04_db_url_password_absent_from_metrics_response (absent), AC-N4.3 ← test_nfr04_api_key_plaintext_not_persisted_anywhere (absent) | PARTIAL |
-| NFR-05 | — — absent: AC-N5.1 ← test_nfr05_public_docstrings_reference_fr_or_nfr (absent), AC-N5.2 ← test_nfr05_openapi_every_endpoint_has_summary_and_description (absent) | PARTIAL |
-| NFR-06 | — — absent: AC-N6.1 ← test_nfr06_importlinter_declares_layers_and_independence_contracts (absent), AC-N6.2 ← test_nfr06_sqlalchemy_forbidden_outside_repository_rejects_seeded_violation (absent), AC-N6.3 ← test_nfr06_lint_imports_exits_zero (absent), AC-N6.4 ← test_nfr06_no_wildcard_ignore_imports_or_downgraded_contracts (absent) | PARTIAL |
-| NFR-07 | — — absent: AC-N7.1 ← test_nfr07_runtime_deps_pinned_and_lock_file_complete (absent), AC-N7.2 ← test_nfr07_all_dependency_licenses_in_allowlist (absent), AC-N7.3 ← test_nfr07_license_scan_covers_full_dependency_tree (absent), AC-N7.4 ← test_nfr07_sbom_json_has_name_version_license_and_direct_transitive (absent) | PARTIAL |
-| NFR-08 | — — absent: AC-N8.1 ← test_nfr08_harness_config_enables_mutation_testing (absent), AC-N8.2 ← test_nfr08_mutation_score_at_least_70 (absent), AC-N8.3 ← test_nfr08_mutation_scope_limited_to_service_and_repository_with_rationale (absent) | PARTIAL |
-| NFR-09 | — — absent: AC-N9.1 ← test_nfr09_no_skip_skipif_xfail_or_stub_tests (absent), AC-N9.3 ← test_nfr09_every_test_function_has_assert (absent), AC-N9.4 ← test_nfr09_no_test_exclusion_flags_or_config (absent), AC-N9.5 ← test_nfr09_migration_tests_use_real_sqlite_file (absent), AC-N9.6 ← test_nfr09_verified_status_only_after_passing_run (absent) | PARTIAL |
-| NFR-10 | — — absent: AC-N10.2 ← test_nfr10_integration_tests_use_asgi_transport_not_handlers (absent), AC-N10.3 ← test_nfr10_integration_suite_covers_required_scenarios (absent) | PARTIAL |
-| NFR-11 | — — absent: AC-N11.1 ← test_nfr11_maintainability_index_at_least_80 (absent), AC-N11.2 ← test_nfr11_cyclomatic_complexity_at_most_10 (absent), AC-N11.3 ← test_nfr11_file_and_directory_size_limits (absent), AC-N11.4 ← test_nfr11_api_handlers_at_most_40_lines (absent) | PARTIAL |
-| NFR-12 | — — absent: AC-N12.1 ← test_deploy_smoke_service_starts_and_healthz_readyz_return_200 (absent), AC-N12.1 ← test_nfr12_verify_system_target_chains_required_steps (absent) | PARTIAL |
+| NFR-01 | test_nfr01_benchmarks_use_pytest_benchmark, test_nfr01_get_task_p95_under_30ms_at_10k_rows, test_nfr01_list_sql_statement_count_constant_regardless_of_rows, test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows | VERIFIED |
+| NFR-02 | test_nfr02_403_body_does_not_reveal_resource_existence, test_nfr02_422_body_has_no_stack_sql_or_path, test_nfr02_api_key_hashed_and_compared_constant_time, test_nfr02_bandit_reports_zero_high_and_zero_medium, test_nfr02_cors_allowlisted_origin_receives_allow_header, test_nfr02_cors_denies_all_origins_by_default_and_honours_allowlist, test_nfr02_error_body_has_no_stack_sql_or_path, test_nfr02_no_shell_true_eval_exec_in_source, test_nfr02_no_string_concatenated_sql_in_source | VERIFIED |
+| NFR-03 | test_nfr03_cancelled_error_is_reraised, test_nfr03_db_failure_yields_readyz_503_without_infinite_retry, test_nfr03_failed_migration_rolls_back_to_previous_revision, test_nfr03_no_bare_except_or_except_exception_pass, test_nfr03_timeout_leaves_no_orphan_subprocess, test_nfr03_transaction_commit_on_success_rollback_on_exception | VERIFIED |
+| NFR-04 | test_nfr04_api_key_plaintext_not_persisted_anywhere, test_nfr04_db_url_password_absent_from_error_body, test_nfr04_db_url_password_absent_from_logs_errors_and_metrics, test_nfr04_db_url_password_absent_from_metrics_response, test_nfr04_sensitive_lines_replaced_with_redacted | VERIFIED |
+| NFR-05 | test_nfr05_openapi_every_endpoint_has_summary_and_description, test_nfr05_public_docstrings_reference_fr_or_nfr | VERIFIED |
+| NFR-06 | test_nfr06_importlinter_declares_layers_and_independence_contracts, test_nfr06_lint_imports_exits_zero, test_nfr06_no_wildcard_ignore_imports_or_downgraded_contracts, test_nfr06_sqlalchemy_forbidden_outside_repository_rejects_seeded_violation | VERIFIED |
+| NFR-07 | test_nfr07_all_dependency_licenses_in_allowlist, test_nfr07_license_scan_covers_full_dependency_tree, test_nfr07_runtime_deps_pinned_and_lock_file_complete, test_nfr07_sbom_json_has_name_version_license_and_direct_transitive | VERIFIED |
+| NFR-08 | test_nfr08_harness_config_enables_mutation_testing, test_nfr08_mutation_scope_limited_to_service_and_repository_with_rationale, test_nfr08_mutation_score_at_least_70 | VERIFIED |
+| NFR-09 | test_nfr09_every_test_function_has_assert, test_nfr09_migration_tests_use_real_sqlite_file, test_nfr09_no_skip_skipif_xfail_or_stub_tests, test_nfr09_no_test_exclusion_flags_or_config, test_nfr09_verified_status_only_after_passing_run | VERIFIED |
+| NFR-10 | test_nfr10_integration_suite_covers_required_scenarios, test_nfr10_integration_tests_use_asgi_transport_not_handlers | VERIFIED |
+| NFR-11 | test_nfr11_api_handlers_at_most_40_lines, test_nfr11_cyclomatic_complexity_at_most_10, test_nfr11_file_and_directory_size_limits, test_nfr11_maintainability_index_at_least_80 | VERIFIED |
+| NFR-12 | test_deploy_smoke_service_starts_and_healthz_readyz_return_200, test_nfr12_verify_system_target_chains_required_steps | VERIFIED |
 | NFR-99 | — | PENDING |
 <!-- AUTO-GEN:END -->
