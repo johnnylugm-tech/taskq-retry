@@ -2,7 +2,7 @@
 
 **Checkpoint**: `P4-pre-gate3-20261204`  
 **Phase**: P4 — Testing  
-**Generated**: 2026-12-04T06:23:33Z
+**Generated**: 2026-12-04T07:29:03Z
 
 > ⚠️  **開始下一個工作階段前，請先執行 `/compact` 壓縮上下文**，再從「接下來的工作」繼續。
 
@@ -560,6 +560,7 @@ All 10 FR(s) Gate 1 re-eval PASS [FR-01,FR-02,FR-03,FR-04,FR-05,…+5]. Gate 3 (
   - ? / changed-docs-4-2: **complete**
   - ? / changed-docs-4-3: **complete**
   - ? / changed-docs-4-4: **complete**
+  - ? / changed-docs-4-5: **complete**
 
 **Recently Committed Files:**
   - `.methodology/degradations.jsonl`
