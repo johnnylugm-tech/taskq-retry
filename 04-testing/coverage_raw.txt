@@ -1,8 +1,8 @@
 ........................................................................ [ 24%]
 ........................................................................ [ 48%]
-........................................................................ [ 73%]
+........................................................................ [ 72%]
 ........................................................................ [ 97%]
-......                                                                   [100%]
+........                                                                 [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.11/site-packages/fastapi/testclient.py:1
   /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -53,7 +53,7 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/repository/unit_of_work.py         20      0   100%
 03-development/src/taskq_api/service/__init__.py                 0      0   100%
 03-development/src/taskq_api/service/auth.py                    32      0   100%
-03-development/src/taskq_api/service/executor.py               122      0   100%
+03-development/src/taskq_api/service/executor.py               124      0   100%
 03-development/src/taskq_api/service/health.py                  22      0   100%
 03-development/src/taskq_api/service/keys.py                    11      0   100%
 03-development/src/taskq_api/service/metrics.py                 24      0   100%
@@ -63,16 +63,16 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/tasks.py                   41      0   100%
 03-development/src/taskq_api/service/validation.py               7      0   100%
 ------------------------------------------------------------------------------------------
-TOTAL                                                          837      0   100%
+TOTAL                                                          839      0   100%
 
 --------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------
 Name (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.5640 (1.0)      1.9660 (1.0)      1.7160 (1.0)      0.0704 (1.0)      1.7083 (1.0)      0.0810 (1.0)          23;3  582.7463 (1.0)         100           1
-test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4350 (1.56)     2.9975 (1.52)     2.5842 (1.51)     0.0979 (1.39)     2.5653 (1.50)     0.1074 (1.33)         21;4  386.9659 (0.66)        100           1
+test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.5428 (1.0)      1.8846 (1.0)      1.6803 (1.0)      0.0733 (1.0)      1.6686 (1.0)      0.0849 (1.20)         28;5  595.1399 (1.0)         100           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.3637 (1.53)     2.9671 (1.57)     2.5187 (1.50)     0.0838 (1.14)     2.5030 (1.50)     0.0706 (1.0)          19;7  397.0362 (0.67)        100           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
-294 passed, 2 warnings in 23.58s
+296 passed, 2 warnings in 25.59s
