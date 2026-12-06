@@ -1,13 +1,10 @@
 {
   "gate": 1,
   "phase": 8,
-  "fr_id": "FR-05",
-  "overall_score": 99.68,
+  "fr_id": "FR-06",
+  "overall_score": 100.0,
   "quality_complete": true,
   "rounds_used": 1,
-  "tool_outputs": {
-    "test_coverage": ".sessi-work/coverage_FR-05.json"
-  },
   "breakdown": {
     "linting": {
       "score": 100.0,
@@ -21,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558511902\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.225\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558757443\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.217\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -30,11 +27,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 56,
+      "tests_passed": 9,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_evidence": "======================== 56 passed, 1 warning in 1.75s =========================\nName                                                      Stmts   Miss  Cover   Missing\n---------------------------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py                      2      0   100%\n03-development/src/taskq_api/api/middleware.py               19      0   100%\n03-development/src/taskq_api/models/rate_bucket.py            8      0   100%\n03-develo",
-      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
+      "tool_outputs": ".sessi-work/coverage_FR-06.json",
+      "tool_evidence": "9 passed, 1 warning in 0.51s; coverage FR-06 files 50/50 stmts = 100%; spec coverage 8/8. achedir: .pytest_cache\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /Users/johnny/projects/taskq-retry\nconfigfile: setup.cfg\nplugins: platformdirs-4.12.4, benc",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -43,9 +40,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-05.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-06.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-05",
+      "coverage_scope_fr": "FR-06",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -54,7 +51,6 @@
       "score": 100.0,
       "threshold": 100,
       "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
-      "evidence_file": ".sessi-work/round_1/tools/architecture_constraints.txt",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
@@ -106,16 +102,16 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "b87e28ce64fa7ba4884401843e9dc8c197adefb6f6be6e35a5e7e832ceb4cf42",
+      "sha256": "66a4a810e41a1f6851b7e54800b56f441810eb0db64f22a3752f5d3c0086cf28",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558511902\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.225\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558757443\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.217\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "59d9c02def0bb27d10176ff8bba2bccd73de6fd105915c2d851d07e9338b5975",
-      "bytes": 500,
-      "head": "======================== 56 passed, 1 warning in 1.75s =========================\nName                                                      Stmts   Miss  Cover   Missing\n---------------------------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py                      2      0   100%\n03-development/src/taskq_api/api/middleware.py               19      0   100%\n03-development/src/taskq_api/models/rate_bucket.py            8      0   100%\n03-develo"
+      "sha256": "ac5d5dcfc8428fddd5b4b2e4915cc58481833d50adf1cbe067b0d919bbd479f3",
+      "bytes": 390,
+      "head": "9 passed, 1 warning in 0.51s; coverage FR-06 files 50/50 stmts = 100%; spec coverage 8/8. achedir: .pytest_cache\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /Users/johnny/projects/taskq-retry\nconfigfile: setup.cfg\nplugins: platformdirs-4.12.4, benc"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
@@ -125,7 +121,7 @@
       "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.68,
+  "composite_score": 100.0,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
