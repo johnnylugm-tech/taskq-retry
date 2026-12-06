@@ -1,8 +1,8 @@
 {
   "gate": 1,
   "phase": 7,
-  "fr_id": "FR-03",
-  "generated": "2026-12-06T10:59:47.471382+00:00",
+  "fr_id": "FR-01",
+  "generated": "2026-12-06T11:00:13.403478+00:00",
   "score": 0.0,
   "rounds": 0,
   "reasons": [
@@ -10,8 +10,7 @@
       "kind": "tool_evidence_missing",
       "headline": "Dimension claims a passing score with no tool evidence attached",
       "items": [
-        "test_coverage: tool_evidence contains no a coverage measurement — no TOTAL row, no percentage, no coverage header. The score cited against this evidence cannot have been read out of it; re-run the tool with coverage enabled and cite that run",
-        "architecture_constraints: tool_evidence does not match any expected output pattern for 'import-linter' — content may not be genuine import-linter output"
+        "test_coverage: tool_evidence does not match any expected output pattern for 'pytest-cov' — content may not be genuine pytest-cov output"
       ],
       "remediation": "Add `tool_evidence` (inline tool output) or `evidence_file` (path to the captured run) to each dimension listed in the gate result file, then re-run finalize-gate. A score with no evidence is not a measurement."
     }
