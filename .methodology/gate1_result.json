@@ -1,8 +1,8 @@
 {
   "gate": 1,
   "phase": 8,
-  "fr_id": "FR-02",
-  "overall_score": 99.23,
+  "fr_id": "FR-03",
+  "overall_score": 100.0,
   "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796557775963\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.208\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558021593\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.201\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,11 +27,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 40,
+      "tests_passed": 39,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_evidence": "======================== 40 passed, 1 warning in 10.30s ======================== | FR-02 coverage=96.92% (executor.py missing lines 48,78,80,83,84,110); spec tests 17/17 present+passing | tool_outputs=.sessi-work/coverage_FR-02.json",
-      "tool_outputs": ".sessi-work/coverage_FR-02.json",
+      "tool_outputs": ".sessi-work/coverage_FR-03.json",
+      "tool_evidence": "39 passed, 1 warning; FR-03 coverage 100.0% (coverage_FR-03.json); spec coverage 12/12. px` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 39 passed, 1 warning in 1.62s =========================\nWrote JSON report to .sessi-work/coverage_FR-03.json\n",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -40,9 +40,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-02.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-03.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-02",
+      "coverage_scope_fr": "FR-03",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -50,7 +50,7 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "PYTHONPATH=03-development/src lint-imports (PYTHONPATH=src failed: package not on path; src lives in 03-development/src): ndencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.",
+      "tool_evidence": "PYTHONPATH=03-development/src lint-imports (run from project root where .importlinter lives): dencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
@@ -102,26 +102,26 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "ea48dd458d86ad9de4513b1cb600983e3d9b99774f28037f409c4124f61e5fcb",
+      "sha256": "9d84d31e5eda6cf5ec05c87a2abe07e6468c4e1eabeb39b95527e9eb7a7b03d3",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796557775963\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.208\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558021593\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.201\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "fa88aff7e4b085c408b4534ac3cfd853658551d7010e09d03afb368e6df2f817",
-      "bytes": 232,
-      "head": "======================== 40 passed, 1 warning in 10.30s ======================== | FR-02 coverage=96.92% (executor.py missing lines 48,78,80,83,84,110); spec tests 17/17 present+passing | tool_outputs=.sessi-work/coverage_FR-02.json"
+      "sha256": "1067ba042d2b8511fe988b48e23311cfdac23aa3f8897263f237088b89a34d5a",
+      "bytes": 437,
+      "head": "39 passed, 1 warning; FR-03 coverage 100.0% (coverage_FR-03.json); spec coverage 12/12. px` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 39 passed, 1 warning in 1.62s =========================\nWrote JSON report to .sessi-work/coverage_FR-03.json"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "83d9ce31fb0522c81f1d668486eef4a1762764f7554161084399c28eafe264be",
-      "bytes": 422,
-      "head": "PYTHONPATH=03-development/src lint-imports (PYTHONPATH=src failed: package not on path; src lives in 03-development/src): ndencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
+      "sha256": "e52309c1908d4bdf5454777efd70b3847d6db2be6e76f4cb46dc4ecd19452f44",
+      "bytes": 393,
+      "head": "PYTHONPATH=03-development/src lint-imports (run from project root where .importlinter lives): dencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.23,
+  "composite_score": 100.0,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
