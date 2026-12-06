@@ -1,10 +1,16 @@
 {
   "gate": 1,
   "phase": 8,
-  "fr_id": "FR-03",
+  "fr_id": "FR-04",
   "overall_score": 100.0,
   "quality_complete": true,
   "rounds_used": 1,
+  "tool_outputs": {
+    "linting": ".sessi-work/round_1/tools/linting.txt",
+    "type_safety": ".sessi-work/round_1/tools/type_safety.txt",
+    "test_coverage": ".sessi-work/coverage_FR-04.json",
+    "architecture_constraints": ".sessi-work/round_1/tools/architecture_constraints.txt"
+  },
   "breakdown": {
     "linting": {
       "score": 100.0,
@@ -18,7 +24,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558021593\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.201\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558266695\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.203\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -30,8 +36,7 @@
       "tests_passed": 39,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_outputs": ".sessi-work/coverage_FR-03.json",
-      "tool_evidence": "39 passed, 1 warning; FR-03 coverage 100.0% (coverage_FR-03.json); spec coverage 12/12. px` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 39 passed, 1 warning in 1.62s =========================\nWrote JSON report to .sessi-work/coverage_FR-03.json\n",
+      "tool_evidence": "table/how-to/capture-warnings.html\n======================== 39 passed, 1 warning in 1.52s =========================\nWrote JSON report to .sessi-work/coverage_FR-04.json\nName                                           Stmts   Miss  Cover   Missing\n----------------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py           2      0   100%\n03-development/src/taskq_api/service/auth.py      32      0   100%\n-------------------------------------------",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -40,9 +45,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-03.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-04.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-03",
+      "coverage_scope_fr": "FR-04",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -50,7 +55,7 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "PYTHONPATH=03-development/src lint-imports (run from project root where .importlinter lives): dencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
+      "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
@@ -102,23 +107,23 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "9d84d31e5eda6cf5ec05c87a2abe07e6468c4e1eabeb39b95527e9eb7a7b03d3",
+      "sha256": "e3cda7e958d58c7d6538970029e25ca31d5ca1de26a11f3162fbefb5c0bcce0e",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558021593\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.201\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558266695\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.203\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "1067ba042d2b8511fe988b48e23311cfdac23aa3f8897263f237088b89a34d5a",
-      "bytes": 437,
-      "head": "39 passed, 1 warning; FR-03 coverage 100.0% (coverage_FR-03.json); spec coverage 12/12. px` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 39 passed, 1 warning in 1.62s =========================\nWrote JSON report to .sessi-work/coverage_FR-03.json"
+      "sha256": "a88b07afdad220042a683d305d4910e1b043bc690e071e9086d641e68ad01b93",
+      "bytes": 500,
+      "head": "table/how-to/capture-warnings.html\n======================== 39 passed, 1 warning in 1.52s =========================\nWrote JSON report to .sessi-work/coverage_FR-04.json\nName                                           Stmts   Miss  Cover   Missing\n----------------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py           2      0   100%\n03-development/src/taskq_api/service/auth.py      32      0   100%\n-------------------------------------------"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "e52309c1908d4bdf5454777efd70b3847d6db2be6e76f4cb46dc4ecd19452f44",
-      "bytes": 393,
-      "head": "PYTHONPATH=03-development/src lint-imports (run from project root where .importlinter lives): dencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
+      "sha256": "f26eb45b69840281f63ea271b4786c88bccf6ca6c4ee50db5cc29c1533f9d170",
+      "bytes": 401,
+      "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
   "composite_score": 100.0,
