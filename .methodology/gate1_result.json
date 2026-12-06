@@ -1,11 +1,8 @@
 {
   "gate": 1,
   "phase": 7,
-  "fr_id": "FR-07",
+  "fr_id": "FR-08",
   "rounds_used": 1,
-  "tool_outputs": {
-    "test_coverage": ".sessi-work/coverage_FR-07.json"
-  },
   "breakdown": {
     "linting": {
       "score": 100.0,
@@ -19,7 +16,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555365714\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.204\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555638452\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.215\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -28,11 +25,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 10,
+      "tests_passed": 40,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_evidence": "pytest: 10 passed in 0.23s\nName                                                         Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------------------\n03-development/src/migrations/versions/v1_initial.py            12      0   100%\n03-development/src/migrations/versions/v2_tags.py               16      0   100%\n03-development/src/migrations/versions/v3_split_results.py      56      0   100%\n------------------------------------------------",
-      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
+      "tool_outputs": ".sessi-work/coverage_FR-08.json",
+      "tool_evidence": "/en/stable/how-to/capture-warnings.html\n======================== 40 passed, 1 warning in 10.24s ========================\nWrote JSON report to .sessi-work/coverage_FR-08.json\n | coverage(executor.py,runner.py,app.py)=96.07% missing executor.py:48,78,80,83,84,110 app.py:49",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -41,9 +38,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-07.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-08.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-07",
+      "coverage_scope_fr": "FR-08",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -51,14 +48,14 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
+      "tool_evidence": "PYTHONPATH=03-development/src lint-imports (PYTHONPATH=src failed: Could not find package 'taskq_api') -> dencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
       "passed": true
     }
   },
-  "overall_score": 99.7,
+  "overall_score": 99.02,
   "quality_complete": true,
   "enforcer_sha": "6bda0f519542d8d0809a8e3719ba5634216e6f78",
   "enforcer_surface": {
@@ -105,26 +102,26 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "cbada485271147c88906662a6209656cf48bffbc7761389abdaa372a2cf22469",
+      "sha256": "2861a3edf0b321ff24cf4a81c920f07bf0b9f8d445719c337c674a83f8a5501f",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555365714\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.204\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555638452\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.215\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "ce585ab47db262f216fb6d353a7380a68b6c6c4b7ce16ee7884eb246efd08bb5",
-      "bytes": 500,
-      "head": "pytest: 10 passed in 0.23s\nName                                                         Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------------------\n03-development/src/migrations/versions/v1_initial.py            12      0   100%\n03-development/src/migrations/versions/v2_tags.py               16      0   100%\n03-development/src/migrations/versions/v3_split_results.py      56      0   100%\n------------------------------------------------"
+      "sha256": "4effc7ea0bd0ef79746dbb93161d46bef8d9084f27a9431e214e215b12f4e0d3",
+      "bytes": 271,
+      "head": "/en/stable/how-to/capture-warnings.html\n======================== 40 passed, 1 warning in 10.24s ========================\nWrote JSON report to .sessi-work/coverage_FR-08.json\n | coverage(executor.py,runner.py,app.py)=96.07% missing executor.py:48,78,80,83,84,110 app.py:49"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "f26eb45b69840281f63ea271b4786c88bccf6ca6c4ee50db5cc29c1533f9d170",
-      "bytes": 401,
-      "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
+      "sha256": "c63bc3021e41670c4c9aacfe1c8ff9e1f1adbe8247a9558f7dc44c3043e6fd72",
+      "bytes": 405,
+      "head": "PYTHONPATH=03-development/src lint-imports (PYTHONPATH=src failed: Could not find package 'taskq_api') -> dencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.7,
+  "composite_score": 99.02,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
