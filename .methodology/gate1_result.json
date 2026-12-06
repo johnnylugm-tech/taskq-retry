@@ -1,7 +1,9 @@
 {
   "gate": 1,
   "phase": 7,
-  "fr_id": "FR-08",
+  "fr_id": "FR-09",
+  "overall_score": 100.0,
+  "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
     "linting": {
@@ -16,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555638452\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.215\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555796223\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.206\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -25,11 +27,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 40,
+      "tests_passed": 13,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_outputs": ".sessi-work/coverage_FR-08.json",
-      "tool_evidence": "/en/stable/how-to/capture-warnings.html\n======================== 40 passed, 1 warning in 10.24s ========================\nWrote JSON report to .sessi-work/coverage_FR-08.json\n | coverage(executor.py,runner.py,app.py)=96.07% missing executor.py:48,78,80,83,84,110 app.py:49",
+      "tool_outputs": ".sessi-work/coverage_FR-09.json",
+      "tool_evidence": "collected 13 items\n\n03-development/tests/test_fr09.py .............                          [100%]\n\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/ ...   0   100%\n03-development/src/taskq_api/service/metrics.py         24      0   100%\n----------------------------------------------------------------------------------\nTOTAL                                                   74      0   100%\n",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -38,9 +40,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-08.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-09.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-08",
+      "coverage_scope_fr": "FR-09",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -48,21 +50,23 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "PYTHONPATH=03-development/src lint-imports (PYTHONPATH=src failed: Could not find package 'taskq_api') -> dencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
+      "tool_evidence": "Contracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
       "passed": true
     }
   },
-  "overall_score": 99.02,
-  "quality_complete": true,
   "enforcer_sha": "6bda0f519542d8d0809a8e3719ba5634216e6f78",
   "enforcer_surface": {
     "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
     "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
     "harness/gate_configs": "d91e4c3c9409081ea44b75ae3060f3293fa59cab"
   },
+  "tool_outputs": {
+    "test_coverage": ".sessi-work/coverage_FR-09.json"
+  },
+  "summary": "All 4 dims 100. 8/8 required tests present+pass (13 total); FR-09 files 100% line cov; 5/5 import contracts kept. Impl meets AC-9.1..9.5 (healthz ok; readyz 503 'database unavailable'/'migration not at head'; metrics task_counts, p50/p90/p99, rate_limit_rejections, admin scope).",
   "evidence_digest": {
     "secrets_scanning::.gitleaksignore": {
       "source": ".gitleaksignore (score-altering exclusions)",
@@ -102,26 +106,26 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "2861a3edf0b321ff24cf4a81c920f07bf0b9f8d445719c337c674a83f8a5501f",
+      "sha256": "d48320f235e17a51e61db0e71a28a4fb607086a719bf473f160b17998a60d46a",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555638452\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.215\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555796223\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.206\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "4effc7ea0bd0ef79746dbb93161d46bef8d9084f27a9431e214e215b12f4e0d3",
-      "bytes": 271,
-      "head": "/en/stable/how-to/capture-warnings.html\n======================== 40 passed, 1 warning in 10.24s ========================\nWrote JSON report to .sessi-work/coverage_FR-08.json\n | coverage(executor.py,runner.py,app.py)=96.07% missing executor.py:48,78,80,83,84,110 app.py:49"
+      "sha256": "d7eb43290abe2b66588cfee6de63fa4bd6144f002d32e3358d3047cbbd4a5927",
+      "bytes": 494,
+      "head": "collected 13 items\n\n03-development/tests/test_fr09.py .............                          [100%]\n\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/ ...   0   100%\n03-development/src/taskq_api/service/metrics.py         24      0   100%\n----------------------------------------------------------------------------------\nTOTAL                                                   74      0   100%"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "c63bc3021e41670c4c9aacfe1c8ff9e1f1adbe8247a9558f7dc44c3043e6fd72",
-      "bytes": 405,
-      "head": "PYTHONPATH=03-development/src lint-imports (PYTHONPATH=src failed: Could not find package 'taskq_api') -> dencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
+      "sha256": "595d5047904d15488aeea6864e13b610b727d674b1ef71c3335432ff4933b5df",
+      "bytes": 348,
+      "head": "Contracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.02,
+  "composite_score": 100.0,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],

@@ -1,19 +1,18 @@
 {
   "gate": 1,
   "phase": 7,
-  "fr_id": "FR-07",
-  "generated": "2026-12-06T11:10:40.637349+00:00",
+  "fr_id": "FR-09",
+  "generated": "2026-12-06T11:17:17.515255+00:00",
   "score": 0.0,
   "rounds": 0,
   "reasons": [
     {
-      "kind": "tool_evidence_missing",
-      "headline": "Dimension claims a passing score with no tool evidence attached",
+      "kind": "malformed_gate_result",
+      "headline": "The gate result file is structurally invalid",
       "items": [
-        "test_coverage: tool_evidence does not match any expected output pattern for 'pytest-cov' — content may not be genuine pytest-cov output",
-        "test_coverage: tool_evidence contains no a coverage measurement — no TOTAL row, no percentage, no coverage header. The score cited against this evidence cannot have been read out of it; re-run the tool with coverage enabled and cite that run"
+        "tool_outputs: '.sessi-work/coverage_FR-09.json' is not of type 'object'"
       ],
-      "remediation": "Add `tool_evidence` (inline tool output) or `evidence_file` (path to the captured run) to each dimension listed in the gate result file, then re-run finalize-gate. A score with no evidence is not a measurement."
+      "remediation": "The gate result file is truncated or violates its schema — re-run run-gate to regenerate it. Do not hand-edit it into shape; a hand-repaired file hides whichever step produced the broken one."
     }
   ]
 }
