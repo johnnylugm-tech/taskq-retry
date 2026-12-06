@@ -1,0 +1,109 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /Users/johnny/projects/taskq-retry
+configfile: setup.cfg
+plugins: platformdirs-4.12.4, benchmark-5.2.3, cov-7.1.0, anyio-4.15.1
+collected 296 items
+
+03-development/tests/integration/test_nfr10_integration.py ............  [  4%]
+03-development/tests/nfr/test_nfr_declared_integration.py .............. [  8%]
+...                                                                      [  9%]
+03-development/tests/nfr/test_nfr_declared_static.py ................... [ 16%]
+..............                                                           [ 20%]
+03-development/tests/test_bughunt_command_parse.py ..                    [ 21%]
+03-development/tests/test_bughunt_drain_pending.py ..                    [ 22%]
+03-development/tests/test_bughunt_executor_orphan.py ....                [ 23%]
+03-development/tests/test_bughunt_executor_reap_race.py ..               [ 24%]
+03-development/tests/test_bughunt_migration_multiresult.py .             [ 24%]
+03-development/tests/test_bughunt_output_buffer.py ..                    [ 25%]
+03-development/tests/test_bughunt_run_executor.py ..                     [ 26%]
+03-development/tests/test_config_keys.py .......................         [ 33%]
+03-development/tests/test_fr01.py .......................                [ 41%]
+03-development/tests/test_fr02.py .........................              [ 50%]
+03-development/tests/test_fr03.py .................                      [ 55%]
+03-development/tests/test_fr04.py ......                                 [ 57%]
+03-development/tests/test_fr05.py ................                       [ 63%]
+03-development/tests/test_fr06.py .........                              [ 66%]
+03-development/tests/test_fr07.py ..........                             [ 69%]
+03-development/tests/test_fr08.py ...............                        [ 74%]
+03-development/tests/test_fr09.py .............                          [ 79%]
+03-development/tests/test_fr10.py .................                      [ 84%]
+03-development/tests/test_logging_and_serve.py ...............           [ 89%]
+03-development/tests/test_nfr02_cors.py ........                         [ 92%]
+03-development/tests/test_nfr08_guards.py ......................         [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+03-development/tests/test_fr09.py::test_sec_t16_db_url_password_absent_from_logs
+  /Users/johnny/projects/taskq-retry/03-development/tests/test_fr09.py:183: SAWarning: Query string argument(s) 'password' are not accepted by the pysqlite driver and are being ignored; SQLite URI arguments require that 'uri=true' also be present in the URL. (Background on this warning at: https://sqlalche.me/e/21/squa)
+    app.state.engine = create_engine(db_url)  # unreachable host: readyz must fail without leaking
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.15-final-0 _______________
+
+Name                                                         Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------------------------
+03-development/src/migrations/__init__.py                        0      0   100%
+03-development/src/migrations/env.py                            22      0   100%
+03-development/src/migrations/versions/__init__.py               0      0   100%
+03-development/src/migrations/versions/v1_initial.py            12      0   100%
+03-development/src/migrations/versions/v2_tags.py               16      0   100%
+03-development/src/migrations/versions/v3_split_results.py      56      0   100%
+03-development/src/taskq_api/__init__.py                         0      0   100%
+03-development/src/taskq_api/api/__init__.py                     0      0   100%
+03-development/src/taskq_api/api/deps.py                         2      0   100%
+03-development/src/taskq_api/api/error_handlers.py              10      0   100%
+03-development/src/taskq_api/api/middleware.py                  19      0   100%
+03-development/src/taskq_api/api/routes_health.py                9      0   100%
+03-development/src/taskq_api/api/routes_metrics.py               9      0   100%
+03-development/src/taskq_api/api/routes_runs.py                 36      0   100%
+03-development/src/taskq_api/api/routes_tasks.py                21      0   100%
+03-development/src/taskq_api/api/schemas.py                     19      0   100%
+03-development/src/taskq_api/app.py                             49      0   100%
+03-development/src/taskq_api/config.py                          42      0   100%
+03-development/src/taskq_api/errors.py                          31      0   100%
+03-development/src/taskq_api/models/__init__.py                  0      0   100%
+03-development/src/taskq_api/models/api_key.py                  13      0   100%
+03-development/src/taskq_api/models/base.py                      2      0   100%
+03-development/src/taskq_api/models/rate_bucket.py               8      0   100%
+03-development/src/taskq_api/models/task.py                     14      0   100%
+03-development/src/taskq_api/models/task_result.py              17      0   100%
+03-development/src/taskq_api/repository/__init__.py              0      0   100%
+03-development/src/taskq_api/repository/api_keys.py             10      0   100%
+03-development/src/taskq_api/repository/health.py               10      0   100%
+03-development/src/taskq_api/repository/rate_buckets.py         13      0   100%
+03-development/src/taskq_api/repository/results.py              13      0   100%
+03-development/src/taskq_api/repository/session.py              28      0   100%
+03-development/src/taskq_api/repository/tasks.py                28      0   100%
+03-development/src/taskq_api/repository/unit_of_work.py         20      0   100%
+03-development/src/taskq_api/service/__init__.py                 0      0   100%
+03-development/src/taskq_api/service/auth.py                    32      0   100%
+03-development/src/taskq_api/service/executor.py               124      0   100%
+03-development/src/taskq_api/service/health.py                  22      0   100%
+03-development/src/taskq_api/service/keys.py                    11      0   100%
+03-development/src/taskq_api/service/metrics.py                 24      0   100%
+03-development/src/taskq_api/service/rate_limit.py              36      0   100%
+03-development/src/taskq_api/service/redaction.py                8      0   100%
+03-development/src/taskq_api/service/runner.py                   5      0   100%
+03-development/src/taskq_api/service/tasks.py                   41      0   100%
+03-development/src/taskq_api/service/validation.py               7      0   100%
+------------------------------------------------------------------------------------------
+TOTAL                                                          839      0   100%
+Coverage JSON written to file .sessi-work/coverage.json
+
+--------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------
+Name (time in ms)                                                Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_nfr01_get_task_p95_under_30ms_at_10k_rows                1.5718 (1.0)      2.0390 (1.0)      1.6747 (1.0)      0.0697 (1.0)      1.6595 (1.0)      0.0585 (1.0)          21;7  597.1281 (1.0)         100           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows     2.4036 (1.53)     2.9334 (1.44)     2.5469 (1.52)     0.0817 (1.17)     2.5417 (1.53)     0.0776 (1.33)         22;5  392.6328 (0.66)        100           1
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+======================= 296 passed, 2 warnings in 25.66s =======================

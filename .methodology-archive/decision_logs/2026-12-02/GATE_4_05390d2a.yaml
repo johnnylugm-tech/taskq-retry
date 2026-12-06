@@ -1,0 +1,11 @@
+ctx:
+  agent_id: GATE
+  phase: 4
+  fr_id: null
+  trace_id: b0c2da80
+  timestamp: '2026-12-02T14:30:28.625740+00:00'
+decision: GATE_BLOCK
+reasoning: 'Gate 3: score=98.9, critical=0, high=0'
+scores:
+  gate_score: 98.93800000000003
+metadata: {}

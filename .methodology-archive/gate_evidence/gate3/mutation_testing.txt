@@ -1,0 +1,2 @@
+  [mutation] resuming from 122880 bytes of prior results
+{"success": true, "score": 98.2, "message": "killed=278 survived=5 score=98.2 [scope: 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service]", "cache_path": "/Users/johnny/projects/taskq-retry/.mutmut-cache"}

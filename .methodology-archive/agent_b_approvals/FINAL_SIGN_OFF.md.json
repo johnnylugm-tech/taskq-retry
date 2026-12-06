@@ -1,0 +1,23 @@
+{
+  "fr": "FINAL_SIGN_OFF.md",
+  "review_status": "APPROVE",
+  "reason": "The sign-off is consistent with both sources. The Gate 1 range 99.02-100.0 and the Gate 2, 3 and 4 scores (96.37, 98.93, 98.92) match quality_manifest.json gate_results. Open CRITICAL and HIGH are 0/0, and failing_dimensions is empty. The provenance is accurate: VERIFICATION_REPORT.md certifies PASS with 10/10 FRs and 0 deferred issues, and BASELINE.md records commit 3920279 with 839 statements and 296 tests passed. The claim that all 16 scored dimensions met their thresholds matches the gate4_result breakdown. The conditions carried into release match the RELEASE_NOTES known limitations. The approver row is correctly left Pending for this review.",
+  "citations": [
+    "FINAL_SIGN_OFF.md:9",
+    "FINAL_SIGN_OFF.md:18",
+    "FINAL_SIGN_OFF.md:24",
+    "FINAL_SIGN_OFF.md:41",
+    "FINAL_SIGN_OFF.md:46",
+    "05-verification/VERIFICATION_REPORT.md:22",
+    "05-verification/BASELINE.md:45"
+  ],
+  "docs_embedded": [
+    "QUALITY_REPORT.md",
+    "RELEASE_NOTES.md",
+    "FINAL_SIGN_OFF.md",
+    "VERIFICATION_REPORT.md"
+  ],
+  "confidence": 0.9,
+  "gaps": [],
+  "reviewed_sha256": "e6960096aa4d7a7367ca173f170b66b06f3f1856443accdcb66ed70a0c8a6f86"
+}

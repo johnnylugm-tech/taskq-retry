@@ -1,0 +1,2 @@
+run-tool tool=ast-docstrings returncode=0 score=100.0
+{"total": 98, "with_doc": 98, "missing": []}

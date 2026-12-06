@@ -1,0 +1,44 @@
+{
+  "fr": "SAD.md",
+  "review_status": "APPROVE",
+  "reason": "Re-read SAD.md and the SRS NFR sections from disk. All 10 FRs map to modules in both §2.2 and fr_module_traceability. The dependency graph is acyclic, and the SAB layers only allow downward edges. The SAB:START marker (line 300) and SEC:START marker (line 513) are present. `phase: 2` is a bare int. All 12 NFR `type` values are in the legal vocabulary, and each `dimension` matches the SRS verbatim. NFR-08 carries `scope_layers: [service, repository]`, which matches the SRS limit to service/ and repository/. Directories hold 11 files or fewer. Every threat has a single-test `verified_by`, and every boundary has at least one threat. One real deviation: the SAD excludes `models` from the sqlalchemy ban, whereas SRS AC-N6.2 says no layer other than `repository` may import it. The SAD states thi",
+  "citations": [
+    "02-architecture/SAD.md:190 (models/sqlalchemy deviation flagged for ADR)",
+    "02-architecture/SAD.md:300 (SAB:START marker)",
+    "02-architecture/SAD.md:305 (phase: 2 bare int)",
+    "02-architecture/SAD.md:429 (NFR-08 scope_layers)",
+    "02-architecture/SAD.md:482 (forbidden contract excludes models)",
+    "02-architecture/SAD.md:513 (SEC:START marker)",
+    "01-requirements/SRS.md:275 (AC-N6.2 sqlalchemy outside repository)"
+  ],
+  "docs_embedded": [
+    "SRS.md",
+    "SAD.md"
+  ],
+  "confidence": 0.9,
+  "gaps": [
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "01-requirements/SRS.md:275",
+      "message": "SRS AC-N6.2 says layers other than repository may not import sqlalchemy. SAD §2.3.5 and the SAB forbidden contract exempt `models`, because declarative ORM needs it, and the NFR-06 target text reads 'outside repository and models'. The deviation is declared and left for ADR ratification. The ADR should record it explicitly.",
+      "fr_id": null,
+      "category": "nit"
+    }
+  ],
+  "reviewed_sha256": "9dfd7f896d72dc170e567a2f3980cb98dfe742180b00d3ff5a07367e5b7331bc",
+  "change_reviews": [
+    {
+      "from": "d7a64bd381e34345f86a8c75fee7a002f551c4c7123d95ab4b529817658f4d2c",
+      "to": "9dfd7f896d72dc170e567a2f3980cb98dfe742180b00d3ff5a07367e5b7331bc",
+      "reason": "The only change adds taskq_api.repository.session to the SAB repository layer (SAD.md:342). It was already declared at SAD.md:335, so it is duplicated but harmless. It matches the module tree, FR-06 mapping, high-risk list in SPEC.md:427 and the recorded ADR amendment. Nothing is dropped or weakened.",
+      "citations": [
+        "02-architecture/SAD.md:335",
+        "02-architecture/SAD.md:342",
+        "02-architecture/adr/ADR.md:296",
+        "SPEC.md:427"
+      ],
+      "gaps": []
+    }
+  ]
+}

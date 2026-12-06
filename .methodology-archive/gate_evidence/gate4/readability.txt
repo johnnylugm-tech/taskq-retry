@@ -1,0 +1,6 @@
+run-tool tool=readability-v2 returncode=0 score=96.2
+{
+  "project_score": 96.2,
+  "project_avg_cc": 1.72,
+  "total_lloc": 1078
+}

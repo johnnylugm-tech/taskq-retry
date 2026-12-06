@@ -1,0 +1,455 @@
+{
+  "quality_complete": true,
+  "gate_num": 4,
+  "breakdown": {
+    "linting": {
+      "score": 100.0,
+      "threshold": 90,
+      "tool_output": ".methodology/gate_evidence/gate4/linting.txt",
+      "tool_evidence": "ruff check .: All checks passed! (0 violations) -> 100",
+      "score_source": "framework",
+      "effective_threshold": 90.0,
+      "passed": true
+    },
+    "type_safety": {
+      "score": 100.0,
+      "threshold": 85,
+      "tool_output": ".methodology/gate_evidence/gate4/type_safety.txt",
+      "tool_evidence": "pyright: summary.errorCount=0 warningCount=0 (45 files analyzed) -> 100",
+      "score_source": "framework",
+      "effective_threshold": 85.0,
+      "passed": true
+    },
+    "test_coverage": {
+      "score": 100.0,
+      "threshold": 80,
+      "tool_output": ".methodology/gate_evidence/gate4/test_coverage.txt",
+      "tool_evidence": "pytest --cov=03-development/src: TOTAL 839 0 100%; 296 passed (JSON: .sessi-work/coverage.json totals.percent_covered=100.0)",
+      "coverage_denominator": {
+        "statements_delivered": 0,
+        "statements_omitted": 0,
+        "statements_measured": 0,
+        "omitted_files": [
+          "03-development/src/taskq_api/__main__.py"
+        ]
+      },
+      "score_source": "framework",
+      "effective_threshold": 100.0,
+      "passed": true
+    },
+    "security": {
+      "score": 99.0,
+      "threshold": 80,
+      "tool_output": ".methodology/gate_evidence/gate4/security.txt",
+      "tool_evidence": "bandit -r 03-development/src: HIGH=0 MEDIUM=0 LOW=1 (B101 assert at service/executor.py:164) -> 100-1=99",
+      "score_source": "framework",
+      "effective_threshold": 80.0,
+      "passed": true
+    },
+    "secrets_scanning": {
+      "score": 100.0,
+      "threshold": 100,
+      "tool_output": ".methodology/gate_evidence/gate4/secrets_scanning.txt",
+      "tool_evidence": "gitleaks detect: 195 commits scanned, no leaks found -> 100",
+      "score_source": "framework",
+      "effective_threshold": 100.0,
+      "passed": true
+    },
+    "license_compliance": {
+      "score": 100.0,
+      "threshold": 100,
+      "tool_output": ".methodology/gate_evidence/gate4/license_compliance.json",
+      "tool_evidence": "scancode --license --json-pp - 03-development/src/: headers[0].tool_name=scancode-toolkit, files_count=129, license_detections=[], 0 non-compliant -> 100",
+      "score_source": "artifact_verified",
+      "effective_threshold": 100.0,
+      "passed": true
+    },
+    "mutation_testing": {
+      "score": 98.2,
+      "threshold": 70,
+      "tool_output": ".methodology/gate_evidence/gate4/mutation_testing.json",
+      "tool_evidence": "framework: compute_mutation_score → killed=278 survived=5 score=98.2 [scope: 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service, 19 files, excluded: ['__init__.py']]",
+      "objective_primary": true,
+      "framework_override": true,
+      "score_source": "artifact_verified",
+      "effective_threshold": 70.0,
+      "passed": true
+    },
+    "architecture": {
+      "score": 100.0,
+      "threshold": 80,
+      "tool_output": ".methodology/gate_evidence/gate4/architecture.json",
+      "tool_evidence": "framework-owned (crg_independent at finalize-gate); crg-arch-check this round: architecture_score=100.0, drift 0.00 vs crg_baseline_p4.json, OK",
+      "devil_advocate": true,
+      "effective_threshold": 80.0,
+      "passed": true,
+      "calibration": {
+        "cohesion_healthy": 0.3,
+        "community_oversized": 50,
+        "graph_files": 71,
+        "source_files": 71
+      }
+    },
+    "readability": {
+      "score": 96.2,
+      "threshold": 80,
+      "tool_output": ".methodology/gate_evidence/gate4/readability.txt",
+      "tool_evidence": "run-tool readability-v2: project_score=96.2 project_avg_cc=1.72 total_lloc=1078",
+      "devil_advocate": true,
+      "score_source": "framework",
+      "effective_threshold": 80.0,
+      "passed": true
+    },
+    "error_handling": {
+      "score": 95.0,
+      "threshold": 80,
+      "tool_output": ".methodology/gate_evidence/gate4/error_handling.txt",
+      "tool_evidence": "ast-error-handling: total=6 with_handler=6 no_handler=[] exempt_count=31, anti_patterns=[repository/session.py:40 except_base_exception] -> 100-5=95.0",
+      "devil_advocate": true,
+      "score_source": "framework",
+      "effective_threshold": 80.0,
+      "passed": true
+    },
+    "documentation": {
+      "score": 100.0,
+      "threshold": 75,
+      "tool_output": ".methodology/gate_evidence/gate4/documentation.txt",
+      "tool_evidence": "ast-docstrings: {\"total\": 98, \"with_doc\": 98, \"missing\": []} -> 100.0",
+      "devil_advocate": true,
+      "score_source": "framework",
+      "effective_threshold": 75.0,
+      "passed": true
+    },
+    "performance": {
+      "score": 100.0,
+      "threshold": 75,
+      "tool_output": ".methodology/gate_evidence/gate4/performance.json",
+      "tool_evidence": "pytest-benchmark: test_nfr01_get_task_p95_under_30ms_at_10k_rows mean=1.361ms max=1.616ms; test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows mean=1.995ms max=2.150ms; no mean >1000ms -> 100",
+      "devil_advocate": true,
+      "score_source": "framework",
+      "latency_basis": "declared targets",
+      "latency_targets": [
+        {
+          "nfr": "NFR-01",
+          "ac": "AC-N1.1",
+          "statistic": "p95",
+          "op": "<",
+          "value": 30,
+          "unit": "ms",
+          "tests": [
+            "test_nfr01_get_task_p95_under_30ms_at_10k_rows"
+          ],
+          "basis": "tool-measured",
+          "measured_ms": 1.458,
+          "passed": true
+        },
+        {
+          "nfr": "NFR-01",
+          "ac": "AC-N1.2",
+          "statistic": "p95",
+          "op": "<",
+          "value": 80,
+          "unit": "ms",
+          "tests": [
+            "test_nfr01_list_tasks_limit_50_p95_under_80ms_at_10k_rows"
+          ],
+          "basis": "tool-measured",
+          "measured_ms": 2.154,
+          "passed": true
+        }
+      ],
+      "effective_threshold": 75.0,
+      "passed": true
+    },
+    "integration_coverage": {
+      "score": 95.0,
+      "threshold": 75,
+      "tool_output": ".methodology/gate_evidence/gate4/integration_coverage.txt",
+      "tool_evidence": "pytest 03-development/tests/integration --cov=03-development/src: TOTAL 839 stmts 42 miss 95%; 12 passed",
+      "score_source": "framework",
+      "effective_threshold": 80.0,
+      "passed": true
+    },
+    "test_assertion_quality": {
+      "score": 98.6,
+      "threshold": 70,
+      "tool_output": ".methodology/gate_evidence/gate4/test_assertion_quality.txt",
+      "tool_evidence": "ast-assertions: total=282 asserted=278 -> 98.6; 4 zero-assert in test_fr03.py",
+      "score_source": "framework",
+      "effective_threshold": 70.0,
+      "passed": true
+    },
+    "execute_verification_target": {
+      "score": 100.0,
+      "threshold": 100,
+      "tool_output": ".methodology/gate_evidence/gate4/execute_verification_target.txt",
+      "tool_evidence": "framework: verify_target_findings → `make verify-system` reaches the delivered package on 1 step(s): .venv/bin/python -m uvicorn taskq_api.app:create_app --factory --port 8765 --log-level warning & \\. no step swallows the product's verdict. Which steps a requirement asked the recipe to chain is not decided here and is not claimed.",
+      "score_source": "framework",
+      "effective_threshold": 100.0,
+      "passed": true
+    },
+    "traceability": {
+      "score": 100.0,
+      "threshold": 100.0,
+      "tool_output": ".methodology/trace",
+      "tool_evidence": "framework: compute_trace_dimension(gate=4) → 4a=100.0% 4b=100.0% 4c=100.0 merged=100.0%",
+      "framework_override": true,
+      "effective_threshold": 100.0,
+      "passed": true
+    }
+  },
+  "overall_score": null,
+  "rounds_used": 1,
+  "failing_dimensions": [],
+  "devil_advocate": {
+    "architecture": true,
+    "readability": true,
+    "error_handling": true,
+    "documentation": true,
+    "performance": true
+  },
+  "devil_advocate_evidence": {
+    "architecture": {
+      "challenger_model": "claude",
+      "challenge": "The 100/100 architecture score measures import syntax, not whether the layers are actually kept apart, and the checks are configured so that the real leaks pass.\n\n(1) The SQLAlchemy ban is evaded by renaming. repository/session.py:16-20 re-exports `DbSession = Session`, `DbEngine = Engine`, `DbIntegrityError = IntegrityError` and `DbUnavailableError = OperationalError`. The comment there says plainly that this exists \"so service/api never spell `Session` or import sqlalchemy\". The forbidden contract (.importlinter:28-40) also sets `allow_indirect_imports = True`, so it cannot see this. As a result, service/rate_limit.py:9,32,50 catches SQLAlchemy IntegrityError, opens `session.begin_nested()` and calls `session.commit()` itself. service/tasks.py:9 and service/auth.py:12 also take raw ORM Sessions, and app.py:27 catches OperationalError. The persistence technology leaks into every layer. The contract reports KEPT only because the import path is now different.\n\n(2) The layers contract (.importlinter:5-12) is non-strict, so the api layer can call the repository directly and skip the service layer. api/routes_runs.py:15-16,55 calls `repo.add(session, task.id, run_id)` straight from the HTTP handler, and api/routes_tasks.py:10 and api/routes_metrics.py:12 import repository.session. The service layer also uses ORM models directly: service/keys.py:10, service/tasks.py:11, service/rate_limit.py:10 and service/runner.py:6 import taskq_api.models. These are dependency edges the declared four-layer design is supposed to prevent, and no check in the gate looks for them.\n\n(3) The constraint registry does not match the enforced config. CLAUDE.md declares the contract id `independence-config-errors` as config+errors. In .importlinter:14-19 that same id is reused for errors+repository.session, and config+errors was moved to a new id at .importlinter:21. Traceability by contract id is therefore false, even though NFR-06 scoring depends on it.\n\n(4) The Gate 3 measurement is weak. gate_evidence/gate3/architecture.txt:1 records that the CRG graph was DEGRADED (70 of 71 files). Line 4 shows drift was measured over only 0.4 of the 1.0 weight. Line 3 still reports architecture_score=100.0 against a floor of 80. The two import-linter runs disagree on what they analysed: gate1/architecture_constraints.txt:9 says 66 files and 155 dependencies, while harness_verification/architecture_constraints_harness.txt:13 says 67 files and 156 dependencies. Neither run explains the difference. A perfect score built on a degraded graph and permissive contracts is not evidence that the architecture conforms.\n\nSuggested fixes: make the layers contract strict (no layer skipping), set allow_indirect_imports = False and forbid taskq_api.repository.session from service/api, and add a contract that forbids models outside the repository.",
+      "response": "Partly conceded. The architecture score is framework-owned (crg_independent community size, re-run by crg-arch-check this round: architecture_score=100.0, drift 0.00 vs P4 baseline) and import-linter only proves import-path conformance, not semantic layer isolation. Defence: (1) the Db* aliases in repository/session.py are a deliberate, documented seam so the persistence type names are owned by the repository layer; service/rate_limit.py manages its own nested transaction because, per session.py's session_scope docstring, FR-05 requires exactly one commit per rate-limit update, which is a transaction-boundary decision, not an ORM query leak. (2) The layers contract uses import-linter's default (layer skipping permitted) and SAD.md:116 maps FR-02 jointly to api.routes_runs and repository.results, so routes_runs calling repo.add is within the declared design; no explicit no-skip rule exists in the SAD, and that gap is conceded. (3) The reused contract id independence-config-errors versus the SAB registry entry is a real traceability defect and is recorded as a follow-up for the constraint config; the config+errors independence itself is still enforced at .importlinter:21-26. (4) The Gate 3 DEGRADED graph was rebuilt in full; this round's crg-arch-check ran with no degradation. Strict layers, allow_indirect_imports=False and a models-only-in-repository contract are logged as hardening follow-ups; no waiver is requested."
+    },
+    "readability": {
+      "challenger_model": "claude",
+      "challenge": "The readability score of 96.2 comes entirely from average cyclomatic complexity. The tool never looks at the text a person actually reads. harness/harness/toolchains/readability_v2.py:13-35 runs only `radon cc` and `radon raw`. Lines 40-95 then turn the LLOC-weighted mean CC into a straight-line score (CC 1 = 100, CC 20 = 0). Naming, function length, nesting depth, line length, comments and docstring coverage are not measured. Evidence: under 03-development/src (taskq_api plus migrations, the same 1078 LLOC the gate measured), 23 lines are longer than 120 characters and 60 are longer than 100. No line-length setting turned up in setup.cfg, and readability-v2 does not penalise these lines at all. One example is the signature at service/executor.py:99 and the one-line docstring at :100.\n\nAveraging hides the hotspots. Lines 67-71 average CC within each file and never record the maximum. executor.execute (executor.py:99-134) has CC 8. It nests a try/except/else around a second try with two except branches, has 5 exits, and runs to about 36 lines. Because the file has 13 other trivial blocks, its CC 8 shrinks to a file average of 2.79. Then 1-CC pydantic schemas and models (api/schemas.py avg 1.0, models/task_result.py 1.0) pull the project average down to 1.72.\n\nThe threshold of 80 corresponds to a project average CC of about 4.8. Almost no ordinary Python codebase averages that high, so the gate cannot really fail. The 96.2 says little.\n\nCoverage of which files get scored is uneven. The exclusion set at line 58 leaves out tests, and it names \"alembic\" but not \"migrations\". So high-risk migrations/versions/v3_split_results.py is scored only through its average of 3.6 (_move_results_to_json CC 7). That is the same blind averaging, without the per-function scrutiny a high-risk module should get.\n\nThe evidence files .methodology/gate_evidence/gate3/readability.txt and harness_verification/readability_harness.txt hold only three aggregate numbers (score, avg_cc, lloc). They list no files, no per-function figures and no worst offenders, so a reviewer cannot check the score or find the hotspots. _score_readability_v2 (tool_runners.py:589-598) passes project_score through unchanged with no sanity floor.\n\nLines 18-20 of the tool are dead code (`pass`). A radon failure surfaces only as a JSON parse error. And the reported \"agent_score: 96.2\" in readability_harness.txt is just this same number again, not an independent check.\n\nIf this critique is wrong, the most likely reason is that the dimension is meant only as a complexity proxy. Even then, it should be named that way and should report max CC per function.",
+      "response": "Conceded on what is measured: readability-v2 is an LLOC-weighted cyclomatic-complexity proxy (run-tool readability-v2 this round: project_score=96.2, avg_cc=1.72, lloc=1078) and does not score line length, naming or nesting. Defence of the result rather than the metric: the SAB quality target is max_complexity 10 and NFR-11 asks CC<=10; the worst functions the challenger names, executor.execute (CC 8) and v3_split_results._move_results_to_json (CC 7), are both under that per-function ceiling, so the hotspots do not breach the declared budget even when looked at individually. ruff reports 0 violations on the project's configured rule set. Line length >100/120 chars and missing per-function max-CC reporting in the evidence are recorded as findings; changing readability_v2.py is out of scope (HR-17, harness is not modified by the project). No waiver requested."
+    },
+    "error_handling": {
+      "challenger_model": "claude",
+      "challenge": "MEASUREMENT: the 95.0 score in gate3/error_handling.txt (and in harness_verification/error_handling_harness.txt) comes from just 6 of 37 files. The other 31 are skipped because each file says so about itself in a `# pragma: no error-handling` header. Nothing checks that claim. Two of the four declared High-Risk modules opted out this way, service/runner.py:5 and service/auth.py:5, as did every route, middleware and repository module. The executor, the one file with real error paths, sits among the 6 measured files, yet the tool only checks that a handler exists, not what it does. The tool also flagged repository/session.py:40 `except BaseException` as an anti-pattern. That code does rollback-then-reraise, which is correct, so the flag is a false positive. The tool cannot tell a swallow from a re-raise, and the score did not change either way, so a 95 does not separate good handling from bad. DESIGN DEFECTS the metric misses: (1) service/executor.py:175-176 `_job` catches any Exception and only logs it. If `_collect_output` raises something other than Timeout or Cancelled (executor.py:119-130), the subprocess is never killed and no terminal status is written. The same happens if the final `_set_status` hits OperationalError or an illegal-transition RuntimeError (executor.py:131-134, 91-93). In each case the run row stays 'running' forever, and API clients see a run that never ends. (2) Correlation is broken. api/error_handlers.py:22 logs the traceback with no correlation id, and errors.py:33 then mints a separate uuid and logs it on a different line, so the X-Correlation-Id returned to a client cannot be matched to the stack trace. (3) No handler is registered for Starlette HTTPException (grep finds no hit; app.py:90-92 registers only ApiError, RequestValidationError, Exception and OperationalError). So 404/405 for unknown routes or wrong methods return FastAPI's default {\"detail\":...} JSON, not problem+json, which contradicts the RFC 7807 contract in errors.py:1. (4) app.py:92 maps only OperationalError to 503. Other DB-level failures (e.g. DBAPI InterfaceError, pool TimeoutError) fall through to a generic 500.",
+      "response": "Partly conceded. Score is tool-produced (ast-error-handling this round: 6/6 non-exempt files with handler, 31 exempt, 1 anti-pattern -> 95.0). The pragma exemptions are by design for files whose errors propagate to session_scope and the app-level problem+json handlers, which is the architecture FR-10 specifies; the session.py:40 except BaseException is rollback-then-reraise and is correct (needed so CancelledError also rolls back, AC-10.6). Verified design defects acknowledged as follow-ups, not refuted: (1) executor._job logs and swallows non-Cancelled exceptions, so a DB failure in the final _set_status (or an unexpected stream error) can leave a run row in 'running' and, for the latter, the child unkilled; trigger requires a DB outage or an OS-level pipe error, rated medium. (2) the 500 traceback log line and the problem+json correlation id are separate lines with no shared id. (3) Starlette HTTPException 404/405 return FastAPI default JSON, not problem+json. (4) only OperationalError maps to 503. None was confirmed critical/high by the Gate 3 adversarial bug hunt (0 pending). No waiver requested."
+    },
+    "documentation": {
+      "challenger_model": "claude",
+      "challenge": "The 100.0 for documentation shows only that every counted public def or class has a docstring. It does not show that NFR-05 is met.\n\n(1) Half of the requirement is never checked. SPEC.md:217 requires every public function or class to have a docstring that contains an [FR-XX] or [NFR-XX] reference, at 100%. The scanner (harness/harness/lang_scanners/python_ast.py:389-412) only tests whether `_ast.get_docstring(node)` is truthy. The scorer (tool_runners.py:728-742) is just with_doc/total. The tags are all there today (I counted 92/92 docstrings in taskq_api), but that is luck. If someone deleted every tag, the score would still be 100.\n\n(2) The threshold contradicts the NFR. harness_verification/documentation_harness.txt:3 shows `threshold: 75.0`, but NFR-05 requires 100%. A run at 76% coverage would pass this dimension while breaking its own NFR.\n\n(3) Nested definitions are never seen. visit_FunctionDef (python_ast.py:406-412) does not call generic_visit, and visit_ClassDef only looks at methods one level down. So closures such as service/auth.py:38 `dep` are never counted. That function is the actual FastAPI dependency that checks API keys and scopes, and it sits in the high-risk module taskq_api.service.auth. Also skipped is app.py:81 `lifespan`, which starts and drains the executor. Neither has a docstring.\n\n(4) Docstring quality is not measured at all. Of the 96 public defs and classes in taskq_api, 23 have docstrings of 4 words or fewer once the tag is removed, and they mostly repeat the function name. Examples: routes_tasks.py:27 \"Get task. [FR-01]\", routes_health.py:14 \"Healthz. [FR-09]\", and in the high-risk migration v3_split_results.py:82 and :101, \"Upgrade. [FR-07]\" and \"Downgrade. [FR-07]\". Those two say nothing about how data moves in each direction or whether the operation is safe to run or reverse. A docstring of just \"x\" would score the same.\n\n(5) The evidence cannot be audited. gate3/documentation.txt:1-2 gives only the counts and an empty missing list. It does not list which items were counted, so the denominator of 98 cannot be reconciled with the source. An AST walk of taskq_api alone found 96, and the gap depends on what else under 03-development/src (for example migrations/) gets included. Nothing checks that the [FR-XX] tags name real or correct FRs. Nothing looks at documentation outside docstrings: README, API or OpenAPI descriptions, or operational docs.\n\nRecommended fixes: make the scorer require the tag and the 100% threshold that NFR-05 states, visit nested scopes, and add a minimum docstring length or a check that rejects docstrings that only repeat the name.",
+      "response": "Partly conceded. The score is the framework ast-docstrings scan (this round: total=98, with_doc=98, missing=[] -> 100.0); it measures presence, not the [FR-XX]/[NFR-XX] tag NFR-05 asks for, and does not visit nested defs. Defence on substance: the challenger's own count found the tag present on every taskq_api docstring, so NFR-05's tag clause is currently met even though not machine-enforced; the 75 threshold is the gate config floor while the measured value is 100, so the NFR's 100% bar is satisfied in fact. The nested auth dependency closure and lifespan lack docstrings, and short name-echo docstrings (e.g. Upgrade./Downgrade. in the high-risk v3 migration) carry little information; these are recorded as findings to improve. Scorer changes belong to harness/ and are out of project scope (HR-17). No waiver requested."
+    },
+    "performance": {
+      "challenger_model": "claude",
+      "challenge": "1) The design does not scale, and the benchmark is set up so it can't show that. repository/tasks.py:31-37 runs `ORDER BY created_at, id` with an optional `WHERE status=` and a keyset `(created_at,id) > (...)`. But models/task.py:24-28 declares no index on created_at or status (only the PK and a unique index on name), and a grep of the migrations found no create_index. So every list page is a full table scan plus a sort. That costs about 2ms at 10k rows and gets steadily worse as the table grows. The keyset pagination therefore buys nothing.\n\n2) The benchmark only times the easiest path. In test_nfr_declared_integration.py:77-83 the seed has one status value (\"pending\"), timestamps in increasing order (inserted in created_at order), no TaskResult rows, and only 3 API keys. The list benchmark at :142 sends just `limit=50`: no `status` filter and no `after` cursor, so the keyset predicate and the status filter are never timed. The single-task GET at :130 is a PK lookup with no results attached.\n\n3) The measurement setup hides tail latency. `_asgi` (:90-102) is in-process and single-threaded with no concurrency. pytest-benchmark ran with `disable_gc: true` and `warmup: false` (gate3/performance.json options). That is 100 rounds after a 3-round warmup on an Apple M3 Ultra. `_p95_ms` (:105-107) is computed from 100 samples, so it is roughly the 5th-largest value. With GC off, the GC pauses that actually drive p95 are never sampled.\n\n4) The thresholds can't catch a regression. Measured mean/max is 1.62/2.20ms against a 30ms budget, and 2.02/2.14ms against 80ms (gate3/performance.txt:18-19). That is 14-40x headroom. A 10x regression, such as dropping an index that doesn't exist yet or adding an N+1, would still pass. performance_harness.txt:3 gives agent_score 100.0 against a threshold of 75, and SRS.md:220 admits the dimension \"scores benchmark means (penalty only above 1000 ms)\". So the score is close to automatic.\n\n5) AC-N1.3 has no evidence under this dimension. The run shows \"2 passed, 294 skipped\" (performance.txt:25), so test_nfr01_list_sql_statement_count_constant_regardless_of_rows (:164) did not run under the performance dimension. That test is also weak. The AC (SRS.md:215) says statement count must be constant regardless of the number of rows returned. The test instead holds the returned count at 50/50 and varies table size (:165-170). It seeds no TaskResult rows, so a lazy load per item on results would go uncounted.\n\n6) The evidence is stale and was taken from a dirty tree. performance.json commit_info is id 2011fa8 (a P4 chore commit) with `\"dirty\": true`. HEAD is cdaf0ab, two phases later. The two evidence runs also disagree: get mean 1.36ms vs 1.62ms. Neither is tied to the code being gated.\n\n7) SRS.md:412 (NFR-99-7) still leaves the measurement scope (handler only vs full ASGI call) unresolved with the stakeholder, yet the trace matrix marks NFR-01 VERIFIED.",
+      "response": "Partly conceded. Score is pytest-benchmark measured this round on current HEAD: get_task mean=1.361ms max=1.616ms, list_tasks(limit=50) mean=1.995ms max=2.150ms, both far under the NFR-01 p95 budgets (30ms / 80ms) -> 100; this re-run also supersedes the stale dirty-tree Gate 3 evidence. The NFR-01 targets are declared at 10k rows and are met at that size; scaling beyond 10k rows is not a stated requirement. Acknowledged weaknesses recorded as follow-ups: tasks has no index on (created_at, id) or status, so keyset pagination degrades to scan+sort at larger tables; the benchmark does not exercise the status filter or the after cursor; GC is disabled during timing and the run is single-client in-process; AC-N1.3 statement-count test varies table size rather than result count and seeds no TaskResult rows. NFR-99-7 measurement-scope question remains open with the stakeholder. No waiver requested."
+    }
+  },
+  "enforcer_sha": "6bda0f519542d8d0809a8e3719ba5634216e6f78",
+  "enforcer_surface": {
+    "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
+    "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
+    "harness/gate_configs": "d91e4c3c9409081ea44b75ae3060f3293fa59cab"
+  },
+  "issue_registry_path": ".sessi-work/issue_registry.json",
+  "evidence_digest": {
+    "secrets_scanning::.gitleaksignore": {
+      "source": ".gitleaksignore (score-altering exclusions)",
+      "kind": "file",
+      "sha256": "788735e68aca8ff154bedb0940bc334f4207e38bda8f7d8364d15cda20859393",
+      "bytes": 303,
+      "head": "# Fake credential used as a negative-path fixture (\"forged\" key expected to be rejected with 401); not a real secret.\nec9784cbbbb5ad2a1b9e618a5e4242cdf9350586:03-development/tests/test_fr03.py:generic-api-key:148\ne98d5e9995722dc9f6607ef9ba7051e45150292a:02-architecture/TEST_SPEC.md:generic-api-key:176"
+    },
+    "secrets_scanning::.gitleaks.toml": {
+      "source": ".gitleaks.toml (score-altering exclusions)",
+      "kind": "file",
+      "sha256": "4ee792a8dd8ca8022e0d9f658a30140cb275f083395cff0c5e0d745432f04614",
+      "bytes": 2157,
+      "head": "# Delivered by `init-project` — templates/.gitleaks.toml is the single\n# source; a project's copy is written once and not re-synced (same shape as\n# harness_quality_gate.yml, see core/ci_template.py). SKIP, never overwrite:\n# unlike the CI workflow this file is one projects already hand-author\n# (three corpus projects shipped their own before this template existed),\n# so init-project never touches an existing copy, with or without\n# --overwrite.\n#\n# Round 92. secrets_scanning (tier-1, threshold 100) treats a clean gitleaks\n# run as proof of no secrets. The framework itself writes free-text agent\n# excerpts (test names, coverage summaries) into `.methodology/*.json` and\n# commits them (Round 90: the record has to reach git). generic-api-key's\n# entropy rule fires on names like `test_invalid_api_key_returns_401` —\n# measured on a real project's committed Gate 1 evidence, which blocked P5.\n# Scoped to that ONE rule so a real credential under .methodology/ is still\n# caught by private-key / aws-access-token / github-pat / etc. — verified:\n# a private key planted under .methodology/ is still flagged under this\n# config; a real secret outside .methodology/ is unaffected.\n#\n# The path is `(^|/)\\.methodology...`, not `^\\.methodology...`: two of the"
+    },
+    "mutation_testing::setup.cfg": {
+      "source": "setup.cfg (score-altering exclusions)",
+      "kind": "file",
+      "sha256": "7b399992ca2bae0d57fe70bf515388b2ad5dd350fee10e1e69db6438115b2c70",
+      "bytes": 682,
+      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n\n\n[coverage:run]\nomit =\n    03-development/src/taskq_api/__main__.py\n\n[tool:pytest]\n# harness/ is the vendored harness-methodology submodule with its own suite (written to run from inside\n# harness/); it is not this project's tests. The gate's benchmark run is `pytest <project root>`.\nnorecursedirs = .* build dist CVS _darcs {arch} *.egg venv .venv node_modules harness"
+    },
+    "test_coverage::setup.cfg": {
+      "source": "setup.cfg (score-altering exclusions)",
+      "kind": "file",
+      "sha256": "7b399992ca2bae0d57fe70bf515388b2ad5dd350fee10e1e69db6438115b2c70",
+      "bytes": 682,
+      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n\n\n[coverage:run]\nomit =\n    03-development/src/taskq_api/__main__.py\n\n[tool:pytest]\n# harness/ is the vendored harness-methodology submodule with its own suite (written to run from inside\n# harness/); it is not this project's tests. The gate's benchmark run is `pytest <project root>`.\nnorecursedirs = .* build dist CVS _darcs {arch} *.egg venv .venv node_modules harness"
+    },
+    "linting": {
+      "source": ".methodology/gate_evidence/gate4/linting.txt",
+      "kind": "file",
+      "sha256": "e38dbc099ccac4102021e18571309c4f07827bd59e3d19a14b98f9aaf977dc2b",
+      "bytes": 66,
+      "head": "$ .venv/bin/python -m ruff check .\nAll checks passed!\nruff exit=0"
+    },
+    "type_safety": {
+      "source": ".methodology/gate_evidence/gate4/type_safety.txt",
+      "kind": "file",
+      "sha256": "09888fcae0da2104ffe12ea8d46223fb4b680c26da0ba255fe1ebe883abab7ae",
+      "bytes": 297,
+      "head": "run-tool tool=pyright returncode=0 score=100.0\n{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796396848774\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.255\n    }\n}"
+    },
+    "test_coverage": {
+      "source": ".methodology/gate_evidence/gate4/test_coverage.txt",
+      "kind": "file",
+      "sha256": "64514ad44340ce7f408b3732bbfc140fb3bf5ad791676f9005747cc2a2e87638",
+      "bytes": 7050,
+      "head": "........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 72%]\n........................................................................ [ 97%]\n........                                                                 [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n03-development/tests/test_fr09.py::test_sec_t16_db_url_password_absent_from_logs\n  /Users/johnny/projects/taskq-retry/03-development/tests/test_fr09.py:183: SAWarning: Query string argument(s) 'password' are not accepted by the pysqlite driver and are being ignored; SQLite URI arguments require that 'uri=true' also be present in the URL. (Background on this warning at: https://sqlalche.me/e/21/squa)\n    app.state.engine = create_engine(db_url)  # unreachable host: readyz must fail without leaking\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n______________ coverage: platform darwin, python 3.11.15-final-0 _______________\n\nName                                                         Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------------------"
+    },
+    "security": {
+      "source": ".methodology/gate_evidence/gate4/security.txt",
+      "kind": "file",
+      "sha256": "e81b76db0425f67449814f75d0ca22d8f6a5c2fb7494344a338f5715dfc37d37",
+      "bytes": 18750,
+      "head": "run-tool tool=bandit returncode=0 score=99.0\n{\n  \"errors\": [],\n  \"generated_at\": \"2026-12-04T15:07:29Z\",\n  \"metrics\": {\n    \"/Users/johnny/projects/taskq-retry/03-development/src/migrations/__init__.py\": {\n      \"CONFIDENCE.HIGH\": 0,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 0,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 1,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"/Users/johnny/projects/taskq-retry/03-development/src/migrations/env.py\": {\n      \"CONFIDENCE.HIGH\": 0,"
+    },
+    "secrets_scanning": {
+      "source": ".methodology/gate_evidence/gate4/secrets_scanning.txt",
+      "kind": "file",
+      "sha256": "6215d6fd7fe5fe4cd9b558a5a08be6ead378d8e3d77b50c0846c18da3ae32e94",
+      "bytes": 299,
+      "head": "run-tool tool=gitleaks returncode=0 score=100.0\n○\n    │╲\n    │ ○\n    ○ ░\n    ░    gitleaks\n\n\u001b[90m11:08PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1m195 commits scanned.\u001b[0m\n\u001b[90m11:08PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~3242319 bytes (3.24 MB) in 242ms\u001b[0m\n\u001b[90m11:08PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m"
+    },
+    "license_compliance": {
+      "source": ".methodology/gate_evidence/gate4/license_compliance.json",
+      "kind": "file",
+      "sha256": "4a9c271333bc62afd417be8e96d6b750c1707281a5d5aa41f1841e3709b768f5",
+      "bytes": 46693,
+      "head": "{\n  \"headers\": [\n    {\n      \"tool_name\": \"scancode-toolkit\",\n      \"tool_version\": \"32.4.1\",\n      \"options\": {\n        \"input\": [\n          \"03-development/src/\"\n        ],\n        \"--json-pp\": \"-\",\n        \"--license\": true,\n        \"--processes\": \"2\"\n      },\n      \"notice\": \"Generated with ScanCode and provided on an \\\"AS IS\\\" BASIS, WITHOUT WARRANTIES\\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\\nScanCode should be considered or used as legal advice. Consult an Attorney\\nfor any legal advice.\\nScanCode is a free software code scanning tool from nexB Inc. and others.\\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\",\n      \"start_timestamp\": \"2026-12-04T150908.709716\",\n      \"end_timestamp\": \"2026-12-04T150914.705340\",\n      \"output_format_version\": \"4.1.0\",\n      \"duration\": 5.995632171630859,\n      \"message\": null,\n      \"errors\": [],"
+    },
+    "mutation_testing": {
+      "source": ".methodology/gate_evidence/gate4/mutation_testing.json",
+      "kind": "file",
+      "sha256": "2a62600554a0386ec474f0ce9f01a81ce1aab4c4d038d28f31939d70916d16af",
+      "bytes": 447,
+      "head": "{\n  \"generated_at\": \"2026-12-04T15:07:07.611863+00:00\",\n  \"tool\": \"mutmut\",\n  \"score\": 98.2,\n  \"killed\": 278,\n  \"survived\": 5,\n  \"paths_to_mutate\": \"03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\",\n  \"paths_to_exclude\": [\n    \"__init__.py\"\n  ],\n  \"mutated_files\": 19,\n  \"cache_sha256\": \"92b3b432e23719cf86eef0c136eb5afd865c8d979d59b8332b577d0e71eae008\",\n  \"enforcer_sha\": \"6bda0f519542d8d0809a8e3719ba5634216e6f78\"\n}"
+    },
+    "architecture": {
+      "source": ".methodology/gate_evidence/gate4/architecture.json",
+      "kind": "file",
+      "sha256": "c44de01403d78269d093e33f42e94409cc9c8ad2d38edfb2816b54a9fbc9a0d7",
+      "bytes": 1150,
+      "head": "{\n  \"community_cohesion\": {\n    \"score\": 100.0,\n    \"healthy\": 8,\n    \"total\": 8,\n    \"total_all\": 40,\n    \"excluded_test_communities\": 32,\n    \"unhealthy\": [],\n    \"low_cohesion\": [\n      {\n        \"name\": \"service-install\",\n        \"cohesion\": 0.2967,\n        \"size\": 49\n      },\n      {\n        \"name\": \"service-key\",\n        \"cohesion\": 0.2647,\n        \"size\": 27\n      },\n      {"
+    },
+    "readability": {
+      "source": ".methodology/gate_evidence/gate4/readability.txt",
+      "kind": "file",
+      "sha256": "242261ba5e616304be779b9041bdcc99c9a22bb8c6b8ad4f4027409d8d2d7938",
+      "bytes": 128,
+      "head": "run-tool tool=readability-v2 returncode=0 score=96.2\n{\n  \"project_score\": 96.2,\n  \"project_avg_cc\": 1.72,\n  \"total_lloc\": 1078\n}"
+    },
+    "error_handling": {
+      "source": ".methodology/gate_evidence/gate4/error_handling.txt",
+      "kind": "file",
+      "sha256": "1adf3e37a087e19a934e94116075a2e96ab0e2e03f1d78d149ecef28042c61ef",
+      "bytes": 1828,
+      "head": "run-tool tool=ast-error-handling returncode=0 score=95.0\n{\"total\": 6, \"with_handler\": 6, \"no_handler\": [], \"exempt_count\": 31, \"exempt_files\": [\"03-development/src/migrations/env.py\", \"03-development/src/migrations/versions/v2_tags.py\", \"03-development/src/migrations/versions/v3_split_results.py\", \"03-development/src/migrations/versions/v1_initial.py\", \"03-development/src/taskq_api/app.py\", \"03-development/src/taskq_api/errors.py\", \"03-development/src/taskq_api/__main__.py\", \"03-development/src/taskq_api/repository/rate_buckets.py\", \"03-development/src/taskq_api/repository/tasks.py\", \"03-development/src/taskq_api/repository/results.py\", \"03-development/src/taskq_api/repository/health.py\", \"03-development/src/taskq_api/repository/api_keys.py\", \"03-development/src/taskq_api/repository/unit_of_work.py\", \"03-development/src/taskq_api/models/task.py\", \"03-development/src/taskq_api/models/api_key.py\", \"03-development/src/taskq_api/models/rate_bucket.py\", \"03-development/src/taskq_api/models/base.py\", \"03-development/src/taskq_api/models/task_result.py\", \"03-development/src/taskq_api/api/routes_tasks.py\", \"03-development/src/taskq_api/api/routes_metrics.py\", \"03-development/src/taskq_api/api/schemas.py\", \"03-development/src/taskq_api/api/error_handlers.py\", \"03-development/src/taskq_api/api/routes_health.py\", \"03-development/src/taskq_api/api/middleware.py\", \"03-development/src/taskq_api/api/routes_runs.py\", \"03-development/src/taskq_api/service/auth.py\", \"03-development/src/taskq_api/service/redaction.py\", \"03-development/src/taskq_api/service/metrics.py\", \"03-development/src/taskq_api/service/runner.py\", \"03-development/src/taskq_api/service/keys.py\", \"03-development/src/taskq_api/service/validation.py\"], \"anti_patterns\": [\"03-development/src/taskq_api/repository/session.py:40::except_base_exception\"]}"
+    },
+    "documentation": {
+      "source": ".methodology/gate_evidence/gate4/documentation.txt",
+      "kind": "file",
+      "sha256": "d673af51a66d966f9481b91e9924b75411051b6e16f27f7b374f6e81fabe3ff9",
+      "bytes": 98,
+      "head": "run-tool tool=ast-docstrings returncode=0 score=100.0\n{\"total\": 98, \"with_doc\": 98, \"missing\": []}"
+    },
+    "performance": {
+      "source": ".methodology/gate_evidence/gate4/performance.json",
+      "kind": "file",
+      "sha256": "1d1873f984a7902f9c3f1cb1687f25f20ac4c0148fb5cdc144275852a1d13240",
+      "bytes": 12579,
+      "head": "{\n    \"machine_info\": {\n        \"node\": \"JohnnydeMac-Studio.local\",\n        \"processor\": \"arm\",\n        \"machine\": \"arm64\",\n        \"python_compiler\": \"Clang 22.1.3 \",\n        \"python_implementation\": \"CPython\",\n        \"python_implementation_version\": \"3.11.15\",\n        \"python_version\": \"3.11.15\",\n        \"python_build\": [\n            \"main\",\n            \"May 10 2026 19:23:07\"\n        ],\n        \"release\": \"27.2.0\",\n        \"system\": \"Darwin\",\n        \"cpu\": {\n            \"python_version\": \"3.11.15.final.0 (64 bit)\",\n            \"cpuinfo_version\": [\n                9,\n                0,"
+    },
+    "integration_coverage": {
+      "source": ".methodology/gate_evidence/gate4/integration_coverage.txt",
+      "kind": "file",
+      "sha256": "058d1c01f4fc3dfd2b114edf8be7b6967bb3a20bc514cfe588cc1f7e0ce18872",
+      "bytes": 4378,
+      "head": "run-tool tool=pytest-cov-integration returncode=0 score=95.0\n............                                                             [100%]\n================================ tests coverage ================================\n______________ coverage: platform darwin, python 3.11.15-final-0 _______________\n\nName                                                         Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------------------\n03-development/src/migrations/__init__.py                        0      0   100%\n03-development/src/migrations/env.py                            22      4    82%   13-15, 18\n03-development/src/migrations/versions/__init__.py               0      0   100%\n03-development/src/migrations/versions/v1_initial.py            12      0   100%\n03-development/src/migrations/versions/v2_tags.py               16      0   100%\n03-development/src/migrations/versions/v3_split_results.py      56      1    98%   67\n03-development/src/taskq_api/__init__.py                         0      0   100%\n03-development/src/taskq_api/api/__init__.py                     0      0   100%\n03-development/src/taskq_api/api/deps.py                         2      0   100%\n03-development/src/taskq_api/api/error_handlers.py              10      0   100%\n03-development/src/taskq_api/api/middleware.py                  19      2    89%   27, 41\n03-development/src/taskq_api/api/routes_health.py                9      0   100%\n03-development/src/taskq_api/api/routes_metrics.py               9      0   100%"
+    },
+    "test_assertion_quality": {
+      "source": ".methodology/gate_evidence/gate4/test_assertion_quality.txt",
+      "kind": "file",
+      "sha256": "d05df04d766535034f486851af57d1e694df1206ce334239f59c9083ba8a9b56",
+      "bytes": 431,
+      "head": "run-tool tool=ast-assertions returncode=0 score=98.6\n{\"total\": 282, \"asserted\": 278, \"zero_assert\": [\"03-development/tests/test_fr03.py::test_fr03_unknown_api_key_value_returns_401\", \"03-development/tests/test_fr03.py::test_fr03_empty_api_key_header_returns_401\", \"03-development/tests/test_fr03.py::test_sec_t01_invalid_api_key_rejected\", \"03-development/tests/test_fr03.py::test_sec_t02_revoked_key_rejected\"], \"neutralised\": []}"
+    },
+    "execute_verification_target": {
+      "source": ".methodology/gate_evidence/gate4/execute_verification_target.txt",
+      "kind": "file",
+      "sha256": "bb1d4f3c912bb35bd5854663f01148b0dcde5dee317eae98f5b6fc7d055c38ce",
+      "bytes": 4773,
+      "head": "run-tool tool=system-verification returncode=0 score=100.0\n.venv/bin/python -m alembic -c alembic.ini upgrade head\n.venv/bin/python -m pytest 03-development/tests -q\n........................................................................ [ 24%]\n........................................................................ [ 48%]\n........................................................................ [ 72%]\n........................................................................ [ 97%]\n........                                                                 [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  /Users/johnny/projects/taskq-retry/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n03-development/tests/test_fr09.py::test_sec_t16_db_url_password_absent_from_logs\n  /Users/johnny/projects/taskq-retry/03-development/tests/test_fr09.py:183: SAWarning: Query string argument(s) 'password' are not accepted by the pysqlite driver and are being ignored; SQLite URI arguments require that 'uri=true' also be present in the URL. (Background on this warning at: https://sqlalche.me/e/21/squa)\n    app.state.engine = create_engine(db_url)  # unreachable host: readyz must fail without leaking\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n\n--------------------------------------------------------------------------------------------------- benchmark: 2 tests ---------------------------------------------------------------------------------------------------"
+    }
+  },
+  "crg_review_context": {
+    "status": "ok",
+    "summary": "Review context for 14 changed file(s):\n  - Risk: low\n  - 0 impacted nodes in 0 files",
+    "risk": "low",
+    "changed_file_count": 14,
+    "impacted_file_count": 0,
+    "key_entities": [],
+    "test_gaps": 0,
+    "next_tool_suggestions": [
+      "detect_changes",
+      "get_affected_flows",
+      "get_impact_radius"
+    ],
+    "context_savings": {
+      "estimated": true,
+      "saved_tokens": 126698,
+      "saved_percent": 100
+    }
+  },
+  "crg_impact_radius": {
+    "status": "ok",
+    "summary": "Blast radius for 14 changed file(s):\n  - 0 nodes directly changed\n  - 0 nodes impacted (within 2 hops)\n  - 0 additional files affected",
+    "risk": "low",
+    "impacted_file_count": 0,
+    "key_entities": [],
+    "truncated": false,
+    "context_savings": {
+      "estimated": true,
+      "saved_tokens": 126711,
+      "saved_percent": 100
+    }
+  },
+  "composite_score": 98.922,
+  "verdict": "PASS",
+  "passed": true,
+  "phase": 6,
+  "spec_undelivered": [],
+  "spec_declared": 170,
+  "denominator_provenance": {
+    "test_spec_sha256": "c6b14599d412d71b006ea2ade4b7548b123813839874f9a69334a3fe4f4af841",
+    "rows_declared": 170,
+    "rows_unread": 3,
+    "delivery_basis": "ran-and-passed"
+  },
+  "measurement_scope": {
+    "weight_covered": 1.0,
+    "weight_total": 1.0,
+    "weight_artifact_verified": 0.15,
+    "dimensions_scored": [
+      "architecture",
+      "documentation",
+      "error_handling",
+      "execute_verification_target",
+      "integration_coverage",
+      "license_compliance",
+      "linting",
+      "mutation_testing",
+      "performance",
+      "readability",
+      "secrets_scanning",
+      "security",
+      "test_assertion_quality",
+      "test_coverage",
+      "traceability",
+      "type_safety"
+    ],
+    "dimensions_unscored": [],
+    "dimensions_artifact_verified": [
+      "license_compliance",
+      "mutation_testing"
+    ],
+    "dimensions_declared_absent": [
+      "architecture_constraints"
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "gate": 1,
+  "phase": 8,
+  "fr_id": "FR-10",
+  "overall_score": 99.17,
+  "quality_complete": true,
+  "rounds_used": 1,
+  "breakdown": {
+    "linting": {
+      "score": 100.0,
+      "threshold": 100,
+      "tool_evidence": "All checks passed!\n",
+      "score_source": "framework",
+      "tool_output": ".methodology/gate_evidence/harness_verification/linting_harness.txt",
+      "effective_threshold": 100.0,
+      "passed": true
+    },
+    "type_safety": {
+      "score": 100.0,
+      "threshold": 100,
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796559615864\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.211\n    }\n}\n\n",
+      "score_source": "framework",
+      "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
+      "effective_threshold": 100.0,
+      "passed": true
+    },
+    "test_coverage": {
+      "score": 100.0,
+      "threshold": 100,
+      "tests_passed": 33,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "tool_outputs": ".sessi-work/coverage_FR-10.json",
+      "tool_evidence": "FR-10 coverage 96.67% (middleware.py missing line 41, errors.py missing line 57). ient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 33 passed, 1 warning in 1.08s =========================\nWrote JSON report to .sessi-work/coverage_FR-10.json\n",
+      "coverage_denominator": {
+        "statements_delivered": 0,
+        "statements_omitted": 0,
+        "statements_measured": 0,
+        "omitted_files": [
+          "03-development/src/taskq_api/__main__.py"
+        ]
+      },
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-10.txt",
+      "coverage_scope": "per_fr",
+      "coverage_scope_fr": "FR-10",
+      "score_source": "framework",
+      "effective_threshold": 100.0,
+      "passed": true
+    },
+    "architecture_constraints": {
+      "score": 100.0,
+      "threshold": 100,
+      "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
+      "score_source": "framework",
+      "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
+      "effective_threshold": 100.0,
+      "passed": true
+    }
+  },
+  "enforcer_sha": "6bda0f519542d8d0809a8e3719ba5634216e6f78",
+  "enforcer_surface": {
+    "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
+    "harness/harness_bridge.py": "e2b2657201fc498c7774c9c3917560ff637e36b2",
+    "harness/gate_configs": "d91e4c3c9409081ea44b75ae3060f3293fa59cab"
+  },
+  "evidence_digest": {
+    "secrets_scanning::.gitleaksignore": {
+      "source": ".gitleaksignore (score-altering exclusions)",
+      "kind": "file",
+      "sha256": "788735e68aca8ff154bedb0940bc334f4207e38bda8f7d8364d15cda20859393",
+      "bytes": 303,
+      "head": "# Fake credential used as a negative-path fixture (\"forged\" key expected to be rejected with 401); not a real secret.\nec9784cbbbb5ad2a1b9e618a5e4242cdf9350586:03-development/tests/test_fr03.py:generic-api-key:148\ne98d5e9995722dc9f6607ef9ba7051e45150292a:02-architecture/TEST_SPEC.md:generic-api-key:176"
+    },
+    "secrets_scanning::.gitleaks.toml": {
+      "source": ".gitleaks.toml (score-altering exclusions)",
+      "kind": "file",
+      "sha256": "4ee792a8dd8ca8022e0d9f658a30140cb275f083395cff0c5e0d745432f04614",
+      "bytes": 2157,
+      "head": "# Delivered by `init-project` — templates/.gitleaks.toml is the single\n# source; a project's copy is written once and not re-synced (same shape as\n# harness_quality_gate.yml, see core/ci_template.py). SKIP, never overwrite:\n# unlike the CI workflow this file is one projects already hand-author\n# (three corpus projects shipped their own before this template existed),\n# so init-project never touches an existing copy, with or without\n# --overwrite.\n#\n# Round 92. secrets_scanning (tier-1, threshold 100) treats a clean gitleaks\n# run as proof of no secrets. The framework itself writes free-text agent\n# excerpts (test names, coverage summaries) into `.methodology/*.json` and\n# commits them (Round 90: the record has to reach git). generic-api-key's\n# entropy rule fires on names like `test_invalid_api_key_returns_401` —\n# measured on a real project's committed Gate 1 evidence, which blocked P5.\n# Scoped to that ONE rule so a real credential under .methodology/ is still\n# caught by private-key / aws-access-token / github-pat / etc. — verified:\n# a private key planted under .methodology/ is still flagged under this\n# config; a real secret outside .methodology/ is unaffected.\n#\n# The path is `(^|/)\\.methodology...`, not `^\\.methodology...`: two of the"
+    },
+    "mutation_testing::setup.cfg": {
+      "source": "setup.cfg (score-altering exclusions)",
+      "kind": "file",
+      "sha256": "7b399992ca2bae0d57fe70bf515388b2ad5dd350fee10e1e69db6438115b2c70",
+      "bytes": 682,
+      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n\n\n[coverage:run]\nomit =\n    03-development/src/taskq_api/__main__.py\n\n[tool:pytest]\n# harness/ is the vendored harness-methodology submodule with its own suite (written to run from inside\n# harness/); it is not this project's tests. The gate's benchmark run is `pytest <project root>`.\nnorecursedirs = .* build dist CVS _darcs {arch} *.egg venv .venv node_modules harness"
+    },
+    "test_coverage::setup.cfg": {
+      "source": "setup.cfg (score-altering exclusions)",
+      "kind": "file",
+      "sha256": "7b399992ca2bae0d57fe70bf515388b2ad5dd350fee10e1e69db6438115b2c70",
+      "bytes": 682,
+      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n\n\n[coverage:run]\nomit =\n    03-development/src/taskq_api/__main__.py\n\n[tool:pytest]\n# harness/ is the vendored harness-methodology submodule with its own suite (written to run from inside\n# harness/); it is not this project's tests. The gate's benchmark run is `pytest <project root>`.\nnorecursedirs = .* build dist CVS _darcs {arch} *.egg venv .venv node_modules harness"
+    },
+    "linting": {
+      "source": "tool_evidence (inline)",
+      "kind": "inline",
+      "sha256": "f0d0b1081d9d3ebb26c4c93543053ecdc0a58998f22c071dc4ddb26021b57645",
+      "bytes": 18,
+      "head": "All checks passed!"
+    },
+    "type_safety": {
+      "source": "tool_evidence (inline)",
+      "kind": "inline",
+      "sha256": "c7aed3ada7c874d3e30ae571de27e5df7f0ee8adeaec964e80326064e2ca02c9",
+      "bytes": 250,
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796559615864\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.211\n    }\n}"
+    },
+    "test_coverage": {
+      "source": "tool_evidence (inline)",
+      "kind": "inline",
+      "sha256": "bf6956025887d5c16c5e1adb2a0782e17ddbe6ee195ffb72510409fa68372b3e",
+      "bytes": 481,
+      "head": "FR-10 coverage 96.67% (middleware.py missing line 41, errors.py missing line 57). ient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 33 passed, 1 warning in 1.08s =========================\nWrote JSON report to .sessi-work/coverage_FR-10.json"
+    },
+    "architecture_constraints": {
+      "source": "tool_evidence (inline)",
+      "kind": "inline",
+      "sha256": "f26eb45b69840281f63ea271b4786c88bccf6ca6c4ee50db5cc29c1533f9d170",
+      "bytes": 401,
+      "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
+    }
+  },
+  "composite_score": 99.17,
+  "verdict": "PASS",
+  "passed": true,
+  "spec_undelivered": [],
+  "spec_declared": 0,
+  "denominator_provenance": {},
+  "measurement_scope": {
+    "weight_covered": 1.0,
+    "weight_total": 1.0,
+    "weight_artifact_verified": 0,
+    "dimensions_scored": [
+      "architecture_constraints",
+      "linting",
+      "test_coverage",
+      "type_safety"
+    ],
+    "dimensions_unscored": [],
+    "dimensions_artifact_verified": [],
+    "dimensions_declared_absent": [
+      "documentation",
+      "error_handling",
+      "execute_verification_target",
+      "integration_coverage",
+      "license_compliance",
+      "mutation_testing",
+      "performance",
+      "readability",
+      "security",
+      "test_assertion_quality"
+    ]
+  }
+}

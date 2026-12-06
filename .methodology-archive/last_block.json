@@ -1,0 +1,18 @@
+{
+  "gate": 1,
+  "phase": 8,
+  "fr_id": "FR-08",
+  "generated": "2026-12-06T12:14:59.062267+00:00",
+  "score": 0.0,
+  "rounds": 0,
+  "reasons": [
+    {
+      "kind": "tool_evidence_missing",
+      "headline": "Dimension claims a passing score with no tool evidence attached",
+      "items": [
+        "architecture_constraints: tool_evidence does not match any expected output pattern for 'import-linter' — content may not be genuine import-linter output"
+      ],
+      "remediation": "Add `tool_evidence` (inline tool output) or `evidence_file` (path to the captured run) to each dimension listed in the gate result file, then re-run finalize-gate. A score with no evidence is not a measurement."
+    }
+  ]
+}
