@@ -1,8 +1,8 @@
 {
   "gate": 1,
   "phase": 8,
-  "fr_id": "FR-05",
-  "generated": "2026-12-06T12:03:16.162881+00:00",
+  "fr_id": "FR-07",
+  "generated": "2026-12-06T12:10:40.563511+00:00",
   "score": 0.0,
   "rounds": 0,
   "reasons": [
@@ -10,8 +10,7 @@
       "kind": "tool_evidence_missing",
       "headline": "Dimension claims a passing score with no tool evidence attached",
       "items": [
-        "test_coverage: tool_evidence does not match any expected output pattern for 'pytest-cov' — content may not be genuine pytest-cov output",
-        "architecture_constraints: tool_evidence starts with '#' comment — this is a stub marker, not genuine tool output"
+        "architecture_constraints: tool_evidence does not match any expected output pattern for 'import-linter' — content may not be genuine import-linter output"
       ],
       "remediation": "Add `tool_evidence` (inline tool output) or `evidence_file` (path to the captured run) to each dimension listed in the gate result file, then re-run finalize-gate. A score with no evidence is not a measurement."
     }
