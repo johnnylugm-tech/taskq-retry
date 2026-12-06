@@ -1,9 +1,9 @@
 {
   "state": "RUNNING",
   "current_phase": 8,
-  "last_gate": 4,
-  "last_fr": "FR-10",
-  "last_update": "2026-12-06T11:41:55.810805+00:00",
+  "last_gate": 1,
+  "last_fr": "FR-01",
+  "last_update": "2026-12-06T11:47:17.815837+00:00",
   "language": "python",
   "phase_completed": {
     "1": {
