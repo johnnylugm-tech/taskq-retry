@@ -1,15 +1,12 @@
 {
   "gate": 1,
   "phase": 8,
-  "fr_id": "FR-04",
-  "overall_score": 100.0,
+  "fr_id": "FR-05",
+  "overall_score": 99.68,
   "quality_complete": true,
   "rounds_used": 1,
   "tool_outputs": {
-    "linting": ".sessi-work/round_1/tools/linting.txt",
-    "type_safety": ".sessi-work/round_1/tools/type_safety.txt",
-    "test_coverage": ".sessi-work/coverage_FR-04.json",
-    "architecture_constraints": ".sessi-work/round_1/tools/architecture_constraints.txt"
+    "test_coverage": ".sessi-work/coverage_FR-05.json"
   },
   "breakdown": {
     "linting": {
@@ -24,7 +21,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558266695\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.203\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558511902\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.225\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -33,10 +30,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 39,
+      "tests_passed": 56,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_evidence": "table/how-to/capture-warnings.html\n======================== 39 passed, 1 warning in 1.52s =========================\nWrote JSON report to .sessi-work/coverage_FR-04.json\nName                                           Stmts   Miss  Cover   Missing\n----------------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py           2      0   100%\n03-development/src/taskq_api/service/auth.py      32      0   100%\n-------------------------------------------",
+      "tool_evidence": "======================== 56 passed, 1 warning in 1.75s =========================\nName                                                      Stmts   Miss  Cover   Missing\n---------------------------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py                      2      0   100%\n03-development/src/taskq_api/api/middleware.py               19      0   100%\n03-development/src/taskq_api/models/rate_bucket.py            8      0   100%\n03-develo",
+      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -45,9 +43,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-04.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-05.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-04",
+      "coverage_scope_fr": "FR-05",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -56,6 +54,7 @@
       "score": 100.0,
       "threshold": 100,
       "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
+      "evidence_file": ".sessi-work/round_1/tools/architecture_constraints.txt",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
@@ -107,16 +106,16 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "e3cda7e958d58c7d6538970029e25ca31d5ca1de26a11f3162fbefb5c0bcce0e",
+      "sha256": "b87e28ce64fa7ba4884401843e9dc8c197adefb6f6be6e35a5e7e832ceb4cf42",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558266695\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.203\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796558511902\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.225\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "a88b07afdad220042a683d305d4910e1b043bc690e071e9086d641e68ad01b93",
+      "sha256": "59d9c02def0bb27d10176ff8bba2bccd73de6fd105915c2d851d07e9338b5975",
       "bytes": 500,
-      "head": "table/how-to/capture-warnings.html\n======================== 39 passed, 1 warning in 1.52s =========================\nWrote JSON report to .sessi-work/coverage_FR-04.json\nName                                           Stmts   Miss  Cover   Missing\n----------------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py           2      0   100%\n03-development/src/taskq_api/service/auth.py      32      0   100%\n-------------------------------------------"
+      "head": "======================== 56 passed, 1 warning in 1.75s =========================\nName                                                      Stmts   Miss  Cover   Missing\n---------------------------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py                      2      0   100%\n03-development/src/taskq_api/api/middleware.py               19      0   100%\n03-development/src/taskq_api/models/rate_bucket.py            8      0   100%\n03-develo"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
@@ -126,7 +125,7 @@
       "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 100.0,
+  "composite_score": 99.68,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
