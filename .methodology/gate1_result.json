@@ -1,10 +1,14 @@
 {
   "gate": 1,
   "phase": 7,
-  "fr_id": "FR-05",
-  "overall_score": 99.68,
-  "quality_complete": true,
+  "fr_id": "FR-06",
   "rounds_used": 1,
+  "tool_outputs": {
+    "linting": ".sessi-work/round_1/tools/linting.txt",
+    "type_safety": ".sessi-work/round_1/tools/type_safety.txt",
+    "test_coverage": ".sessi-work/coverage_FR-06.json",
+    "architecture_constraints": ".sessi-work/round_1/tools/architecture_constraints.txt"
+  },
   "breakdown": {
     "linting": {
       "score": 100.0,
@@ -18,7 +22,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555116140\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.196\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555292029\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.195\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,11 +31,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 56,
+      "tests_passed": 9,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_outputs": ".sessi-work/coverage_FR-05.json",
-      "tool_evidence": "56 passed, 1 warning in 1.81s; FR-05 files coverage 98.72% (78 stmts, 1 miss: middleware.py:41 CORS add_middleware branch). spec_cov 10/10=100%.\n============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup",
+      "tool_outputs": ".sessi-work/coverage_FR-06.json",
+      "tool_evidence": "9 passed, 1 warning in 0.52s; FR-06 coverage (session.py, unit_of_work.py, base.py) = 100.0%; spec_cov 8/8. ============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0 -- /Users/johnny/projects/taskq-retry/.venv/bin/python3\ncachedir: .pytest_cache\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -40,9 +44,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-05.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-06.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-05",
+      "coverage_scope_fr": "FR-06",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -50,15 +54,15 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "Layered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.",
-      "evidence_file": ".sessi-work/round_1/tools/architecture_constraints.txt",
+      "tool_evidence": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken.\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
       "passed": true
     }
   },
-  "summary": "Implementation matches AC-5.1..5.4 (DB-backed bucket, FOR UPDATE / BEGIN IMMEDIATE, 429+Retry-After, health exempt). Only gap: middleware.py:41 (CORS install with origins set) uncovered by FR-05 test set.",
+  "overall_score": 100.0,
+  "quality_complete": true,
   "enforcer_sha": "6bda0f519542d8d0809a8e3719ba5634216e6f78",
   "enforcer_surface": {
     "core/quality_gate": "468bf4a7f871aeecd87ca861dff8950e3ee8fb6b",
@@ -104,26 +108,26 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "f0c27493e76a9cf73eedb94b0033d03a66685c0508a3aa9b572c64caecc3a83f",
+      "sha256": "d6c1984547e0d9d628e3b2a8ef6558ab717d1ba8054481cc6c1849aa1186a9d0",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555116140\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.196\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796555292029\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.195\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "0a7e70390ac3dfb563bf27099db7d84466473ca60c80718790ed3657115360db",
-      "bytes": 445,
-      "head": "56 passed, 1 warning in 1.81s; FR-05 files coverage 98.72% (78 stmts, 1 miss: middleware.py:41 CORS add_middleware branch). spec_cov 10/10=100%.\n============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup"
+      "sha256": "36dfb1f37bee3172ff09f3837d5f3f4cb05f1640944425611edb93a96ddda2a7",
+      "bytes": 500,
+      "head": "9 passed, 1 warning in 0.52s; FR-06 coverage (session.py, unit_of_work.py, base.py) = 100.0%; spec_cov 8/8. ============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0 -- /Users/johnny/projects/taskq-retry/.venv/bin/python3\ncachedir: .pytest_cache\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations="
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "2124aae6ec85f7535adeaf96b54839eade9ffb475a6748f33401419eefe04e64",
-      "bytes": 252,
-      "head": "Layered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
+      "sha256": "f26eb45b69840281f63ea271b4786c88bccf6ca6c4ee50db5cc29c1533f9d170",
+      "bytes": 401,
+      "head": "=============\nImport Linter\n=============\n\n---------\nContracts\n---------\n\nAnalyzed 67 files, 156 dependencies.\n------------------------------------\n\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\n\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.68,
+  "composite_score": 100.0,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
