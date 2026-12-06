@@ -1,8 +1,8 @@
 {
   "gate": 1,
   "phase": 8,
-  "fr_id": "FR-07",
-  "overall_score": 99.7,
+  "fr_id": "FR-08",
+  "overall_score": 99.02,
   "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796559001084\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.223\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796559246323\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.192\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,11 +27,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 10,
+      "tests_passed": 40,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_outputs": ".sessi-work/coverage_FR-07.json",
-      "tool_evidence": "10 passed in 0.24s; FR-07 coverage 98.81% (v1 100%, v2 100%, v3_split_results 98% missing line 40); spec_cov 9/9=100%\n============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup",
+      "tool_outputs": ".sessi-work/coverage_FR-08.json",
+      "tool_evidence": "40 passed, 1 warning in 10.28s; FR-08 coverage (executor.py, runner.py, app.py) = 96.07%; spec coverage 10/10; missing lines executor.py 48,78,80,83-84,110; app.py 49. ============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0 -- /Users/johnny/projects/taskq-retry/.venv/bin/python3\ncachedir: .pytest_cache\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_roun",
       "coverage_denominator": {
         "statements_delivered": 0,
         "statements_omitted": 0,
@@ -40,9 +40,9 @@
           "03-development/src/taskq_api/__main__.py"
         ]
       },
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-07.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-08.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-07",
+      "coverage_scope_fr": "FR-08",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -50,7 +50,7 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "Import Linter\nContracts\nAnalyzed 67 files, 156 dependencies.\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\nContracts: 5 kept, 0 broken.",
+      "tool_evidence": "Import Linter\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\nContracts: 5 kept, 0 broken.",
       "evidence_file": ".sessi-work/round_1/tools/architecture_constraints.txt",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
@@ -103,26 +103,26 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "dfdfa2b158a638f9c2f7730163503d5aec9a16452a6ae6faeb0791c91e1ef79f",
+      "sha256": "1029d5bb7d544eb4c029064b531c9fd128aa7892a943f5cdc56b3fdef4905597",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796559001084\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.223\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1796559246323\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 45,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.192\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "3f47a642295b71629e7bb72ac5381ba99c0cf7dbfb84f1930b7dac4193aeba95",
-      "bytes": 418,
-      "head": "10 passed in 0.24s; FR-07 coverage 98.81% (v1 100%, v2 100%, v3_split_results 98% missing line 40); spec_cov 9/9=100%\n============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup"
+      "sha256": "2368875147e03b750df16075a401e35a1b9026680c0c58988e6ae6e75ea7b212",
+      "bytes": 468,
+      "head": "40 passed, 1 warning in 10.28s; FR-08 coverage (executor.py, runner.py, app.py) = 96.07%; spec coverage 10/10; missing lines executor.py 48,78,80,83-84,110; app.py 49. ============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0 -- /Users/johnny/projects/taskq-retry/.venv/bin/python3\ncachedir: .pytest_cache\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_roun"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "87100324468e5b688f8718650add98a7393643fc49a9e273418b20f33877b3d1",
-      "bytes": 312,
-      "head": "Import Linter\nContracts\nAnalyzed 67 files, 156 dependencies.\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\nContracts: 5 kept, 0 broken."
+      "sha256": "c7c9a2a2945d7e0e05c5728fbd26e90eeed8f3506a4b7281fcb39c5055d713db",
+      "bytes": 265,
+      "head": "Import Linter\nLayered architecture KEPT\nErrors and session are independent leaves KEPT\nConfig and errors are independent leaves KEPT\nSQLAlchemy only in repository and models KEPT\nDatabase session module does not import upper layers KEPT\nContracts: 5 kept, 0 broken."
     }
   },
-  "composite_score": 99.7,
+  "composite_score": 99.02,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
